@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>බස්නාහිර පළාත් පීඩා ප්‍රඥප්තිය | WP Statute No. 03 of 2012</title>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sinhala & Tamil (Sans + Serif for Official Print) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Shared Styles & Core Engine -->
+    <link rel="stylesheet" href="../shared/styles.css">
+    <script src="../shared/common.js"></script>
+</head>
+<body class="lang-si text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- TOP HEADER BAR (Hidden on Print) -->
+    <header class="no-print bg-slate-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <a href="../index.html" class="flex items-center gap-3 min-w-0">
+                <div class="bg-white p-1 rounded-xl shadow-inner flex items-center justify-center w-10 h-10 overflow-hidden shrink-0">
+                    <img id="header-emblem-img" src="" alt="Sri Lanka State Emblem" class="w-8 h-8 object-contain" onerror="this.onerror=null; this.src=PHICommon.FALLBACK_EMBLEM_SVG;">
+                </div>
+                <div class="truncate">
+                    <h1 id="ui-app-title" class="text-sm sm:text-lg font-bold leading-tight tracking-tight truncate">PHI නීතිමය කටයුතු පද්ධතිය</h1>
+                    <p id="ui-app-subtitle" class="text-[10px] sm:text-xs text-teal-300 font-medium truncate">WP Statute No. 03 of 2012 — Gazette 1764/14 (2012.06.27)</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700" role="group" aria-label="Language Switch">
+                    <button type="button" id="lang-btn-si" onclick="setLanguage('si')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white shadow transition">
+                        සිංහල
+                    </button>
+                    <button type="button" id="lang-btn-ta" onclick="setLanguage('ta')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+                        தமிழ்
+                    </button>
+                </div>
+
+                <a href="../index.html" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-xl text-xs font-medium transition border border-slate-700">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span id="ui-btn-dashboard" class="hidden sm:inline">ප්‍රධාන පුවරුව</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BUILDER TOP TOOLBAR (Hidden on Print) -->
+    <div class="no-print bg-white border-b border-slate-200 sticky top-16 z-20 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-lg">WP Statute 03/2012</span>
+                <h2 id="ui-builder-title" class="font-bold text-slate-800 text-sm sm:text-base">බස්නාහිර පළාත් මහජන සෞඛ්‍ය පීඩා ප්‍රඥප්තිය</h2>
+            </div>
+
+            <!-- Mobile Tabs -->
+            <div class="flex lg:hidden bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+                <button id="tab-btn-form" onclick="switchMobileTab('form')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-sm transition">
+                    දත්ත ඇතුළත් කිරීම
+                </button>
+                <button id="tab-btn-preview" onclick="switchMobileTab('preview')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
+                    A4 පෙරදසුන (පිටු 4)
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="loadDummyData()" class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-2 rounded-xl text-xs font-bold transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span id="ui-btn-sample">උදාහරණ දත්ත</span>
+                </button>
+                <button onclick="clearCaseForm()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-3 py-2 rounded-xl text-xs font-bold transition">
+                    <i data-lucide="eraser" class="w-4 h-4"></i>
+                    <span id="ui-btn-clear">හිස් කරන්න</span>
+                </button>
+                <button onclick="saveCurrentCase()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span id="ui-btn-save">සුරකින්න</span>
+                </button>
+                <button onclick="triggerPrint()" class="inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-md">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span id="ui-btn-print">Print / PDF ගන්න</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPLIT WORKSPACE -->
+    <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: FORM (Hidden on Print) -->
+        <div id="panel-form" class="no-print lg:col-span-5 space-y-5 lg:max-h-[calc(100vh-145px)] lg:overflow-y-auto lg:pr-1">
+
+            <!-- Section A: Court, Jurisdiction, Emblem & Officer -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <button type="button" onclick="toggleSection('sec-officer')" class="w-full px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-left">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">A</span>
+                        <div>
+                            <h3 id="ui-secA-title" class="font-bold text-slate-800 text-sm">අධිකරණ, බල සීමා, ලාංඡන සහ නිලධාරී විස්තර</h3>
+                            <p id="ui-secA-sub" class="text-[11px] text-slate-500">ස්වයංක්‍රීයව මතකයේ තබාගනී</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-down" id="icon-sec-officer" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                </button>
+
+                <div id="sec-officer" class="p-5 space-y-4">
+                    <!-- Emblem Controls -->
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-12 bg-white border border-slate-200 rounded-lg flex items-center justify-center p-1">
+                                <img id="form-emblem-preview" src="" alt="Emblem" class="max-h-full max-w-full object-contain emblem-bw" onerror="this.onerror=null; this.src=PHICommon.FALLBACK_EMBLEM_SVG;">
+                            </div>
+                            <div>
+                                <div id="ui-emblem-title" class="text-xs font-bold text-slate-800">රාජ්‍ය ලාංඡනය (State Emblem)</div>
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <button type="button" id="btn-emblem-bw" onclick="setEmblemMode('bw')" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-white">කළු-සුදු (B&amp;W)</button>
+                                    <button type="button" id="btn-emblem-color" onclick="setEmblemMode('color')" class="px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-300 text-slate-600">වර්ණ (Color)</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold text-slate-700 transition">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                <span id="ui-emblem-upload">ලාංඡනය වෙනස් කරන්න</span>
+                                <input type="file" id="inp-emblem-file" accept="image/*" class="hidden" onchange="handleEmblemUpload(event)">
+                            </label>
+                            <button type="button" id="btn-emblem-reset" onclick="resetCustomEmblem()" class="hidden p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition" title="Reset Emblem">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label id="ui-lbl-court" class="block text-xs font-bold text-slate-700 mb-1">මහේස්ත්‍රාත් අධිකරණය (නගරය)</label>
+                            <input type="text" id="inp-court" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" oninput="handleOfficerChange()">
+                        </div>
+                        <div>
+                            <label id="ui-lbl-court-no" class="block text-xs font-bold text-slate-700 mb-1">අධිකරණ අංකය</label>
+                            <input type="text" id="inp-court-no" placeholder="01" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" oninput="handleOfficerChange()">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label id="ui-lbl-local-auth" class="block text-xs font-bold text-slate-700 mb-1">පළාත් පාලන බල සීමාව (විකල්ප)</label>
+                        <input type="text" id="inp-local-authority" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" oninput="handleOfficerChange()">
+                        <div id="local-auth-chips" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label id="ui-lbl-phi-name" class="block text-xs font-bold text-slate-700 mb-1">පැමිණිලිකරුගේ නම (PHI)</label>
+                            <input type="text" id="inp-phi-name" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" oninput="handleOfficerChange()">
+                        </div>
+                        <div>
+                            <label id="ui-lbl-phi-area" class="block text-xs font-bold text-slate-700 mb-1">කොට්ඨාශය (PHI Area)</label>
+                            <input type="text" id="inp-phi-area" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" oninput="handleOfficerChange()">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Witnesses -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <label id="ui-lbl-witnesses" class="block text-xs font-bold text-slate-700">සාක්ෂිකරුවන් (Witnesses)</label>
+                            <button type="button" onclick="addWitness()" class="text-xs font-bold text-indigo-700 hover:text-indigo-800 flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span id="ui-btn-add-witness">සාක්ෂියක් එක් කරන්න</span>
+                            </button>
+                        </div>
+                        <div id="witnesses-container" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section B: Accused, Dates & Submissions -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">B</span>
+                    <div>
+                        <h3 id="ui-secB-title" class="font-bold text-slate-800 text-sm">විත්තිකරු, දින සහ ඉදිරිපත්කිරීම්</h3>
+                        <p id="ui-secB-sub" class="text-[11px] text-slate-500">විත්තිකරුගේ විස්තර, තත්ත්වය සහ ලේඛන</p>
+                    </div>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label id="ui-lbl-accused-name" class="block text-xs font-bold text-slate-700 mb-1">විත්තිකරුගේ සම්පූර්ණ නම</label>
+                            <input type="text" id="inp-accused-name" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" oninput="updatePreview()">
+                        </div>
+                        <div>
+                            <label id="ui-lbl-accused-nic" class="block text-xs font-bold text-slate-700 mb-1">හැඳුනුම්පත් අංකය (NIC)</label>
+                            <input type="text" id="inp-accused-nic" placeholder="852341090V" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none uppercase" oninput="formatNIC(this)">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label id="ui-lbl-accused-addr" class="block text-xs font-bold text-slate-700 mb-1">ලිපිනය (වරද සිදු වූ පරිශ්‍රය)</label>
+                            <input type="text" id="inp-accused-address" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" oninput="updatePreview()">
+                        </div>
+                        <div>
+                            <label id="ui-lbl-capacity" class="block text-xs font-bold text-slate-700 mb-1">විත්තිකරුගේ තත්ත්වය</label>
+                            <select id="inp-capacity" onchange="updatePreview()" class="w-full px-2.5 py-2.5 text-xs font-semibold border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label id="ui-lbl-offense-date" class="block text-xs font-bold text-slate-700 mb-1">පරීක්ෂණ / වරද සිදු වූ දිනය</label>
+                            <input type="date" id="inp-offense-date" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" onchange="updatePreview()">
+                        </div>
+                        <div>
+                            <label id="ui-lbl-filing-date" class="block text-xs font-bold text-slate-700 mb-1">නඩු පවරන දිනය</label>
+                            <input type="date" id="inp-filing-date" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" onchange="updatePreview()">
+                        </div>
+                    </div>
+
+                    <!-- Fixed + Custom Submissions -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <label id="ui-lbl-submissions" class="block text-xs font-bold text-slate-700">ඉදිරිපත්කිරීම් (Productions)</label>
+                            <button type="button" onclick="addCustomSubmission()" class="text-xs font-bold text-indigo-700 hover:text-indigo-800 flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span id="ui-btn-add-sub">ඉදිරිපත්කිරීමක් එක් කරන්න</span>
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" id="chk-prod-statement" checked class="mt-0.5 w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500" onchange="updatePreview()">
+                                <span id="ui-chk-statement" class="text-xs text-slate-700 leading-snug">විත්තිකරු විසින් අත්සන් තබන ලද ප්‍රකාශය.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" id="chk-prod-bond" checked class="mt-0.5 w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500" onchange="updatePreview()">
+                                <span id="ui-chk-bond" class="text-xs text-slate-700 leading-snug">විත්තිකරු නියමිත දින ගරු අධිකරණය වෙත පැමිණෙන බවට අත්සන් කරන ලද බැඳුම්කරය.</span>
+                            </label>
+                        </div>
+                        <div id="custom-submissions-container" class="space-y-2 mt-2.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section C: WP Statute 03/2012 Prosecution Category, Clauses & Charges -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">C</span>
+                        <div>
+                            <h3 id="ui-secC-title" class="font-bold text-slate-800 text-sm">ප්‍රඥප්ති කාණ්ඩය, වගන්ති සහ චෝදනා</h3>
+                            <p id="ui-secC-sub" class="text-[11px] text-slate-500">2012 අංක 03 බස්නාහිර පළාත් ප්‍රඥප්තිය</p>
+                        </div>
+                    </div>
+                    <span id="combined-regs-badge" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">5(1)</span>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <!-- Prosecution Category Selector -->
+                    <div>
+                        <label id="ui-lbl-category" class="block text-xs font-bold text-slate-700 mb-1.5">නඩු පැවරීමේ වර්ගය (Prosecution Category)</label>
+                        <select id="inp-category" onchange="onCategoryChange()" class="w-full px-3 py-2.5 text-xs font-bold border-2 border-indigo-200 rounded-xl bg-indigo-50/40 text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+                        <div id="category-penalty-note" class="mt-1.5 text-[11px] text-indigo-800 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-lg font-medium"></div>
+                    </div>
+
+                    <!-- Conditional: First vs Second Offence (For Sec 8(2)) -->
+                    <div id="box-offence-history" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <label id="ui-lbl-history" class="block text-[11px] font-bold text-slate-700 mb-1.5">වරදෙහි ස්වභාවය (8(2) දණ්ඩන වගන්තිය)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-hist-first" onclick="setOffenceHistory('first')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition"></button>
+                            <button type="button" id="btn-hist-second" onclick="setOffenceHistory('second')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-600 transition"></button>
+                        </div>
+                    </div>
+
+                    <!-- Conditional: Written Notice Fields (Sec 4 / Sec 7) -->
+                    <div id="box-notice-details" class="hidden p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+                        <div id="ui-notice-box-title" class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                            <i data-lucide="file-warning" class="w-4 h-4"></i>
+                            <span>ලිඛිත දැන්වීම් විස්තර (4 / 7 වගන්ති)</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label id="ui-lbl-notice-no" class="block text-[11px] font-bold text-slate-700 mb-1">දැන්වීම් අංකය</label>
+                                <input type="text" id="inp-notice-no" placeholder="WP/N/2026/014" class="w-full px-2.5 py-2 text-xs border border-amber-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-notice-date" class="block text-[11px] font-bold text-slate-700 mb-1">දැන්වීම් නිකුත් කළ දිනය</label>
+                                <input type="date" id="inp-notice-date" class="w-full px-2.5 py-2 text-xs border border-amber-300 bg-white rounded-lg outline-none" onchange="updatePreview()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-notice-days" class="block text-[11px] font-bold text-slate-700 mb-1">ලබා දුන් කාලය (දින)</label>
+                                <input type="text" id="inp-notice-days" placeholder="දින 07" class="w-full px-2.5 py-2 text-xs border border-amber-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditional: Spot Fine Default Fields (Sec 6(1)-6(2)) -->
+                    <div id="box-spotfine-details" class="hidden p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2.5">
+                        <div id="ui-spotfine-box-title" class="text-xs font-bold text-rose-900 flex items-center gap-1.5">
+                            <i data-lucide="receipt" class="w-4 h-4"></i>
+                            <span>ස්ථානීය දඩ දැන්වීම් විස්තර (6(1) – 6(2) වගන්ති)</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label id="ui-lbl-sf-no" class="block text-[11px] font-bold text-slate-700 mb-1">දඩ දැන්වීම් අංකය</label>
+                                <input type="text" id="inp-sf-no" placeholder="SF/2026/088" class="w-full px-2.5 py-2 text-xs border border-rose-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-sf-date" class="block text-[11px] font-bold text-slate-700 mb-1">නිකුත් කළ දිනය</label>
+                                <input type="date" id="inp-sf-date" class="w-full px-2.5 py-2 text-xs border border-rose-300 bg-white rounded-lg outline-none" onchange="updatePreview()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-sf-amount" class="block text-[11px] font-bold text-slate-700 mb-1">දඩ මුදල (රු. 500–3,000)</label>
+                                <input type="text" id="inp-sf-amount" value="2,000.00" class="w-full px-2.5 py-2 text-xs border border-rose-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single vs Multiple Charges Toggle -->
+                    <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button type="button" id="btn-mode-single" onclick="setChargeMode('single')" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-indigo-800 shadow-sm transition">
+                            තනි පොදු චෝදනාව
+                        </button>
+                        <button type="button" id="btn-mode-multiple" onclick="setChargeMode('multiple')" class="py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-800 transition">
+                            චෝදනා කිහිපයක්
+                        </button>
+                    </div>
+
+                    <div id="charges-container" class="space-y-4"></div>
+
+                    <button type="button" id="btn-add-charge" onclick="addChargeBlock()" class="hidden w-full py-2.5 rounded-xl border-2 border-dashed border-indigo-400 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span id="ui-btn-add-charge">+ චෝදනාවක් එක් කරන්න</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE A4 DOCUMENT PREVIEW (Shown on Print) -->
+        <div id="panel-preview" class="hidden lg:block lg:col-span-7">
+            <div class="no-print mb-3 flex items-center justify-between bg-slate-200/80 px-4 py-2 rounded-xl text-xs text-slate-700 font-medium">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-700"></i>
+                    <span id="ui-preview-bar">A4 මුද්‍රණ පෙරදසුන (පිටු 4: පැමිණිල්ල + චෝදනා පත්‍ර 2 + විනිසුරු සටහන් පිටුව)</span>
+                </span>
+                <span class="text-slate-500">Print / Save PDF</span>
+            </div>
+
+            <div id="print-area" class="preview-wrapper"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-400"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        const ACT_ID = 'western_province';
+
+        // ============================================================
+        // 1. WESTERN PROVINCE STATUTE NO. 03 OF 2012 — FULL CLAUSES
+        // ============================================================
+        const WP_CATEGORIES = {
+            sec5_mosquito: {
+                hasHistory: true, hasNotice: false, hasSpotFine: false,
+                si: {
+                    name: '5 වගන්තිය — මදුරු බෝවීම වැළැක්වීමේ නියමයන් කඩකිරීම (සෘජු නඩු / 6(4))',
+                    penalty: 'වරද: 6(4) හා 8(1) | දඬුවම: 8(2)(අ) රු. 3,000–25,000 (හෝ මාස 6 සිර) / 8(2)(ආ) දෙවන වරද රු. 5,000–50,000'
+                },
+                ta: {
+                    name: 'பிரிவு 5 — நுளம்புப் பெருக்கத் தடுப்பு விதிகளை மீறுதல் (நேரடி வழக்கு / 6(4))',
+                    penalty: 'குற்றம்: 6(4) & 8(1) | தண்டனை: 8(2)(அ) ரூ. 3,000–25,000 (அல்லது 6 மாத சிறை) / 8(2)(ஆ) ரூ. 5,000–50,000'
+                },
+                clauses: [
+                    { code: '5(1)', si: 'විවෘත ටින්, බෝතල්, පෙට්ටි, පොල් කටු, පොල් කෝම්බ, ටයර් ආදියේ ජලය රැඳීමට ඉඩහැරීම (ස්ථානීය දඩය පිළිනොගත්)', ta: 'திறந்த தகரங்கள், போத்தல்கள், பெட்டிகள், தேங்காய் சிரட்டைகள், டயர்கள் போன்றவற்றில் நீர் தேங்க இடமளித்தமை' },
+                    { code: '5(2)', si: 'වැහි පීලි, පයිප්ප හෝ කාණුවල ජලය ගලා යාමේ බාධක ඉවත් නොකිරීම', ta: 'கூரை மழைநீர்க் குழாய்கள், குழாய்கள் அல்லது வடிகால்களின் தடைகளை அகற்றாமை' },
+                    { code: '5(3)', si: 'ජල භාජන, වතුර ටැංකි, ශීතකරණ, වායු සමීකරණ යන්ත්‍ර ආදිය ආවරණය කර පවත්වා නොගැනීම', ta: 'நீர்ப் பாத்திரங்கள், நீர்த் தாங்கிகள், குளிர்பதனப் பெட்டிகள், குளிரூட்டிகளை மூடிப் பராமரிக்காமை' },
+                    { code: '5(4)', si: 'ළිඳ සහ අවට මදුරුවන් බෝ නොවන ආකාරයෙන් පවත්වා නොගැනීම', ta: 'கிணறு மற்றும் அதன் சுற்றுப்புறத்தை நுளம்பு பெருகாதவாறு பராமரிக்காமை' },
+                    { code: '5(5)', si: 'කෘත්‍රිම පොකුණක්, ජලාශයක් හෝ තටාකයක් මදුරුවන් බෝ නොවන සේ තබා නොගැනීම', ta: 'செயற்கைக் குளம், நீர்த்தேக்கம் அல்லது தடாகத்தை நுளம்பு பெருகாதவாறு பராமரிக்காமை' },
+                    { code: '5(6)', si: 'ජලය රැඳෙන ශාක වර්ග, පැළෑටි හා පඳුරු ඉවත් නොකිරීම', ta: 'நீர் தேங்கும் தாவரங்கள், செடிகள் மற்றும் புதர்களை அகற்றாமை' },
+                    { code: '5(7)', si: 'මදුරුවන් බෝවීමට හිතකර වෙනත් පසුබිමක් ඉවත් නොකිරීම', ta: 'நுளம்பு பெருக ஏதுவான வேறு சூழலை அகற்றாமை' },
+                    { code: '5(8)', si: 'ඉදිකිරීම් පරිශ්‍රයක හෝ කොන්ක්‍රීට් පියස්ස මත ජලය රැඳීමට ඉඩහැරීම', ta: 'கட்டுமான வளாகம் அல்லது கொங்கிறீட் கூரையில் நீர் தேங்க இடமளித்தமை' },
+                    { code: '5(9)', si: 'දිය උරන වළවල්, පූතික වළවල් හෝ ටැංකි මුද්‍රා තබා කුහර රහිතව පවත්වා නොගැනීම', ta: 'உறிஞ்சு குழிகள், கழிவுநீர்த் தொட்டிகள் ஆகியவற்றை நுளம்பு வெளியேறாதவாறு மூடிப் பராமரிக்காமை' }
+                ]
+            },
+            sec6_spotfine: {
+                hasHistory: true, hasNotice: false, hasSpotFine: true,
+                si: {
+                    name: '5(1) & 6(1)–6(2) වගන්ති — ස්ථානීය දඩය (Spot Fine) ගෙවීම පැහැර හැරීම',
+                    penalty: 'වරද: 6(2) හා 8(1) (දින 10 තුළ ප්‍රා.ලේ. කාර්යාලයට ගෙවා MOH වෙත ලදුපත ඉදිරිපත් නොකිරීම) | දඬුවම: 8(2)'
+                },
+                ta: {
+                    name: 'பிரிவு 5(1) & 6(1)–6(2) — உடனடி அபராதம் (Spot Fine) செலுத்தத் தவறியமை',
+                    penalty: 'குற்றம்: 6(2) & 8(1) (10 நாட்களுக்குள் பிரதேச செயலகத்தில் செலுத்தி MOH இடம் பற்றுச்சீட்டு சமர்ப்பிக்காமை) | தண்டனை: 8(2)'
+                },
+                clauses: [
+                    { code: '5(1)', si: 'විවෘත ටින්, බෝතල්, පෙට්ටි, පොල් කටු, පොල් කෝම්බ, ටයර් හෝ වෙනත් භාජනවල මදුරු කීටයන් බෝවීම සම්බන්ධයෙන් නියම කළ ස්ථානීය දඩය දින 10ක් තුළ ගෙවා ලදුපත ඉදිරිපත් කිරීම පැහැර හැරීම', ta: 'திறந்த தகரங்கள், போத்தல்கள், பெட்டிகள், தேங்காய் சிரட்டைகள், டயர்கள் போன்றவற்றில் நுளம்புக் குடம்பிகள் பெருகியமைக்காக விதிக்கப்பட்ட உடனடி அபராதத்தை 10 நாட்களுக்குள் செலுத்தி பற்றுச்சீட்டைச் சமர்ப்பிக்கத் தவறியமை' }
+                ]
+            },
+            sec7_notice: {
+                hasHistory: true, hasNotice: true, hasSpotFine: false,
+                si: {
+                    name: '5 & 7 වගන්ති — මදුරු මර්දන ලිඛිත දැන්වීමක් පැහැර හැරීම',
+                    penalty: 'වරද: 8(1) | දඬුවම: 8(2)(අ)/(ආ), 8(3) දිනකට රු. 200 අතිරේක දඩ සහ 8(4) අධිකරණ නියෝගය'
+                },
+                ta: {
+                    name: 'பிரிவு 5 & 7 — நுளம்பு ஒழிப்பு எழுத்துமூல அறிவித்தலை மீறுதல்',
+                    penalty: 'குற்றம்: 8(1) | தண்டனை: 8(2)(அ)/(ஆ), 8(3) நாளுக்கு ரூ. 200 மேலதிக அபராதம் மற்றும் 8(4) நீதிமன்றக் கட்டளை'
+                },
+                clauses: [
+                    { code: '7(1)', si: 'ජලය පිරී ඇති වැහිපීලි, පයිප්ප හෝ කාණු අලුත්වැඩියා කිරීමේ නියමය පැහැර හැරීම', ta: 'நீர் தேங்கும் மழைநீர்க் குழாய்கள், குழாய்கள் அல்லது வடிகால்களைத் திருத்தும் கட்டளையை மீறியமை' },
+                    { code: '7(2)', si: 'ජල භාජන, වතුර ටැංකි, ශීතකරණ ආදිය ආවරණය කිරීමේ හෝ අලුත්වැඩියා කිරීමේ නියමය පැහැර හැරීම', ta: 'நீர்த் தாங்கிகள், பாத்திரங்கள், குளிர்பதனப் பெட்டிகளை மூடிப் பராமரிக்கும் கட்டளையை மீறியமை' },
+                    { code: '7(3)', si: 'භාවිතා නොකරන ටැංකි, පොකුණු හෝ ජලාශ පිරිසිදු කර වසා දැමීමේ නියමය පැහැර හැරීම', ta: 'பயன்படுத்தப்படாத தாங்கிகள், குளங்களைச் சுத்தம் செய்து மூடும் கட்டளையை மீறியமை' },
+                    { code: '7(4)', si: 'ළිඳක් මදුරුවන් බෝ නොවන සේ පවත්වාගෙන යාමේ නියමය පැහැර හැරීම', ta: 'கிணற்றை நுளம்பு பெருகாதவாறு பராமரிக்கும் கட்டளையை மீறியமை' },
+                    { code: '7(5)', si: 'කැණීම් වළක්, අතහැර දැමූ ළිඳක් හෝ වැසිකිළි වළක් පිරවීමේ/ජලය ඉවත් කිරීමේ නියමය පැහැර හැරීම', ta: 'குழிகள், கைவிடப்பட்ட கிணறு அல்லது மலசலகூடக் குழியை நிரப்பும்/நீர் அகற்றும் கட்டளையை மீறியமை' },
+                    { code: '7(6)', si: 'වගුරු බිම් හා දිය කඩිතිවල ජලය ඉවත් කිරීමේ නියමය පැහැර හැරීම', ta: 'சதுப்பு நிலங்கள் மற்றும் நீர்த் தேக்கங்களில் நீர் அகற்றும் கட்டளையை மீறியமை' },
+                    { code: '7(7)', si: 'මදුරුවන් බෝවන ජලජ ශාක හෝ ගොටු සහිත ශාක ඉවත් කිරීමේ නියමය පැහැර හැරීම', ta: 'நுளம்பு பெருகும் நீர்வாழ் தாவரங்கள் அல்லது இலைக் கூம்பு தாவரங்களை அகற்றும் கட்டளையை மீறியமை' },
+                    { code: '7(8)', si: 'ඉදිකිරීම් පරිශ්‍රයේ හෝ කොන්ක්‍රීට් තට්ටුවේ ජලය නොරැඳෙන සේ තබා ගැනීමේ නියමය පැහැර හැරීම', ta: 'கட்டுமான வளாகம் அல்லது கொங்கிறீட் தளத்தில் நீர் தேங்காமல் வைக்கும் கட்டளையை மீறியமை' },
+                    { code: '7(9)', si: 'දිය උරන හෝ පූතික වළවල් මුද්‍රා තබා කුහර රහිතව පවත්වා ගැනීමේ නියමය පැහැර හැරීම', ta: 'உறிஞ்சு குழிகள் அல்லது கழிவுநீர்த் தொட்டிகளை முத்திரையிட்டுப் பராமரிக்கும் கட்டளையை மீறியமை' },
+                    { code: '7(10)', si: 'බලයලත් නිලධාරියා විසින් නියම කරන ලද වෙනත් මදුරු මර්දන පියවර ගැනීම පැහැර හැරීම', ta: 'அதிகாரமளிக்கப்பட்ட உத்தியோகத்தர் விதித்த ஏனைய நுளம்பு ஒழிப்பு நடவடிக்கைகளை எடுக்கத் தவறியமை' }
+                ]
+            },
+            sec2_direct: {
+                hasHistory: false, hasNotice: false, hasSpotFine: false,
+                si: {
+                    name: '2 වගන්තිය (අ – උ) — සෘජු මහජන සෞඛ්‍ය පීඩා වැරදි (3 වගන්තිය)',
+                    penalty: 'වරද: 3(1) | දඬුවම: 3(2) රු. 3,000 ට නොඅඩු රු. 25,000 ට නොවැඩි දඩ (3(3) පළාත් සභා අරමුදලට)'
+                },
+                ta: {
+                    name: 'பிரிவு 2 (அ – உ) — நேரடி பொதுச் சுகாதாரத் தொல்லைக் குற்றங்கள் (பிரிவு 3)',
+                    penalty: 'குற்றம்: 3(1) | தண்டனை: 3(2) ரூ. 3,000 குறையாத ரூ. 25,000 மிகாத அபராதம் (மாகாண சபை நிதியத்திற்கு)'
+                },
+                clauses: [
+                    { code: '2(අ)', si: 'කාණුවකට, අගලකට, ජල පාරකට, ළිඳකට හෝ වාරි මාර්ගයකට අපද්‍රව්‍ය, කසළ, මළකුණක් හෝ දුගඳ හමන ද්‍රව්‍ය දැමීම හෝ ගලා යාමට සැලැස්වීම', ta: 'வடிகால், நீரோடை, கிணறு அல்லது நீர்ப்பாசன வாய்க்காலில் கழிவுகள், குப்பைகள் அல்லது துர்நாற்றமுள்ள பொருட்களைக் கொட்டுதல் அல்லது ஓடச் செய்தல்' },
+                    { code: '2(ආ)', si: 'වෙළඳ ස්ථානයක හෝ මාර්ගයක මනුෂ්‍ය ආහාරයට අයෝග්‍ය මස්, මාළු, පළතුරු, එළවළු හෝ සතෙකු තැබීම', ta: 'விற்பனை நிலையம் அல்லது வீதியில் மனித உணவுக்குத் தகுதியற்ற இறைச்சி, மீன், பழங்கள் அல்லது காய்கறிகளை வைத்திருத்தல்' },
+                    { code: '2(ඇ)', si: 'මනුෂ්‍ය ආහාරයට හෝ පානයට නුසුදුසු දෙයක් විකිණීම හෝ විකිණීමට ප්‍රසිද්ධියේ තබා තිබීම', ta: 'மனித உணவு அல்லது பானத்திற்குப் பொருத்தமற்ற பொருளை விற்பனை செய்தல் அல்லது விற்பனைக்கு வைத்திருத்தல்' },
+                    { code: '2(ඈ)', si: 'වීථියකට, පාරකට, පොදු ස්ථානයකට හෝ කාණුවකට පස්, අපජලය, කුණු, කසළ හෝ බිඳුණු වීදුරු විසි කිරීම', ta: 'வீதி, பொது இடம் அல்லது வடிகாலில் மண், கழிவுநீர், குப்பைகள் அல்லது உடைந்த கண்ணாடிகளை வீசுதல்' },
+                    { code: '2(ඉ)', si: 'ප්‍රධාන මාර්ගයක් හෝ ප්‍රවේශ මාර්ගයක් අපවිත්‍ර වන සේ ජල මූලාශ්‍රයකින් වාහන සේදීම', ta: 'பிரதான வீதி அல்லது அணுகுபாதை அசுத்தமாகும் வகையில் நீர் மூலத்தைப் பயன்படுத்தி வாகனங்களைக் கழுவுதல்' },
+                    { code: '2(ඊ)', si: 'මාර්ගයක හෝ ප්‍රසිද්ධ ස්ථානයක සතුන්ට මළපහ කිරීමට ඉඩ හැරීම', ta: 'வீதி அல்லது பொது இடத்தில் விலங்குகள் மலம் கழிக்க இடமளித்தல்' },
+                    { code: '2(උ)', si: 'නිසි ආවරණ භාජනයක් නොමැතිව කසළ ගොඩක්, සත්ව කොටස් හෝ දුගඳ හමන දෙයක් තැබීම හෝ ශුද්ධ නොකිරීම', ta: 'முறையான மூடிய கொள்கலன் இன்றி குப்பைக் குவியல், விலங்குப் பகுதிகள் அல்லது துர்நாற்றமுள்ள பொருட்களை வைத்திருத்தல்' }
+                ]
+            },
+            sec2_notice: {
+                hasHistory: true, hasNotice: true, hasSpotFine: false,
+                si: {
+                    name: '2 වගන්තිය (ඌ – ද) + 4 වගන්තිය — මහජන පීඩා ලිඛිත දැන්වීම් පැහැර හැරීම',
+                    penalty: 'වරද: 4(2) හා 8(1) | දඬුවම: 4(3) හා 8(2)(අ)/(ආ) + 8(3) දිනකට රු. 200 අතිරේක දඩ'
+                },
+                ta: {
+                    name: 'பிரிவு 2 (ஊ – த) + பிரிவு 4 — பொதுத் தொல்லை எழுத்துமூல அறிவித்தலை மீறுதல்',
+                    penalty: 'குற்றம்: 4(2) & 8(1) | தண்டனை: 4(3) & 8(2)(அ)/(ஆ) + 8(3) நாளுக்கு ரூ. 200 மேலதிக அபராதம்'
+                },
+                clauses: [
+                    { code: '2(ඌ)', si: 'ස්ථානය අපවිත්‍ර ලෙස හෝ පැළෑටිවලින් ගහන වීමට ඉඩහැර සෞඛ්‍ය පීඩාවක් ඇති කිරීම (4(1)(අ) දැන්වීම පැහැර හැරීම)', ta: 'இடத்தை அசுத்தமாக அல்லது புதர்கள் மண்டியதாக வைத்திருந்து சுகாதாரத் தொல்லை ஏற்படுத்துதல் (4(1)(அ) அறிவித்தலை மீறுதல்)' },
+                    { code: '2(එ)', si: 'මහජන සෞඛ්‍යයට අහිතකර දුගඳ හමන අගලක්, කාණුවක් හෝ වැසිකිළි වළක් තබා ගැනීම (4(1)(ආ))', ta: 'துர்நாற்றமுள்ள வடிகால், குழி அல்லது மலசலகூடக் குழியை வைத்திருத்தல் (4(1)(ஆ))' },
+                    { code: '2(ඒ)', si: 'හරකුන්, එළුවන්, ඌරන්, කුකුළන් ආදී සතුන් ප්‍රමිතියෙන් බැහැරව පීඩාවක් වන සේ ඇති කිරීම (4(1)(ඇ))', ta: 'மாடு, ஆடு, பன்றி, கோழி போன்ற விலங்குகளைத் தொல்லை ஏற்படும் வகையில் வளர்த்தல் (4(1)(இ))' },
+                    { code: '2(ඔ)', si: 'ගරා වැටුණු හෝ අනතුරුදායක ගොඩනැගිල්ලක් හෝ තාප්පයක් තිබෙන්නට හැරීම (4(1)(ඈ))', ta: 'இடிந்து விழும் நிலையில் உள்ள ஆபத்தான கட்டிடம் அல்லது மதிலை வைத்திருத்தல் (4(1)(ஈ))' },
+                    { code: '2(ඕ)', si: 'පල් වී තිබෙන අපජලය රැඳීමට හෝ වැසිකිළි වළක අපද්‍රව්‍ය පිටතට ගලා යාමට/කාන්දු වීමට ඉඩහැරීම (4(1)(ඊ))', ta: 'தேங்கிய கழிவுநீர் அல்லது மலசலகூடக் குழி கழிவுகள் வெளியே கசிய/ஓட இடமளித்தல் (4(1)(ஊ))' },
+                    { code: '2(ක)', si: 'බලපත්‍ර කොන්දේසි උල්ලංඝනය කරමින් හෝ මහජන පීඩාවක් වන සේ කර්මාන්ත ශාලාවක්/ව්‍යාපාරයක් පවත්වා ගැනීම (4(1)(උ))', ta: 'அனுமதிப்பத்திர நிபந்தனைகளை மீறி அல்லது பொதுத் தொல்லை ஏற்படும் வகையில் தொழிற்சாலை/வணிகம் நடத்துதல் (4(1)(உ))' },
+                    { code: '2(ග)', si: 'මහජන පීඩාවක් හෝ සෞඛ්‍යයට බාධාවක් වන සේ භාණ්ඩයක්, ද්‍රව්‍යයක් හෝ ද්‍රවයක් තබා ගැනීම (4(1)(ඌ))', ta: 'பொதுச் சுகாதாரத்திற்குப் பாதிப்பான பொருள் அல்லது திரவத்தை வைத்திருத்தல் (4(1)(ஊ))' },
+                    { code: '2(ච)', si: 'ව්‍යාපාරික හෝ විවෘත ස්ථානයක අධික ශබ්දයෙන් ශබ්ද විකාශන/මාධ්‍ය මගින් පීඩා කිරීම (4(1)(එ))', ta: 'வணிக அல்லது திறந்த இடத்தில் அதிக ஒலிபெருக்கி சத்தத்தால் தொல்லை ஏற்படுத்துதல் (4(1)(எ))' },
+                    { code: '2(ජ)', si: 'පෞද්ගලික වාසස්ථානයක අසල්වැසියන්ට පීඩා වන සේ අධික ශබ්ද විකාශනය කිරීම (4(1)(ඒ))', ta: 'தனியார் குடியிருப்பில் அயலவர்களுக்குத் தொல்லையாக அதிக சத்தம் எழுப்புதல் (4(1)(ஏ))' },
+                    { code: '2(ට)', si: 'නේවාසික, පාසල් හෝ රෝහල් ආශ්‍රිතව පීඩාකාරී ශබ්ද ජනිත වන සේ කාර්මික/ව්‍යාපාරික කටයුතු කිරීම (4(1)(ඔ))', ta: 'குடியிருப்பு, பாடசாலை அல்லது வைத்தியசாலைக்குத் தொல்லையாக சத்தத்தை உருவாக்கும் தொழில் செய்தல் (4(1)(ஒ))' },
+                    { code: '2(ඩ)', si: 'මාර්ගයක්, පදික වේදිකාවක් හෝ කාණුවක් අවහිර වන සේ අනවසර ඉදිකිරීම් හෝ ද්‍රව්‍ය ගබඩා කිරීම (4(1)(ඕ))', ta: 'வீதி, நடைபாதை அல்லது வடிகாலைத் தடுக்கும் வகையில் சட்டவிரோத கட்டுமானம் அல்லது பொருட்கள் குவித்தல் (4(1)(ஓ))' },
+                    { code: '2(ත)', si: 'මාර්ගයකට, කාණුවකට හෝ යාබද ඉඩමකට අපජලය හෝ වැසිකිළි/කැසිකිළි අපද්‍රව්‍ය ගලා යාමට සැලැස්වීම (4(1)(ක))', ta: 'வீதி, வடிகால் அல்லது அயல் காணியில் கழிவுநீர் அல்லது மலசலகூடக் கழிவுகளை ஓடச் செய்தல் (4(1)(க))' },
+                    { code: '2(ද)', si: 'ස්වභාවික ජලය බැස යාමට ඇති ජල මාර්ග අවහිර කිරීම (4(1)(ග))', ta: 'இயற்கை நீர் வழிந்தோடும் நீர்வழிகளைத் தடுத்தல் (4(1)(ங))' }
+                ]
+            },
+            sec11_12_obstruct: {
+                hasHistory: false, hasNotice: false, hasSpotFine: false,
+                si: {
+                    name: '11 හා 12 වගන්ති — නිලධාරියාට බාධා කිරීම / මර්දන පියවර අඩාල කිරීම',
+                    penalty: '11(2): රු. 10,000–50,000 දඩ හෝ මාස 6 සිර | 12(2): රු. 5,000–25,000 දඩ සහ 12(3) යථාවත් කිරීමේ නියෝගය'
+                },
+                ta: {
+                    name: 'பிரிவு 11 & 12 — உத்தியோகத்தருக்குத் தடையை ஏற்படுத்துதல் / தடுப்பு நடவடிக்கைகளைச் சீர்குலைத்தல்',
+                    penalty: '11(2): ரூ. 10,000–50,000 அபராதம் அல்லது 6 மாத சிறை | 12(2): ரூ. 5,000–25,000 அபராதம் மற்றும் 12(3) கட்டளை'
+                },
+                clauses: [
+                    { code: '11(1)', si: 'බලයලත් නිලධාරියා නීත්‍යානුකූලව රාජකාරි ඉටු කිරීමේදී දැන දැනම හෝ හිතාමතාම විරෝධය පෑම හෝ බාධා කිරීම', ta: 'அதிகாரமளிக்கப்பட்ட உத்தியோகத்தர் சட்டபூர்வ கடமையை ஆற்றும்போது அறிந்தே அல்லது வேண்டுமென்றே எதிர்ப்புத் தெரிவித்தல் அல்லது தடையை ஏற்படுத்துதல்' },
+                    { code: '12(1)(අ)', si: 'පරිශ්‍රයක සිදු කරනු ලබන මදුරුවන් බෝවීම වැළැක්වීමේ පියවර අඩාල කරවීමට ඉඩ ඇති ක්‍රියාවක් හිතාමතාම සිදු කිරීම', ta: 'நுளம்புப் பெருக்கத் தடுப்பு நடவடிக்கைகளைப் பாதிக்கும் செயலை வேண்டுமென்றே செய்தல்' },
+                    { code: '12(1)(ආ)', si: 'මහජන පීඩා වැළැක්වීමේ පියවරවල කාර්යක්ෂමතාව අඩු කිරීමට ඉඩ ඇති ක්‍රියාවක් හිතාමතාම සිදු කිරීම', ta: 'பொதுத் தொல்லைத் தடுப்பு நடவடிக்கைகளின் செயற்திறனைக் குறைக்கும் செயலை வேண்டுமென்றே செய்தல்' }
+                ]
+            }
+        };
+
+        const CAPACITIES = {
+            si: [
+                { val: 'පදිංචිකරු', label: 'පදිංචිකරු (Occupier)' },
+                { val: 'අයිතිකරු', label: 'අයිතිකරු (Owner)' },
+                { val: 'භාරකරු', label: 'භාරකරු (Caretaker)' },
+                { val: 'අයිතිකරු සහ පදිංචිකරු', label: 'අයිතිකරු සහ පදිංචිකරු' }
+            ],
+            ta: [
+                { val: 'குடியிருப்பாளர்', label: 'குடியிருப்பாளர் (Occupier)' },
+                { val: 'உரிமையாளர்', label: 'உரிமையாளர் (Owner)' },
+                { val: 'பொறுப்பாளர்', label: 'பொறுப்பாளர் (Caretaker)' },
+                { val: 'உரிமையாளரும் குடியிருப்பாளரும்', label: 'உரிமையாளரும் குடியிருப்பாளரும்' }
+            ]
+        };
+
+        const UI = {
+            si: {
+                appTitle: 'PHI නීතිමය කටයුතු පද්ධතිය',
+                btnDashboard: 'ප්‍රධාන පුවරුව',
+                builderTitle: 'බස්නාහිර පළාත් මහජන සෞඛ්‍ය පීඩා ප්‍රඥප්තිය (2012 අංක 03)',
+                tabForm: 'දත්ත ඇතුළත් කිරීම',
+                tabPreview: 'A4 පෙරදසුන (පිටු 4)',
+                btnSample: 'උදාහරණ දත්ත',
+                btnClear: 'හිස් කරන්න',
+                btnSave: 'සුරකින්න',
+                btnPrint: 'Print / PDF ගන්න',
+                secATitle: 'අධිකරණ, බල සීමා, ලාංඡන සහ නිලධාරී විස්තර',
+                secASub: 'බස්නාහිර පළාත් නිලධාරී විස්තර',
+                emblemTitle: 'රාජ්‍ය ලාංඡනය (State Emblem)',
+                emblemBw: 'කළු-සුදු (B&W)',
+                emblemColor: 'වර්ණ (Color)',
+                emblemUpload: 'ලාංඡනය වෙනස් කරන්න',
+                lblCourt: 'මහේස්ත්‍රාත් අධිකරණය (නගරය)',
+                phCourt: 'උදා: කඩුවෙල / ගම්පහ / කොළඹ',
+                lblCourtNo: 'අධිකරණ අංකය',
+                lblLocalAuth: 'පළාත් පාලන බල සීමාව (විකල්ප)',
+                phLocalAuth: 'උදා: කඩුවෙල මහ නගර සභා',
+                localAuthPresets: ['කඩුවෙල මහ නගර සභා', 'මහරගම නගර සභා', 'ගම්පහ මහ නගර සභා', 'කළුතර නගර සභා'],
+                clearChip: 'ඉවත් කරන්න',
+                lblPhiName: 'පැමිණිලිකරුගේ නම (PHI)',
+                phPhiName: 'උදා: ඩී. කේ. නාලක රුවන්',
+                lblPhiArea: 'කොට්ඨාශය (PHI Area)',
+                phPhiArea: 'උදා: මාලඹේ',
+                lblWitnesses: 'සාක්ෂිකරුවන් (Witnesses)',
+                btnAddWitness: 'සාක්ෂියක් එක් කරන්න',
+                phWitness: 'නම, තනතුර, කොට්ඨාශය',
+                secBTitle: 'විත්තිකරු, දින සහ ඉදිරිපත්කිරීම්',
+                secBSub: 'විත්තිකරුගේ විස්තර, තත්ත්වය සහ ලේඛන',
+                lblAccusedName: 'විත්තිකරුගේ සම්පූර්ණ නම',
+                phAccusedName: 'උදා: එම්. පී. නිමල් පෙරේරා',
+                lblAccusedNic: 'හැඳුනුම්පත් අංකය (NIC)',
+                lblAccusedAddr: 'ලිපිනය (වරද සිදු වූ පරිශ්‍රය)',
+                phAccusedAddr: 'උදා: නො. 128/A, කහන්තොට පාර, මාලඹේ',
+                lblCapacity: 'විත්තිකරුගේ තත්ත්වය',
+                lblOffenseDate: 'පරීක්ෂණ / වරද සිදු වූ දිනය',
+                lblFilingDate: 'නඩු පවරන දිනය',
+                lblSubmissions: 'ඉදිරිපත්කිරීම් (Productions)',
+                btnAddSub: 'ඉදිරිපත්කිරීමක් එක් කරන්න',
+                chkStatement: 'විත්තිකරු විසින් අත්සන් තබන ලද ප්‍රකාශය.',
+                chkBond: 'විත්තිකරු නියමිත දින ගරු අධිකරණය වෙත පැමිණෙන බවට අත්සන් කරන ලද බැඳුම්කරය.',
+                phCustomSub: 'උදා: වැටලීම් ඡායාරූප ඇල්බමය',
+                secCTitle: 'ප්‍රඥප්ති කාණ්ඩය, වගන්ති සහ චෝදනා',
+                secCSub: '2012 අංක 03 බස්නාහිර පළාත් ප්‍රඥප්තිය',
+                lblCategory: 'නඩු පැවරීමේ වර්ගය (Prosecution Category)',
+                lblHistory: 'වරදෙහි ස්වභාවය (8(2) දණ්ඩන වගන්තිය)',
+                histFirst: 'ප්‍රථම වරද — 8(2)(අ)',
+                histSecond: 'දෙවන / පසු වරද — 8(2)(ආ)',
+                noticeBoxTitle: 'ලිඛිත දැන්වීම් විස්තර (4 / 7 වගන්ති)',
+                lblNoticeNo: 'දැන්වීම් අංකය',
+                lblNoticeDate: 'නිකුත් කළ දිනය',
+                lblNoticeDays: 'ලබා දුන් කාලය',
+                spotfineBoxTitle: 'ස්ථානීය දඩ දැන්වීම් විස්තර (6(1) – 6(2) වගන්ති)',
+                lblSfNo: 'දඩ දැන්වීම් අංකය',
+                lblSfDate: 'නිකුත් කළ දිනය',
+                lblSfAmount: 'දඩ මුදල (රු.)',
+                modeSingle: 'තනි පොදු චෝදනාව',
+                modeMultiple: 'චෝදනා කිහිපයක්',
+                btnAddCharge: '+ චෝදනාවක් එක් කරන්න',
+                chargeSingleTitle: 'පොදු චෝදනාව',
+                chargeMultiTitle: (n) => `චෝදනාව ${n}`,
+                removeBtn: 'ඉවත් කරන්න',
+                clausesLbl: 'අදාළ ප්‍රඥප්ති වගන්ති තෝරන්න (Select Clauses):',
+                chargeDescLbl: 'චෝදනා විස්තරය (අවශ්‍ය පරිදි සංස්කරණය කරන්න):',
+                phChargeDesc: 'වගන්තියක් තෝරා ගන්න හෝ චෝදනාව මෙහි ටයිප් කරන්න...',
+                noneSelected: 'තෝරා නැත',
+                previewBar: 'A4 මුද්‍රණ පෙරදසුන (පිටු 4: පැමිණිල්ල + චෝදනා පත්‍ර 2 + විනිසුරු සටහන් පිටුව)',
+                toastSample: 'බස්නාහිර පළාත් උදාහරණ දත්ත ඇතුළත් කරන ලදී!',
+                toastClear: 'පෝරමය හිස් කරන ලදී.',
+                toastSaved: 'නඩු වාර්තාව සාර්ථකව සුරකින ලදී!',
+                toastNeedName: 'කරුණාකර විත්තිකරුගේ නම ඇතුළත් කරන්න!',
+                toastEmblemSet: 'නව රාජ්‍ය ලාංඡනය යොදන ලදී!',
+                toastEmblemReset: 'මුල් රාජ්‍ය ලාංඡනය නැවත යොදන ලදී.',
+                toastImgLarge: 'රූපය 1.5MB ට වඩා කුඩා විය යුතුය.'
+            },
+            ta: {
+                appTitle: 'பொதுச் சுகாதார பரிசோதகர் சட்ட நடவடிக்கை அமைப்பு',
+                btnDashboard: 'முகப்புப் பலகை',
+                builderTitle: 'மேல் மாகாண பொதுச் சுகாதாரத் தொல்லை நியதிச்சட்டம் (2012 இல. 03)',
+                tabForm: 'தரவு உள்ளீடு',
+                tabPreview: 'A4 முன்னோட்டம் (4 பக்கங்கள்)',
+                btnSample: 'மாதிரித் தரவு',
+                btnClear: 'துடைக்கவும்',
+                btnSave: 'சேமிக்கவும்',
+                btnPrint: 'Print / PDF எடுக்கவும்',
+                secATitle: 'நீதிமன்றம், அதிகார எல்லை, இலச்சினை மற்றும் உத்தியோகத்தர் விபரங்கள்',
+                secASub: 'மேல் மாகாண உத்தியோகத்தர் விபரங்கள்',
+                emblemTitle: 'அரச இலச்சினை (State Emblem)',
+                emblemBw: 'கறுப்பு-வெள்ளை (B&W)',
+                emblemColor: 'நிறம் (Color)',
+                emblemUpload: 'இலச்சினையை மாற்றவும்',
+                lblCourt: 'நீதவான் நீதிமன்றம் (நகரம்)',
+                phCourt: 'உதா: கடுவெல / கம்பஹா / கொழும்பு',
+                lblCourtNo: 'நீதிமன்ற இலக்கம்',
+                lblLocalAuth: 'உள்ளூராட்சி அதிகார எல்லை (விருப்பமானது)',
+                phLocalAuth: 'உதா: கடுவெல மாநகர சபை',
+                localAuthPresets: ['கடுவெல மாநகர சபை', 'மஹரகம நகர சபை', 'கம்பஹா மாநகர சபை', 'கொழும்பு மாநகர சபை'],
+                clearChip: 'நீக்குக',
+                lblPhiName: 'முறைப்பாட்டாளர் பெயர் (PHI)',
+                phPhiName: 'உதா: க. ரமேஷ் குமார்',
+                lblPhiArea: 'பிரிவு / பிரதேசம் (PHI Area)',
+                phPhiArea: 'உதா: மாலபே',
+                lblWitnesses: 'சாட்சிகள் (Witnesses)',
+                btnAddWitness: 'சாட்சியைச் சேர்க்கவும்',
+                phWitness: 'பெயர், பதவி, பிரிவு',
+                secBTitle: 'பிரதிவாதி, திகதிகள் மற்றும் சமர்ப்பிப்புகள்',
+                secBSub: 'பிரதிவாதி விபரங்கள், தகுதி மற்றும் ஆவணங்கள்',
+                lblAccusedName: 'பிரதிவாதியின் முழுப் பெயர்',
+                phAccusedName: 'உதா: சு. நடராஜா',
+                lblAccusedNic: 'தேசிய அடையாள அட்டை இல. (NIC)',
+                lblAccusedAddr: 'முகவரி (குற்றம் இடம்பெற்ற வளாகம்)',
+                phAccusedAddr: 'உதா: இல. 128/A, கஹந்தோட்ட வீதி, மாலபே',
+                lblCapacity: 'பிரதிவாதியின் தகுதி',
+                lblOffenseDate: 'பரிசோதனை / குற்றம் இடம்பெற்ற திகதி',
+                lblFilingDate: 'வழக்குத் தாக்கல் திகதி',
+                lblSubmissions: 'சமர்ப்பிப்புகள் (Productions)',
+                btnAddSub: 'புதிய சமர்ப்பிப்பைச் சேர்க்கவும்',
+                chkStatement: 'பிரதிவாதியினால் கையொப்பமிடப்பட்ட வாக்குமூலம்.',
+                chkBond: 'குறித்த திகதியில் கௌரவ நீதவான் நீதிமன்றில் ஆஜராகுவதாகப் பிரதிவாதியினால் கையொப்பமிடப்பட்ட பிணைப்பத்திரம்.',
+                phCustomSub: 'உதா: பரிசோதனைப் புகைப்படத் தொகுப்பு',
+                secCTitle: 'நியதிச்சட்ட வகை, பிரிவுகள் மற்றும் குற்றச்சாட்டுகள்',
+                secCSub: '2012 ஆம் ஆண்டின் 03 ஆம் இலக்க மேல் மாகாண நியதிச்சட்டம்',
+                lblCategory: 'வழக்குத் தாக்கல் வகை (Prosecution Category)',
+                lblHistory: 'குற்றத்தின் தன்மை (8(2) தண்டனைப் பிரிவு)',
+                histFirst: 'முதல் குற்றம் — 8(2)(அ)',
+                histSecond: 'இரண்டாம் / தொடர் குற்றம் — 8(2)(ஆ)',
+                noticeBoxTitle: 'எழுத்துமூல அறிவித்தல் விபரங்கள் (பிரிவு 4 / 7)',
+                lblNoticeNo: 'அறிவித்தல் இல.',
+                lblNoticeDate: 'வழங்கிய திகதி',
+                lblNoticeDays: 'வழங்கிய கால அவகாசம்',
+                spotfineBoxTitle: 'உடனடி அபராத அறிவித்தல் விபரங்கள் (பிரிவு 6(1) – 6(2))',
+                lblSfNo: 'அபராத அறிவித்தல் இல.',
+                lblSfDate: 'வழங்கிய திகதி',
+                lblSfAmount: 'அபராதத் தொகை (ரூ.)',
+                modeSingle: 'ஒரே பொதுக் குற்றச்சாட்டு',
+                modeMultiple: 'பல குற்றச்சாட்டுகள்',
+                btnAddCharge: '+ குற்றச்சாட்டைச் சேர்க்கவும்',
+                chargeSingleTitle: 'பொதுக் குற்றச்சாட்டு',
+                chargeMultiTitle: (n) => `குற்றச்சாட்டு ${n}`,
+                removeBtn: 'நீக்குக',
+                clausesLbl: 'உரிய நியதிச்சட்டப் பிரிவுகளைத் தெரிவு செய்க:',
+                chargeDescLbl: 'குற்றச்சாட்டு விபரம் (தேவையானவாறு திருத்தவும்):',
+                phChargeDesc: 'பிரிவைத் தெரிவு செய்க அல்லது குற்றச்சாட்டை இங்கு தட்டச்சு செய்க...',
+                noneSelected: 'தெரிவு இல்லை',
+                previewBar: 'A4 அச்சு முன்னோட்டம் (4 பக்கங்கள்: முறைப்பாடு + 2 குற்றப்பத்திரிகை + நீதவான் குறிப்புப் பக்கம்)',
+                toastSample: 'மேல் மாகாண மாதிரித் தரவு உள்ளிடப்பட்டது!',
+                toastClear: 'படிவம் துடைக்கப்பட்டது.',
+                toastSaved: 'வழக்குப் பதிவு வெற்றிகரமாகச் சேமிக்கப்பட்டது!',
+                toastNeedName: 'தயவுசெய்து பிரதிவாதியின் பெயரை உள்ளிடவும்!',
+                toastEmblemSet: 'புதிய அரச இலச்சினை சேர்க்கப்பட்டது!',
+                toastEmblemReset: 'ஆரம்ப அரச இலச்சினை மீளமைக்கப்பட்டது.',
+                toastImgLarge: 'படம் 1.5MB இற்கும் குறைவாக இருக்க வேண்டும்.'
+            }
+        };
+
+        // 100% Fictional Western Province Dummy Data
+        const WP_SAMPLE = {
+            si: {
+                court: 'කඩුවෙල',
+                courtNo: '01',
+                localAuthority: 'කඩුවෙල මහ නගර සභා',
+                phiName: 'ඩී. කේ. නාලක රුවන්',
+                phiArea: 'මාලඹේ',
+                witnesses: [
+                    'එච්. එම්. කසුන් ප්‍රදීප්, මහජන සෞඛ්‍ය පරීක්ෂක, බත්තරමුල්ල',
+                    'ඩී. කේ. නාලක රුවන්, මහජන සෞඛ්‍ය පරීක්ෂක, මාලඹේ'
+                ],
+                accusedName: 'එම්. පී. නිමල් පෙරේරා',
+                accusedNic: '852341090V',
+                accusedAddress: 'නො. 128/A, කහන්තොට පාර, මාලඹේ',
+                offenseDate: '2026-11-24',
+                filingDate: '2026-11-29',
+                noticeNo: 'WP/N/2026/042',
+                noticeDate: '2026-11-15',
+                noticeDays: 'දින 07',
+                sfNo: 'WP/SF/2026/118',
+                sfDate: '2026-11-14',
+                sfAmount: '2,000.00',
+                customSubmissions: ['වැටලීම් ඡායාරූප ඇල්බමය.']
+            },
+            ta: {
+                court: 'கடுவெல',
+                courtNo: '01',
+                localAuthority: 'கடுவெல மாநகர சபை',
+                phiName: 'க. ரமேஷ் குமார்',
+                phiArea: 'மாலபே',
+                witnesses: [
+                    'செ. வினோத், பொதுச் சுகாதார பரிசோதகர், பத்தரமுல்ல',
+                    'க. ரமேஷ் குமார், பொதுச் சுகாதார பரிசோதகர், மாலபே'
+                ],
+                accusedName: 'சு. நடராஜா',
+                accusedNic: '852341090V',
+                accusedAddress: 'இல. 128/A, கஹந்தோட்ட வீதி, மாலபே',
+                offenseDate: '2026-11-24',
+                filingDate: '2026-11-29',
+                noticeNo: 'WP/N/2026/042',
+                noticeDate: '2026-11-15',
+                noticeDays: '07 நாட்கள்',
+                sfNo: 'WP/SF/2026/118',
+                sfDate: '2026-11-14',
+                sfAmount: '2,000.00',
+                customSubmissions: ['பரிசோதனைப் புகைப்படத் தொகுப்பு.']
+            }
+        };
+
+        // State
+        let currentLang = 'si';
+        let currentCaseId = null;
+        let currentCategory = 'sec5_mosquito';
+        let offenceHistory = 'first'; // 'first' | 'second'
+        let witnesses = [];
+        let customSubmissions = [];
+        let chargeMode = 'single';
+        let charges = [];
+
+        const WP_OFFICER_KEY = (lang) => `phi_legal_wp_officer_${lang}_v1`;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            PHICommon.registerSW('../sw.js');
+            currentLang = PHICommon.saveLang(PHICommon.getLang());
+            applyEmblemUI();
+            charges = [createEmptyCharge()];
+            setDefaultDates();
+            applyLanguageUI();
+            loadOfficerDefaults(currentLang);
+
+            // Check URL params for Edit or Print from Dashboard
+            const params = new URLSearchParams(window.location.search);
+            const caseId = params.get('caseId');
+            const autoPrint = params.get('print') === '1';
+            if (caseId) {
+                const existing = PHICommon.getCaseById(caseId);
+                if (existing) {
+                    populateCase(existing);
+                    if (autoPrint) setTimeout(() => triggerPrint(), 400);
+                }
+            }
+
+            updatePreview();
+            lucide.createIcons();
+        });
+
+        function createEmptyCharge() {
+            const cat = WP_CATEGORIES[currentCategory];
+            const firstCode = cat.clauses[0] ? cat.clauses[0].code : '';
+            return {
+                id: 'wp_chg_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                clauses: firstCode ? [firstCode] : [],
+                text: ''
+            };
+        }
+
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            if (!document.getElementById('inp-filing-date').value) document.getElementById('inp-filing-date').value = today;
+            if (!document.getElementById('inp-offense-date').value) {
+                const d = new Date(); d.setDate(d.getDate() - 3);
+                document.getElementById('inp-offense-date').value = d.toISOString().split('T')[0];
+            }
+            if (!document.getElementById('inp-notice-date').value) {
+                const d = new Date(); d.setDate(d.getDate() - 12);
+                document.getElementById('inp-notice-date').value = d.toISOString().split('T')[0];
+            }
+            if (!document.getElementById('inp-sf-date').value) {
+                const d = new Date(); d.setDate(d.getDate() - 14);
+                document.getElementById('inp-sf-date').value = d.toISOString().split('T')[0];
+            }
+        }
+
+        function setLanguage(lang) {
+            const prev = currentLang;
+            currentLang = PHICommon.saveLang(lang);
+            if (prev !== currentLang) {
+                loadOfficerDefaults(currentLang);
+                charges.forEach((c, idx) => {
+                    if (c.clauses && c.clauses.length > 0) autoComposeChargeText(idx);
+                });
+            }
+            applyLanguageUI();
+            updatePreview();
+        }
+
+        function applyLanguageUI() {
+            const t = UI[currentLang];
+            const btnSi = document.getElementById('lang-btn-si');
+            const btnTa = document.getElementById('lang-btn-ta');
+            if (currentLang === 'si') {
+                btnSi.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white shadow transition';
+                btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            } else {
+                btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white shadow transition';
+                btnSi.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            }
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+            setText('ui-app-title', t.appTitle);
+            setText('ui-btn-dashboard', t.btnDashboard);
+            setText('ui-builder-title', t.builderTitle);
+            setText('tab-btn-form', t.tabForm);
+            setText('tab-btn-preview', t.tabPreview);
+            setText('ui-btn-sample', t.btnSample);
+            setText('ui-btn-clear', t.btnClear);
+            setText('ui-btn-save', t.btnSave);
+            setText('ui-btn-print', t.btnPrint);
+
+            setText('ui-secA-title', t.secATitle);
+            setText('ui-secA-sub', t.secASub);
+            setText('ui-emblem-title', t.emblemTitle);
+            setText('btn-emblem-bw', t.emblemBw);
+            setText('btn-emblem-color', t.emblemColor);
+            setText('ui-emblem-upload', t.emblemUpload);
+            setText('ui-lbl-court', t.lblCourt);
+            setPh('inp-court', t.phCourt);
+            setText('ui-lbl-court-no', t.lblCourtNo);
+            setText('ui-lbl-local-auth', t.lblLocalAuth);
+            setPh('inp-local-authority', t.phLocalAuth);
+            setText('ui-lbl-phi-name', t.lblPhiName);
+            setPh('inp-phi-name', t.phPhiName);
+            setText('ui-lbl-phi-area', t.lblPhiArea);
+            setPh('inp-phi-area', t.phPhiArea);
+            setText('ui-lbl-witnesses', t.lblWitnesses);
+            setText('ui-btn-add-witness', t.btnAddWitness);
+
+            setText('ui-secB-title', t.secBTitle);
+            setText('ui-secB-sub', t.secBSub);
+            setText('ui-lbl-accused-name', t.lblAccusedName);
+            setPh('inp-accused-name', t.phAccusedName);
+            setText('ui-lbl-accused-nic', t.lblAccusedNic);
+            setText('ui-lbl-accused-addr', t.lblAccusedAddr);
+            setPh('inp-accused-address', t.phAccusedAddr);
+            setText('ui-lbl-capacity', t.lblCapacity);
+            setText('ui-lbl-offense-date', t.lblOffenseDate);
+            setText('ui-lbl-filing-date', t.lblFilingDate);
+            setText('ui-lbl-submissions', t.lblSubmissions);
+            setText('ui-btn-add-sub', t.btnAddSub);
+            setText('ui-chk-statement', t.chkStatement);
+            setText('ui-chk-bond', t.chkBond);
+
+            setText('ui-secC-title', t.secCTitle);
+            setText('ui-secC-sub', t.secCSub);
+            setText('ui-lbl-category', t.lblCategory);
+            setText('ui-lbl-history', t.lblHistory);
+            setText('btn-hist-first', t.histFirst);
+            setText('btn-hist-second', t.histSecond);
+            document.querySelector('#ui-notice-box-title span').textContent = t.noticeBoxTitle;
+            setText('ui-lbl-notice-no', t.lblNoticeNo);
+            setText('ui-lbl-notice-date', t.lblNoticeDate);
+            setText('ui-lbl-notice-days', t.lblNoticeDays);
+            document.querySelector('#ui-spotfine-box-title span').textContent = t.spotfineBoxTitle;
+            setText('ui-lbl-sf-no', t.lblSfNo);
+            setText('ui-lbl-sf-date', t.lblSfDate);
+            setText('ui-lbl-sf-amount', t.lblSfAmount);
+
+            setText('btn-mode-single', t.modeSingle);
+            setText('btn-mode-multiple', t.modeMultiple);
+            setText('ui-btn-add-charge', t.btnAddCharge);
+            setText('ui-preview-bar', t.previewBar);
+
+            renderCapacitySelect();
+            renderCategorySelect();
+            renderLocalAuthChips();
+            renderWitnesses();
+            renderCustomSubmissions();
+            updateCategoryPanels();
+            renderChargesUI();
+            lucide.createIcons();
+        }
+
+        function renderCapacitySelect() {
+            const sel = document.getElementById('inp-capacity');
+            const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+            sel.innerHTML = CAPACITIES[currentLang].map(c => `<option value="${c.val}">${c.label}</option>`).join('');
+            sel.selectedIndex = Math.min(prevIdx, CAPACITIES[currentLang].length - 1);
+        }
+
+        function renderCategorySelect() {
+            const sel = document.getElementById('inp-category');
+            sel.innerHTML = Object.keys(WP_CATEGORIES).map(key =>
+                `<option value="${key}">${WP_CATEGORIES[key][currentLang].name}</option>`
+            ).join('');
+            sel.value = currentCategory;
+        }
+
+        function renderLocalAuthChips() {
+            const t = UI[currentLang];
+            document.getElementById('local-auth-chips').innerHTML = t.localAuthPresets.map(p => `
+                <button type="button" onclick="setLocalAuthority('${p}')" class="text-[11px] bg-slate-100 hover:bg-indigo-50 hover:text-indigo-800 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200 transition">${p}</button>
+            `).join('') + `
+                <button type="button" onclick="setLocalAuthority('')" class="text-[11px] bg-white hover:bg-red-50 hover:text-red-600 text-slate-400 px-2 py-0.5 rounded-md border border-slate-200 transition">${t.clearChip}</button>
+            `;
+        }
+
+        function onCategoryChange() {
+            currentCategory = document.getElementById('inp-category').value;
+            charges = [createEmptyCharge()];
+            autoComposeChargeText(0);
+            updateCategoryPanels();
+            renderChargesUI();
+            updatePreview();
+        }
+
+        function updateCategoryPanels() {
+            const cat = WP_CATEGORIES[currentCategory];
+            document.getElementById('category-penalty-note').textContent = cat[currentLang].penalty;
+            document.getElementById('box-offence-history').classList.toggle('hidden', !cat.hasHistory);
+            document.getElementById('box-notice-details').classList.toggle('hidden', !cat.hasNotice);
+            document.getElementById('box-spotfine-details').classList.toggle('hidden', !cat.hasSpotFine);
+            applyHistoryButtons();
+        }
+
+        function setOffenceHistory(val) {
+            offenceHistory = val;
+            applyHistoryButtons();
+            updatePreview();
+        }
+
+        function applyHistoryButtons() {
+            const b1 = document.getElementById('btn-hist-first');
+            const b2 = document.getElementById('btn-hist-second');
+            if (offenceHistory === 'first') {
+                b1.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition';
+                b2.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-600 transition';
+            } else {
+                b2.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-sm transition';
+                b1.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-600 transition';
+            }
+        }
+
+        // Emblem
+        function setEmblemMode(mode) { PHICommon.setEmblemMode(mode); applyEmblemUI(); updatePreview(); }
+
+        function handleEmblemUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 1.5 * 1024 * 1024) { PHICommon.showToast(UI[currentLang].toastImgLarge, true); return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                PHICommon.setCustomEmblem(e.target.result);
+                applyEmblemUI();
+                updatePreview();
+                PHICommon.showToast(UI[currentLang].toastEmblemSet);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetCustomEmblem() {
+            PHICommon.setCustomEmblem(null);
+            document.getElementById('inp-emblem-file').value = '';
+            applyEmblemUI();
+            updatePreview();
+            PHICommon.showToast(UI[currentLang].toastEmblemReset);
+        }
+
+        function applyEmblemUI() {
+            const src = PHICommon.getActiveEmblemSrc();
+            const mode = PHICommon.getEmblemMode();
+            const cls = mode === 'bw' ? 'emblem-bw' : 'emblem-color';
+            const previewImg = document.getElementById('form-emblem-preview');
+            const headerImg = document.getElementById('header-emblem-img');
+            if (previewImg) { previewImg.src = src; previewImg.className = `max-h-full max-w-full object-contain ${cls}`; }
+            if (headerImg) { headerImg.src = src; }
+
+            const btnBw = document.getElementById('btn-emblem-bw');
+            const btnCol = document.getElementById('btn-emblem-color');
+            if (mode === 'bw') {
+                btnBw.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-white';
+                btnCol.className = 'px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-300 text-slate-600';
+            } else {
+                btnCol.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-teal-600 text-white';
+                btnBw.className = 'px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-300 text-slate-600';
+            }
+            const resetBtn = document.getElementById('btn-emblem-reset');
+            if (PHICommon.getCustomEmblem()) resetBtn.classList.remove('hidden');
+            else resetBtn.classList.add('hidden');
+        }
+
+        // Mobile tabs & Collapsible
+        function switchMobileTab(tab) {
+            const formPanel = document.getElementById('panel-form');
+            const previewPanel = document.getElementById('panel-preview');
+            const btnForm = document.getElementById('tab-btn-form');
+            const btnPreview = document.getElementById('tab-btn-preview');
+            if (tab === 'form') {
+                formPanel.classList.remove('hidden'); previewPanel.classList.add('hidden'); previewPanel.classList.remove('block');
+                btnForm.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-sm transition';
+                btnPreview.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition';
+            } else {
+                formPanel.classList.add('hidden'); previewPanel.classList.remove('hidden'); previewPanel.classList.add('block');
+                btnPreview.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-sm transition';
+                btnForm.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition';
+                updatePreview();
+            }
+        }
+
+        function toggleSection(id) {
+            document.getElementById(id).classList.toggle('hidden');
+            document.getElementById('icon-' + id).classList.toggle('rotate-180');
+        }
+
+        // Officer Defaults (WP specific)
+        function loadOfficerDefaults(lang) {
+            let saved = null;
+            try { saved = JSON.parse(localStorage.getItem(WP_OFFICER_KEY(lang))); } catch (e) {}
+            const fb = WP_SAMPLE[lang];
+            const d = saved || fb;
+            document.getElementById('inp-court').value = d.court || fb.court;
+            document.getElementById('inp-court-no').value = d.courtNo || fb.courtNo;
+            document.getElementById('inp-local-authority').value = d.localAuthority !== undefined ? d.localAuthority : fb.localAuthority;
+            document.getElementById('inp-phi-name').value = d.phiName || fb.phiName;
+            document.getElementById('inp-phi-area').value = d.phiArea || fb.phiArea;
+            witnesses = Array.isArray(d.witnesses) && d.witnesses.length > 0 ? [...d.witnesses] : [...fb.witnesses];
+            renderWitnesses();
+        }
+
+        function setLocalAuthority(val) { document.getElementById('inp-local-authority').value = val; handleOfficerChange(); }
+
+        function handleOfficerChange() {
+            localStorage.setItem(WP_OFFICER_KEY(currentLang), JSON.stringify({
+                court: document.getElementById('inp-court').value,
+                courtNo: document.getElementById('inp-court-no').value,
+                localAuthority: document.getElementById('inp-local-authority').value,
+                phiName: document.getElementById('inp-phi-name').value,
+                phiArea: document.getElementById('inp-phi-area').value,
+                witnesses: witnesses
+            }));
+            updatePreview();
+        }
+
+        function renderWitnesses() {
+            const container = document.getElementById('witnesses-container');
+            const ph = UI[currentLang].phWitness;
+            container.innerHTML = '';
+            witnesses.forEach((w, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                row.innerHTML = `
+                    <span class="text-xs font-bold text-slate-400 w-5">0${idx + 1}.</span>
+                    <input type="text" value="${PHICommon.escapeHtml(w)}" oninput="updateWitness(${idx}, this.value)"
+                        class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="${ph}">
+                    <button type="button" onclick="removeWitness(${idx})" class="p-2 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+        function addWitness() { witnesses.push(''); renderWitnesses(); handleOfficerChange(); }
+        function updateWitness(idx, val) { witnesses[idx] = val; handleOfficerChange(); }
+        function removeWitness(idx) { witnesses.splice(idx, 1); renderWitnesses(); handleOfficerChange(); }
+
+        // Custom Submissions
+        function renderCustomSubmissions() {
+            const container = document.getElementById('custom-submissions-container');
+            const ph = UI[currentLang].phCustomSub;
+            container.innerHTML = '';
+            customSubmissions.forEach((sub, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                row.innerHTML = `
+                    <span class="text-xs font-bold text-indigo-600 w-4">+</span>
+                    <input type="text" value="${PHICommon.escapeHtml(sub)}" oninput="updateCustomSubmission(${idx}, this.value)"
+                        class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="${ph}">
+                    <button type="button" onclick="removeCustomSubmission(${idx})" class="p-2 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+        function addCustomSubmission() { customSubmissions.push(''); renderCustomSubmissions(); updatePreview(); }
+        function updateCustomSubmission(idx, val) { customSubmissions[idx] = val; updatePreview(); }
+        function removeCustomSubmission(idx) { customSubmissions.splice(idx, 1); renderCustomSubmissions(); updatePreview(); }
+
+        // Charges & Clauses
+        function setChargeMode(mode) {
+            chargeMode = mode;
+            if (mode === 'multiple' && charges.length < 2) charges.push(createEmptyCharge());
+            else if (mode === 'single' && charges.length === 0) charges.push(createEmptyCharge());
+            renderChargesUI();
+            updatePreview();
+        }
+
+        function addChargeBlock() { charges.push(createEmptyCharge()); renderChargesUI(); updatePreview(); }
+        function removeChargeBlock(idx) { if (charges.length <= 1) return; charges.splice(idx, 1); renderChargesUI(); updatePreview(); }
+
+        function toggleClause(chargeIdx, clauseCode) {
+            const chg = charges[chargeIdx];
+            if (!chg) return;
+            const pos = chg.clauses.indexOf(clauseCode);
+            if (pos >= 0) chg.clauses.splice(pos, 1);
+            else chg.clauses.push(clauseCode);
+            autoComposeChargeText(chargeIdx);
+            renderChargesUI();
+            updatePreview();
+        }
+
+        function autoComposeChargeText(chargeIdx) {
+            const chg = charges[chargeIdx];
+            const cat = WP_CATEGORIES[currentCategory];
+            if (!chg || !cat || chg.clauses.length === 0) return;
+            const texts = cat.clauses.filter(cl => chg.clauses.includes(cl.code)).map(cl => cl[currentLang]);
+            chg.text = texts.join(currentLang === 'ta' ? ' மற்றும் ' : ' සහ ');
+        }
+
+        function updateChargeText(chargeIdx, val) {
+            if (!charges[chargeIdx]) return;
+            charges[chargeIdx].text = val;
+            updatePreview();
+        }
+
+        function getActiveCharges() { return chargeMode === 'single' ? [charges[0]] : charges; }
+
+        function getCombinedClauses() {
+            const cat = WP_CATEGORIES[currentCategory];
+            const set = new Set();
+            getActiveCharges().forEach(c => (c.clauses || []).forEach(r => set.add(r)));
+            return cat.clauses.filter(cl => set.has(cl.code)).map(cl => cl.code);
+        }
+
+        function updateCombinedBadge() {
+            const arr = getCombinedClauses();
+            document.getElementById('combined-regs-badge').textContent = arr.length > 0 ? arr.join(', ') : UI[currentLang].noneSelected;
+        }
+
+        function renderChargesUI() {
+            const t = UI[currentLang];
+            const cat = WP_CATEGORIES[currentCategory];
+            const btnSingle = document.getElementById('btn-mode-single');
+            const btnMulti = document.getElementById('btn-mode-multiple');
+            const btnAdd = document.getElementById('btn-add-charge');
+            if (chargeMode === 'single') {
+                btnSingle.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-indigo-800 shadow-sm transition';
+                btnMulti.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-800 transition';
+                btnAdd.classList.add('hidden');
+            } else {
+                btnMulti.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-indigo-800 shadow-sm transition';
+                btnSingle.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-800 transition';
+                btnAdd.classList.remove('hidden');
+            }
+
+            const container = document.getElementById('charges-container');
+            container.innerHTML = '';
+
+            getActiveCharges().forEach((chg, idx) => {
+                const numStr = String(idx + 1).padStart(2, '0');
+                const title = chargeMode === 'single' ? t.chargeSingleTitle : t.chargeMultiTitle(numStr);
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
+
+                const clausesHtml = cat.clauses.map(cl => {
+                    const isSel = chg.clauses.includes(cl.code);
+                    return `
+                        <label class="flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition ${isSel ? 'bg-indigo-50 border-indigo-400' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                            <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleClause(${idx}, '${cl.code}')"
+                                class="mt-0.5 w-3.5 h-3.5 text-indigo-600 rounded focus:ring-indigo-500">
+                            <div class="leading-snug">
+                                <span class="text-[11px] font-extrabold text-indigo-900">${cl.code}</span>
+                                <span class="block text-[10.5px] text-slate-700">${cl[currentLang]}</span>
+                            </div>
+                        </label>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-indigo-800">${title}</span>
+                        ${chargeMode === 'multiple' && charges.length > 1 ? `
+                            <button type="button" onclick="removeChargeBlock(${idx})" class="text-xs text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg flex items-center gap-1 transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ${t.removeBtn}
+                            </button>
+                        ` : ''}
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1.5">${t.clausesLbl}</label>
+                        <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">${clausesHtml}</div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.chargeDescLbl}</label>
+                        <textarea rows="3" oninput="updateChargeText(${idx}, this.value)" placeholder="${t.phChargeDesc}"
+                            class="w-full px-3 py-2 text-xs border border-slate-300 bg-white rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">${PHICommon.escapeHtml(chg.text)}</textarea>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            updateCombinedBadge();
+            lucide.createIcons();
+        }
+
+        function formatNIC(input) { input.value = input.value.toUpperCase(); updatePreview(); }
+
+        function formatClausesList(lang) {
+            const arr = getCombinedClauses();
+            if (arr.length === 0) return WP_CATEGORIES[currentCategory].clauses[0].code;
+            if (arr.length === 1) return arr[0];
+            const copy = [...arr];
+            const last = copy.pop();
+            return `${copy.join(', ')}${lang === 'ta' ? ' மற்றும் ' : ' සහ '}${last}`;
+        }
+
+        // ============================================================
+        // 2. LEGAL CLAUSE TEXT BUILDER (EXACT TO WP STATUTE 03/2012)
+        // ============================================================
+        function buildLegalFraming(lang, clausesStr, noticeNo, noticeDateStr, noticeDays, sfNo, sfDateStr, sfAmount) {
+            const sec8Sub = offenceHistory === 'second'
+                ? (lang === 'ta' ? '8(2)(ஆ)' : '8(2)(ආ)')
+                : (lang === 'ta' ? '8(2)(அ)' : '8(2)(අ)');
+
+            if (lang === 'si') {
+                const statuteIntro = '2012 ජුනි මස 27 වැනි දින අංක 1764/14 දරන ශ්‍රී ලංකා ප්‍රජාතාන්ත්‍රික සමාජවාදී ජනරජයේ අති විශේෂ ගැසට් පත්‍රයේ පළ කරන ලදුව 2012 ජුනි මස 21 වැනි දින සිට ක්‍රියාත්මක වන බස්නාහිර පළාත් සභාවේ 2012 අංක 03 දරන මහජන සෞඛ්‍ය පීඩා වැළැක්වීමේ ප්‍රඥප්තියේ';
+
+                switch (currentCategory) {
+                    case 'sec2_direct':
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> වගන්ති උල්ලංඝනය කරමින්,`,
+                            punishmentPlaint: `එකී ප්‍රඥප්තියේ 3(1) වගන්තිය යටතේ වරදක් සිදු කරන ලද බවත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>3(2) වගන්තිය</strong> ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,`,
+                            punishmentCharge: `එකී ප්‍රඥප්තියේ 3(1) වගන්තිය යටතේ වරදක් සිදු කර ඇති බවටත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>3(2) වගන්තිය</strong> ප්‍රකාරව දඬුවම් ලැබිය යුතු බවටත් මින් චෝදනා කරනු ලැබේ.`
+                        };
+                    case 'sec2_notice':
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> වගන්ති ප්‍රකාරව මහජන සෞඛ්‍යයට අහිතකර තත්ත්වය ඉවත් කරන ලෙසට 4(1) වගන්තිය යටතේ ${noticeDateStr} දින නිකුත් කළ අංක <strong>${noticeNo || '..........'}</strong> දරන ලිඛිත දැන්වීමේ සඳහන් <strong>${noticeDays || 'නියමිත'}</strong> කාලය තුළ අනුකූලව ක්‍රියා කිරීම පැහැර හරිමින්,`,
+                            punishmentPlaint: `එකී ප්‍රඥප්තියේ 4(2) සහ 8(1) වගන්ති යටතේ වරදක් සිදු කරන ලද බවත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ 4(3), <strong>${sec8Sub}</strong> සහ 8(3) වගන්ති ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,`,
+                            punishmentCharge: `එකී ප්‍රඥප්තියේ 4(2) සහ 8(1) වගන්ති යටතේ වරදක් සිදු කර ඇති බවටත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ 4(3), <strong>${sec8Sub}</strong> සහ 8(3) වගන්ති ප්‍රකාරව දඬුවම් ලැබිය යුතු බවටත් මින් චෝදනා කරනු ලැබේ.`
+                        };
+                    case 'sec5_mosquito':
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> වගන්තිවල සඳහන් මදුරුවන් බෝවීම වැළැක්වීමේ නියමයන් උල්ලංඝනය කරමින්,`,
+                            punishmentPlaint: `එකී ප්‍රඥප්තියේ 6(4) සහ 8(1) වගන්ති යටතේ වරදක් සිදු කරන ලද බවත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${sec8Sub}</strong> වගන්තිය ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,`,
+                            punishmentCharge: `එකී ප්‍රඥප්තියේ 6(4) සහ 8(1) වගන්ති යටතේ වරදක් සිදු කර ඇති බවටත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${sec8Sub}</strong> වගන්තිය ප්‍රකාරව දඬුවම් ලැබිය යුතු බවටත් මින් චෝදනා කරනු ලැබේ.`
+                        };
+                    case 'sec6_spotfine':
+                        return {
+                            violation: `${statuteIntro} <strong>5(1)</strong> වගන්තිය උල්ලංඝනය කිරීම සම්බන්ධයෙන් 6(1) වගන්තිය යටතේ ${sfDateStr} දින නිකුත් කළ අංක <strong>${sfNo || '..........'}</strong> දරන දැන්වීම මගින් නියම කරන ලද රු. <strong>${sfAmount || '2,000.00'}</strong> ක ස්ථානීය දඩ මුදල 6(2) වගන්තිය ප්‍රකාරව දින 10ක් ඇතුළත ගෙවා ලදුපත සෞඛ්‍ය වෛද්‍ය නිලධාරී වෙත ඉදිරිපත් කිරීම පැහැර හරිමින්,`,
+                            punishmentPlaint: `එකී ප්‍රඥප්තියේ 6(2) සහ 8(1) වගන්ති යටතේ වරදක් සිදු කරන ලද බවත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${sec8Sub}</strong> වගන්තිය ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,`,
+                            punishmentCharge: `එකී ප්‍රඥප්තියේ 6(2) සහ 8(1) වගන්ති යටතේ වරදක් සිදු කර ඇති බවටත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${sec8Sub}</strong> වගන්තිය ප්‍රකාරව දඬුවම් ලැබිය යුතු බවටත් මින් චෝදනා කරනු ලැබේ.`
+                        };
+                    case 'sec7_notice':
+                        return {
+                            violation: `${statuteIntro} 5 වන සහ <strong>${clausesStr}</strong> වගන්ති ප්‍රකාරව මදුරුවන් බෝවීම වැළැක්වීම සඳහා ${noticeDateStr} දින නිකුත් කළ අංක <strong>${noticeNo || '..........'}</strong> දරන ලිඛිත දැන්වීමේ සඳහන් <strong>${noticeDays || 'නියමිත'}</strong> කාලය තුළ අනුකූලව ක්‍රියා කිරීම පැහැර හරිමින්,`,
+                            punishmentPlaint: `එකී ප්‍රඥප්තියේ 8(1) වගන්තිය යටතේ වරදක් සිදු කරන ලද බවත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${sec8Sub}</strong>, 8(3) සහ 8(4) වගන්ති ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,`,
+                            punishmentCharge: `එකී ප්‍රඥප්තියේ 8(1) වගන්තිය යටතේ වරදක් සිදු කර ඇති බවටත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${sec8Sub}</strong>, 8(3) සහ 8(4) වගන්ති ප්‍රකාරව දඬුවම් ලැබිය යුතු බවටත් මින් චෝදනා කරනු ලැබේ.`
+                        };
+                    default: { // sec11_12_obstruct
+                        const has11 = getCombinedClauses().includes('11(1)');
+                        const has12 = getCombinedClauses().some(c => c.startsWith('12('));
+                        let punSec = has11 && has12 ? '11(2), 12(2) සහ 12(3)' : (has12 ? '12(2) සහ 12(3)' : '11(2)');
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> වගන්ති උල්ලංඝනය කරමින්,`,
+                            punishmentPlaint: `එකී ප්‍රඥප්තිය යටතේ වරදක් සිදු කරන ලද බවත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${punSec} වගන්ති</strong> ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,`,
+                            punishmentCharge: `එකී ප්‍රඥප්තිය යටතේ වරදක් සිදු කර ඇති බවටත්, එකී වරද සඳහා එම ප්‍රඥප්තියේ <strong>${punSec} වගන්ති</strong> ප්‍රකාරව දඬුවම් ලැබිය යුතු බවටත් මින් චෝදනා කරනු ලැබේ.`
+                        };
+                    }
+                }
+            } else {
+                // TAMIL
+                const statuteIntro = '2012 ஜூன் 27 ஆம் திகதிய 1764/14 ஆம் இலக்க இலங்கைச் சனநாயக சோசலிசக் குடியரசின் அதிவிசேட அரச வர்த்தமானியில் பிரசுரிக்கப்பட்டு 2012 ஜூன் 21 ஆம் திகதி முதல் நடைமுறைக்கு வந்த மேல் மாகாண சபையின் 2012 ஆம் ஆண்டின் 03 ஆம் இலக்க பொதுச் சுகாதாரத் தொல்லைகளைத் தடுத்தல் நியதிச்சட்டத்தின்';
+
+                switch (currentCategory) {
+                    case 'sec2_direct':
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> பிரிவுகளை மீறி,`,
+                            punishmentPlaint: `அந்நியதிச்சட்டத்தின் 3(1) பிரிவின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், அக்குற்றத்திற்காக அந்நியதிச்சட்டத்தின் <strong>3(2) பிரிவின்</strong> கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,`,
+                            punishmentCharge: `அந்நியதிச்சட்டத்தின் 3(1) பிரிவின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகத் தெரிவித்தும், அக்குற்றத்திற்காக <strong>3(2) பிரிவின்</strong> கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும் இத்தால் குற்றஞ்சாட்டப்படுகின்றீர்.`
+                        };
+                    case 'sec2_notice':
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> பிரிவுகளின் பிரகாரம் பொதுச் சுகாதாரத் தொல்லையை அகற்றுமாறு 4(1) பிரிவின் கீழ் ${noticeDateStr} அன்று வழங்கப்பட்ட இலக்கம் <strong>${noticeNo || '..........'}</strong> கொண்ட எழுத்துமூல அறிவித்தலில் குறிப்பிட்ட <strong>${noticeDays || 'குறித்த'}</strong> காலத்திற்குள் செயற்படத் தவறியமையால்,`,
+                            punishmentPlaint: `அந்நியதிச்சட்டத்தின் 4(2) மற்றும் 8(1) பிரிவுகளின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், 4(3), <strong>${sec8Sub}</strong> மற்றும் 8(3) பிரிவுகளின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,`,
+                            punishmentCharge: `அந்நியதிச்சட்டத்தின் 4(2) மற்றும் 8(1) பிரிவுகளின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், 4(3), <strong>${sec8Sub}</strong> மற்றும் 8(3) பிரிவுகளின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும் இத்தால் குற்றஞ்சாட்டப்படுகின்றீர்.`
+                        };
+                    case 'sec5_mosquito':
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> பிரிவுகளில் குறிப்பிடப்பட்ட நுளம்புப் பெருக்கத் தடுப்பு விதிகளை மீறி,`,
+                            punishmentPlaint: `அந்நியதிச்சட்டத்தின் 6(4) மற்றும் 8(1) பிரிவுகளின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${sec8Sub}</strong> பிரிவின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,`,
+                            punishmentCharge: `அந்நியதிச்சட்டத்தின் 6(4) மற்றும் 8(1) பிரிவுகளின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${sec8Sub}</strong> பிரிவின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும் இத்தால் குற்றஞ்சாட்டப்படுகின்றீர்.`
+                        };
+                    case 'sec6_spotfine':
+                        return {
+                            violation: `${statuteIntro} <strong>5(1)</strong> பிரிவை மீறியமைக்காக 6(1) பிரிவின் கீழ் ${sfDateStr} அன்று வழங்கப்பட்ட இலக்கம் <strong>${sfNo || '..........'}</strong> கொண்ட அறிவித்தலின் மூலம் விதிக்கப்பட்ட ரூ. <strong>${sfAmount || '2,000.00'}</strong> உடனடி அபராதத்தை 6(2) பிரிவின் பிரகாரம் 10 நாட்களுக்குள் செலுத்தி பற்றுச்சீட்டை சுகாதார வைத்திய அதிகாரியிடம் சமர்ப்பிக்கத் தவறியமையால்,`,
+                            punishmentPlaint: `அந்நியதிச்சட்டத்தின் 6(2) மற்றும் 8(1) பிரிவுகளின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${sec8Sub}</strong> பிரிவின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,`,
+                            punishmentCharge: `அந்நியதிச்சட்டத்தின் 6(2) மற்றும் 8(1) பிரிவுகளின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${sec8Sub}</strong> பிரிவின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும் இத்தால் குற்றஞ்சாட்டப்படுகின்றீர்.`
+                        };
+                    case 'sec7_notice':
+                        return {
+                            violation: `${statuteIntro} 5 மற்றும் <strong>${clausesStr}</strong> பிரிவுகளின் பிரகாரம் நுளம்புப் பெருக்கத்தைத் தடுக்க ${noticeDateStr} அன்று வழங்கப்பட்ட இலக்கம் <strong>${noticeNo || '..........'}</strong> கொண்ட எழுத்துமூல அறிவித்தலில் குறிப்பிட்ட <strong>${noticeDays || 'குறித்த'}</strong> காலத்திற்குள் செயற்படத் தவறியமையால்,`,
+                            punishmentPlaint: `அந்நியதிச்சட்டத்தின் 8(1) பிரிவின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${sec8Sub}</strong>, 8(3) மற்றும் 8(4) பிரிவுகளின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,`,
+                            punishmentCharge: `அந்நியதிச்சட்டத்தின் 8(1) பிரிவின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${sec8Sub}</strong>, 8(3) மற்றும் 8(4) பிரிவுகளின் கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும் இத்தால் குற்றஞ்சாட்டப்படுகின்றீர்.`
+                        };
+                    default: {
+                        const has11 = getCombinedClauses().includes('11(1)');
+                        const has12 = getCombinedClauses().some(c => c.startsWith('12('));
+                        let punSec = has11 && has12 ? '11(2), 12(2) மற்றும் 12(3)' : (has12 ? '12(2) மற்றும் 12(3)' : '11(2)');
+                        return {
+                            violation: `${statuteIntro} <strong>${clausesStr}</strong> பிரிவுகளை மீறி,`,
+                            punishmentPlaint: `அந்நியதிச்சட்டத்தின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${punSec} பிரிவுகளின்</strong> கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,`,
+                            punishmentCharge: `அந்நியதிச்சட்டத்தின் கீழ் குற்றமொன்றைப் புரிந்துள்ளதாகவும், <strong>${punSec} பிரிவுகளின்</strong> கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும் இத்தால் குற்றஞ்சாட்டப்படுகின்றீர்.`
+                        };
+                    }
+                }
+            }
+        }
+
+        // ============================================================
+        // 3. LIVE 4-PAGE A4 PREVIEW GENERATOR
+        // ============================================================
+        function updatePreview() {
+            const lang = currentLang;
+            const fb = WP_SAMPLE[lang];
+            const cat = WP_CATEGORIES[currentCategory];
+
+            const fullCourt = PHICommon.escapeHtml(PHICommon.formatFullCourtName(document.getElementById('inp-court').value, lang));
+            const courtNo = PHICommon.escapeHtml(document.getElementById('inp-court-no').value.trim() || '01');
+            const localAuth = PHICommon.escapeHtml(document.getElementById('inp-local-authority').value.trim());
+            const phiName = PHICommon.escapeHtml(document.getElementById('inp-phi-name').value.trim() || fb.phiName);
+            const phiArea = PHICommon.escapeHtml(document.getElementById('inp-phi-area').value.trim() || fb.phiArea);
+
+            const accusedName = PHICommon.escapeHtml(document.getElementById('inp-accused-name').value.trim() || '................................................');
+            const accusedNic = PHICommon.escapeHtml(document.getElementById('inp-accused-nic').value.trim() || '....................');
+            const accusedAddress = PHICommon.escapeHtml(document.getElementById('inp-accused-address').value.trim() || '........................................................................');
+            const capacity = PHICommon.escapeHtml(document.getElementById('inp-capacity').value || CAPACITIES[lang][0].val);
+
+            const offenseDateStr = PHICommon.formatFormalDate(document.getElementById('inp-offense-date').value, lang);
+            const filingDateStr = PHICommon.formatFormalDate(document.getElementById('inp-filing-date').value, lang);
+            const noticeNo = PHICommon.escapeHtml(document.getElementById('inp-notice-no').value.trim());
+            const noticeDateStr = PHICommon.formatFormalDate(document.getElementById('inp-notice-date').value, lang);
+            const noticeDays = PHICommon.escapeHtml(document.getElementById('inp-notice-days').value.trim());
+            const sfNo = PHICommon.escapeHtml(document.getElementById('inp-sf-no').value.trim());
+            const sfDateStr = PHICommon.formatFormalDate(document.getElementById('inp-sf-date').value, lang);
+            const sfAmount = PHICommon.escapeHtml(document.getElementById('inp-sf-amount').value.trim());
+
+            const clausesStr = formatClausesList(lang);
+            const framing = buildLegalFraming(lang, clausesStr, noticeNo, noticeDateStr, noticeDays, sfNo, sfDateStr, sfAmount);
+            const emblemHtml = PHICommon.getEmblemImgHtml();
+
+            // Witnesses
+            const validWitnesses = witnesses.filter(w => w.trim() !== '');
+            const defaultWitness = lang === 'ta'
+                ? `${phiName}, பொதுச் சுகாதார பரிசோதகர், ${phiArea}`
+                : `${phiName}, මහජන සෞඛ්‍ය පරීක්ෂක, ${phiArea}`;
+            const witnessesHtml = validWitnesses.length > 0
+                ? validWitnesses.map((w, i) => `<div>0${i + 1}. ${PHICommon.escapeHtml(w)}</div>`).join('')
+                : `<div>01. ${defaultWitness}</div>`;
+
+            // Productions (Auto-adds Written Notice or Spot Fine Copy when relevant)
+            let allSubmissions = [];
+            if (document.getElementById('chk-prod-statement').checked) {
+                allSubmissions.push(lang === 'ta' ? 'பிரதிவாதியினால் கையொப்பமிடப்பட்ட வாக்குமூலம்.' : 'විත්තිකරු විසින් අත්සන් තබන ලද ප්‍රකාශය.');
+            }
+            if (document.getElementById('chk-prod-bond').checked) {
+                allSubmissions.push(lang === 'ta'
+                    ? `${filingDateStr} அன்று ${fullCourt} (நீதிமன்ற இலக்கம் ${courtNo}) முன்னிலையில் ஆஜராகுவதாகப் பிரதிவாதியினால் கையொப்பமிடப்பட்ட பிணைப்பத்திரம்.`
+                    : `විත්තිකරු ${filingDateStr} ${fullCourt} (අධිකරණ අංක ${courtNo}) වෙත පැමිණෙන බවට අත්සන් කරන ලද බැඳුම්කරය.`);
+            }
+            if (cat.hasNotice) {
+                allSubmissions.push(lang === 'ta'
+                    ? `${noticeDateStr} அன்று வழங்கப்பட்ட இலக்கம் ${noticeNo || '..........'} கொண்ட எழுத்துமூல அறிவித்தலின் பிரதி.`
+                    : `${noticeDateStr} දින නිකුත් කළ අංක ${noticeNo || '..........'} දරන ලිඛිත දැන්වීමේ පිටපත.`);
+            }
+            if (cat.hasSpotFine) {
+                allSubmissions.push(lang === 'ta'
+                    ? `${sfDateStr} அன்று வழங்கப்பட்ட இலக்கம் ${sfNo || '..........'} கொண்ட உடனடி அபராத அறிவித்தலின் பிரதி.`
+                    : `${sfDateStr} දින නිකුත් කළ අංක ${sfNo || '..........'} දරන ස්ථානීය දඩ දැන්වීමේ පිටපත.`);
+            }
+            customSubmissions.forEach(s => { if (s.trim() !== '') allSubmissions.push(PHICommon.escapeHtml(s.trim())); });
+            const submissionsHtml = allSubmissions.length > 0
+                ? allSubmissions.map((s, i) => `<div>0${i + 1}. ${s}</div>`).join('')
+                : (lang === 'ta' ? '<div>- இல்லை -</div>' : '<div>- නැත -</div>');
+
+            // Charges HTML
+            const activeCharges = getActiveCharges();
+            const fallbackCharge = cat.clauses[0][lang];
+            let topChargeSummaryHtml = '';
+            let bodyChargesHtml = '';
+
+            if (lang === 'si') {
+                if (chargeMode === 'single') {
+                    const txt = PHICommon.escapeHtml((activeCharges[0].text.trim() || fallbackCharge).replace(/\.$/, ''));
+                    topChargeSummaryHtml = `<strong>චෝදනාව :-</strong> ${txt}.`;
+                    bodyChargesHtml = `<p class="font-bold pl-3 border-l-2 border-black my-1.5">චෝදනාව :- ${txt} මගින්,</p>`;
+                } else {
+                    topChargeSummaryHtml = `<div class="space-y-0.5">${activeCharges.map((c, i) => {
+                        const num = String(i + 1).padStart(2, '0');
+                        const txt = PHICommon.escapeHtml((c.text.trim() || fallbackCharge).replace(/\.$/, ''));
+                        return `<div><strong>චෝදනාව ${num} :-</strong> ${txt}.</div>`;
+                    }).join('')}</div>`;
+                    bodyChargesHtml = `<div class="font-semibold space-y-1.5 my-1.5">${activeCharges.map((c, i) => {
+                        const num = String(i + 1).padStart(2, '0');
+                        const txt = PHICommon.escapeHtml((c.text.trim() || fallbackCharge).replace(/\.$/, ''));
+                        const clNote = c.clauses.length > 0 ? ` (${c.clauses.join(', ')} වගන්ති)` : '';
+                        return `<div class="pl-3 border-l-2 border-black"><strong>චෝදනාව ${num} :-</strong> ${txt}${clNote},</div>`;
+                    }).join('')}</div>`;
+                }
+            } else {
+                if (chargeMode === 'single') {
+                    const txt = PHICommon.escapeHtml((activeCharges[0].text.trim() || fallbackCharge).replace(/\.$/, ''));
+                    topChargeSummaryHtml = `<strong>குற்றச்சாட்டு :-</strong> ${txt}.`;
+                    bodyChargesHtml = `<p class="font-bold pl-3 border-l-2 border-black my-1.5">குற்றச்சாட்டு :- ${txt} மூலம்,</p>`;
+                } else {
+                    topChargeSummaryHtml = `<div class="space-y-0.5">${activeCharges.map((c, i) => {
+                        const num = String(i + 1).padStart(2, '0');
+                        const txt = PHICommon.escapeHtml((c.text.trim() || fallbackCharge).replace(/\.$/, ''));
+                        return `<div><strong>குற்றச்சாட்டு ${num} :-</strong> ${txt}.</div>`;
+                    }).join('')}</div>`;
+                    bodyChargesHtml = `<div class="font-semibold space-y-1.5 my-1.5">${activeCharges.map((c, i) => {
+                        const num = String(i + 1).padStart(2, '0');
+                        const txt = PHICommon.escapeHtml((c.text.trim() || fallbackCharge).replace(/\.$/, ''));
+                        const clNote = c.clauses.length > 0 ? ` (${c.clauses.join(', ')} பிரிவுகள்)` : '';
+                        return `<div class="pl-3 border-l-2 border-black"><strong>குற்றச்சாட்டு ${num} :-</strong> ${txt}${clNote},</div>`;
+                    }).join('')}</div>`;
+                }
+            }
+
+            const d = { fullCourt, localAuth, phiName, phiArea, accusedName, accusedNic, accusedAddress, capacity, offenseDateStr, filingDateStr, framing, emblemHtml, topChargeSummaryHtml, bodyChargesHtml, witnessesHtml, submissionsHtml };
+            document.getElementById('print-area').innerHTML = lang === 'ta' ? buildTamilDocument(d) : buildSinhalaDocument(d);
+        }
+
+        function buildSinhalaDocument(d) {
+            const courtInLocative = d.fullCourt.endsWith('ය') ? `${d.fullCourt}ේදීය` : `${d.fullCourt}දීය`;
+            const jurisdictionText = d.localAuth
+                ? `මෙම ගරු අධිකරණ බල සීමාවට සහ බස්නාහිර පළාත් සභා බල ප්‍රදේශයට අයත් <strong>${d.localAuth}</strong> බල සීමාවේ පිහිටි <strong>${d.accusedAddress}</strong> නමැති පරිශ්‍රයේ ${d.capacity} වශයෙන් කටයුතු කරමින් සිටියදී,`
+                : `මෙම ගරු අධිකරණ බල සීමාවට සහ බස්නාහිර පළාත් සභා බල ප්‍රදේශයට අයත් <strong>${d.accusedAddress}</strong> නමැති පරිශ්‍රයේ ${d.capacity} වශයෙන් කටයුතු කරමින් සිටියදී,`;
+
+            const chargeSheetPage = () => `
+                <div class="a4-page flex flex-col justify-between">
+                    <div>
+                        <div class="text-[9.2pt] border-b border-slate-400 pb-1.5 mb-4">${d.topChargeSummaryHtml}</div>
+                        <div class="text-center mb-5">
+                            ${d.emblemHtml}
+                            <div class="text-[12pt] font-bold mt-1">${d.fullCourt}</div>
+                            <div class="text-[13pt] font-extrabold underline underline-offset-4 mt-1">චෝදනා පත්‍රය</div>
+                        </div>
+                        <div class="mb-5 text-[10.5pt]">
+                            <table class="legal-table">
+                                <tr>
+                                    <td class="legal-label-cell">විත්තිකරු</td>
+                                    <td class="legal-colon-cell">:-</td>
+                                    <td class="legal-value-cell">
+                                        <div class="font-bold">${d.accusedName}</div>
+                                        <div>(ජා.හැ.අංකය: ${d.accusedNic})</div>
+                                        <div>${d.accusedAddress}.</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="text-left font-semibold mb-4">${d.filingDateStr} දීය,</div>
+                        <div class="text-justify leading-relaxed space-y-3">
+                            <p class="indent-8">
+                                ඉහත නම් සඳහන් විත්තිකරු වන <strong>${d.accusedName}</strong> යන ඔබ, ${d.offenseDateStr} හෝ ඊට ආසන්න දිනකදී, ${jurisdictionText} ${d.framing.violation}
+                            </p>
+                            ${d.bodyChargesHtml}
+                            <p>${d.framing.punishmentCharge}</p>
+                        </div>
+                    </div>
+                    <div class="mt-14 flex justify-end">
+                        <div class="text-center w-64">
+                            <div class="border-b border-dotted border-black mb-1.5 h-8"></div>
+                            <div class="font-bold">මහේස්ත්‍රාත්</div>
+                            <div>${d.fullCourt}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 9.8pt; line-height: 1.42;">
+                    <div>
+                        <div class="text-[8.8pt] border-b border-slate-400 pb-1 mb-2.5">${d.topChargeSummaryHtml}</div>
+                        <div class="grid grid-cols-12 items-start mb-2">
+                            <div class="col-span-3 text-[8.5pt] font-semibold leading-snug pt-1">
+                                බස්නාහිර පළාත් සෞඛ්‍ය සේවා දෙපාර්තමේන්තුව<br>මහජන සෞඛ්‍ය පරීක්ෂක<br>${d.phiArea}
+                            </div>
+                            <div class="col-span-6 text-center">
+                                ${d.emblemHtml}
+                                <div class="text-[10pt] font-bold">ශ්‍රී ලංකා ප්‍රජාතාන්ත්‍රික සමාජවාදී ජනරජය</div>
+                                <div class="text-[10.5pt] font-extrabold">${courtInLocative}</div>
+                                <div class="text-[8.8pt] font-semibold underline underline-offset-2 mt-0.5">බස්නාහිර පළාත් සභාවේ 2012 අංක 03 දරන මහජන සෞඛ්‍ය පීඩා වැළැක්වීමේ ප්‍රඥප්තිය ප්‍රකාරව</div>
+                            </div>
+                            <div class="col-span-3 text-[8.5pt] pt-1">
+                                <table class="legal-table">
+                                    <tr><td class="legal-label-cell" style="font-weight:600;">නඩු අංකය</td><td class="legal-colon-cell" style="font-weight:600;">:-</td><td class="legal-value-cell">.................</td></tr>
+                                    <tr><td class="legal-label-cell" style="font-weight:600;">දිනය</td><td class="legal-colon-cell" style="font-weight:600;">:-</td><td class="legal-value-cell">.................</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="my-2 border-y border-slate-300 py-1.5">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">පැමිණිලිකරු</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell">${d.phiName}, මහජන සෞඛ්‍ය පරීක්ෂක, ${d.phiArea}.</td></tr>
+                                <tr><td></td><td></td><td class="font-bold text-[9.2pt] py-0.5">එදිරිව,</td></tr>
+                                <tr><td class="legal-label-cell">විත්තිකරු</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell"><span class="font-bold">${d.accusedName}</span> (${d.accusedNic})<br>${d.accusedAddress}.</td></tr>
+                            </table>
+                        </div>
+                        <div class="text-left font-semibold mb-1.5">${d.filingDateStr} දීය,</div>
+                        <div class="text-justify space-y-2">
+                            <p class="indent-6">
+                                ඉහත නම් සඳහන් විත්තිකරු වන <strong>${d.accusedName}</strong> යන අය, ${d.offenseDateStr} හෝ ඊට ආසන්න දිනකදී, ${jurisdictionText} ${d.framing.violation}
+                            </p>
+                            ${d.bodyChargesHtml}
+                            <p>
+                                ${d.framing.punishmentPlaint} එකී ප්‍රඥප්තියේ 26(2) වගන්තිය ප්‍රකාරව බලයලත් නිලධාරි සහ ${d.phiArea} මහජන සෞඛ්‍ය පරීක්ෂක <strong>${d.phiName}</strong> වන මා විසින්, එකී ප්‍රඥප්තියේ 20 වන වගන්තිය සහ 1979 අංක 15 දරන අපරාධ නඩු විධාන සංග්‍රහය පනතේ 136(1)(ආ) වගන්තිය ප්‍රකාරව ${d.filingDateStr} ගරු අධිකරණයට මෙසේ පැමිණිලි කර සිටිමි.
+                            </p>
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <div class="text-center w-80 text-[9pt]">
+                                <div class="border-b border-dotted border-black mb-1 h-7"></div>
+                                <div class="font-bold">2012 අංක 03 දරන ප්‍රඥප්තියේ බලයලත් නිලධාරි</div>
+                                <div>සහ මහජන සෞඛ්‍ය පරීක්ෂක - ${d.phiArea}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-slate-300 text-[9pt] space-y-1.5">
+                        <div><div class="font-bold underline mb-0.5">සාක්ෂි :-</div><div class="pl-3 space-y-0.5">${d.witnessesHtml}</div></div>
+                        <div><div class="font-bold underline mb-0.5">ඉදිරිපත්කිරීම් :-</div><div class="pl-3 space-y-0.5">${d.submissionsHtml}</div></div>
+                    </div>
+                </div>
+                ${chargeSheetPage()}
+                ${chargeSheetPage()}
+                <div class="a4-page" style="font-size: 10.8pt;">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="max-w-[58%]">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">චුදිත</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell font-bold">${d.accusedName} (${d.accusedNic})</td></tr>
+                            </table>
+                        </div>
+                        <div class="w-[40%]">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">නඩු අංකය</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell">....................................</td></tr>
+                                <tr><td class="legal-label-cell pt-1">දිනය</td><td class="legal-colon-cell pt-1">:-</td><td class="legal-value-cell pt-1">....................................</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildTamilDocument(d) {
+            const courtLocative = d.fullCourt.endsWith('ம்') ? `${d.fullCourt.slice(0, -1)}த்தில்` : `${d.fullCourt} முன்னிலையில்`;
+            const jurisdictionText = d.localAuth
+                ? `இக்கௌரவ நீதிமன்ற நியாயாதிக்க எல்லைக்கும் மேல் மாகாண சபை அதிகார எல்லைக்கும் உட்பட்ட <strong>${d.localAuth}</strong> எல்லைக்குள் அமைந்துள்ள <strong>${d.accusedAddress}</strong> எனும் வளாகத்தின் ${d.capacity} ஆக இருந்துகொண்டு,`
+                : `இக்கௌரவ நீதிமன்ற நியாயாதிக்க எல்லைக்கும் மேல் மாகாண சபை அதிகார எல்லைக்கும் உட்பட்ட <strong>${d.accusedAddress}</strong> எனும் வளாகத்தின் ${d.capacity} ஆக இருந்துகொண்டு,`;
+
+            const chargeSheetPage = () => `
+                <div class="a4-page flex flex-col justify-between">
+                    <div>
+                        <div class="text-[8.6pt] border-b border-slate-400 pb-1.5 mb-4">${d.topChargeSummaryHtml}</div>
+                        <div class="text-center mb-5">
+                            ${d.emblemHtml}
+                            <div class="text-[11.2pt] font-bold mt-1">${d.fullCourt}</div>
+                            <div class="text-[12.2pt] font-extrabold underline underline-offset-4 mt-1">குற்றப்பத்திரிகை</div>
+                        </div>
+                        <div class="mb-5 text-[9.8pt]">
+                            <table class="legal-table">
+                                <tr>
+                                    <td class="legal-label-cell">பிரதிவாதி</td>
+                                    <td class="legal-colon-cell">:-</td>
+                                    <td class="legal-value-cell">
+                                        <div class="font-bold">${d.accusedName}</div>
+                                        <div>(தே.அ.அ. இல: ${d.accusedNic})</div>
+                                        <div>${d.accusedAddress}.</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="text-left font-semibold mb-4">${d.filingDateStr} அன்று,</div>
+                        <div class="text-justify leading-relaxed space-y-3">
+                            <p class="indent-8">
+                                மேலே பெயர் குறிப்பிடப்பட்ட பிரதிவாதியாகிய <strong>${d.accusedName}</strong> ஆகிய நீர், ${d.offenseDateStr} அல்லது அதனை அண்மித்த திகதியொன்றில், ${jurisdictionText} ${d.framing.violation}
+                            </p>
+                            ${d.bodyChargesHtml}
+                            <p>${d.framing.punishmentCharge}</p>
+                        </div>
+                    </div>
+                    <div class="mt-12 flex justify-end">
+                        <div class="text-center w-64">
+                            <div class="border-b border-dotted border-black mb-1.5 h-8"></div>
+                            <div class="font-bold">நீதவான்</div>
+                            <div>${d.fullCourt}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 9pt; line-height: 1.38;">
+                    <div>
+                        <div class="text-[8.2pt] border-b border-slate-400 pb-1 mb-2">${d.topChargeSummaryHtml}</div>
+                        <div class="grid grid-cols-12 items-start mb-2">
+                            <div class="col-span-3 text-[7.8pt] font-semibold leading-snug pt-1">
+                                மேல் மாகாண சுகாதார சேவைகள் திணைக்களம்<br>பொதுச் சுகாதார பரிசோதகர்<br>${d.phiArea}
+                            </div>
+                            <div class="col-span-6 text-center">
+                                ${d.emblemHtml}
+                                <div class="text-[9.3pt] font-bold">இலங்கைச் சனநாயக சோசலிசக் குடியரசு</div>
+                                <div class="text-[9.8pt] font-extrabold">${courtLocative}</div>
+                                <div class="text-[8pt] font-semibold underline underline-offset-2 mt-0.5">மேல் மாகாண சபையின் 2012 ஆம் ஆண்டின் 03 ஆம் இலக்க பொதுச் சுகாதாரத் தொல்லைகளைத் தடுத்தல் நியதிச்சட்டத்தின் பிரகாரம்</div>
+                            </div>
+                            <div class="col-span-3 text-[7.8pt] pt-1">
+                                <table class="legal-table">
+                                    <tr><td class="legal-label-cell" style="font-weight:600;">வழக்கு இலக்கம்</td><td class="legal-colon-cell" style="font-weight:600;">:-</td><td class="legal-value-cell">............</td></tr>
+                                    <tr><td class="legal-label-cell" style="font-weight:600;">திகதி</td><td class="legal-colon-cell" style="font-weight:600;">:-</td><td class="legal-value-cell">............</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="my-1.5 border-y border-slate-300 py-1.5">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">முறைப்பாட்டாளர்</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell">${d.phiName}, பொதுச் சுகாதார பரிசோதகர், ${d.phiArea}.</td></tr>
+                                <tr><td></td><td></td><td class="font-bold text-[8.6pt] py-0.5">எதிர்,</td></tr>
+                                <tr><td class="legal-label-cell">பிரதிவாதி</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell"><span class="font-bold">${d.accusedName}</span> (${d.accusedNic})<br>${d.accusedAddress}.</td></tr>
+                            </table>
+                        </div>
+                        <div class="text-left font-semibold mb-1.5">${d.filingDateStr} அன்று,</div>
+                        <div class="text-justify space-y-1.5">
+                            <p class="indent-6">
+                                மேலே பெயர் குறிப்பிடப்பட்ட பிரதிவாதியாகிய <strong>${d.accusedName}</strong> என்பவர், ${d.offenseDateStr} அல்லது அதனை அண்மித்த திகதியொன்றில், ${jurisdictionText} ${d.framing.violation}
+                            </p>
+                            ${d.bodyChargesHtml}
+                            <p>
+                                ${d.framing.punishmentPlaint} அந்நியதிச்சட்டத்தின் 26(2) பிரிவின் பிரகாரம் அதிகாரமளிக்கப்பட்ட உத்தியோகத்தரும் ${d.phiArea} பொதுச் சுகாதார பரிசோதகருமான <strong>${d.phiName}</strong> ஆகிய நான், அந்நியதிச்சட்டத்தின் 20 ஆம் பிரிவு மற்றும் 1979 ஆம் ஆண்டின் 15 ஆம் இலக்க குற்றவியல் நடவடிக்கைமுறைச் சட்டக்கோவைச் சட்டத்தின் 136(1)(ஆ) பிரிவின் பிரகாரம் ${d.filingDateStr} அன்று கௌரவ நீதிமன்றத்தில் இத்தால் முறைப்பாடு செய்கின்றேன்.
+                            </p>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <div class="text-center w-80 text-[8.3pt]">
+                                <div class="border-b border-dotted border-black mb-1 h-6"></div>
+                                <div class="font-bold">2012 இல. 03 நியதிச்சட்டத்தின் அதிகாரமளிக்கப்பட்ட உத்தியோகத்தர்</div>
+                                <div>மற்றும் பொதுச் சுகாதார பரிசோதகர் - ${d.phiArea}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-slate-300 text-[8.4pt] space-y-1">
+                        <div><div class="font-bold underline mb-0.5">சாட்சிகள் :-</div><div class="pl-3 space-y-0.5">${d.witnessesHtml}</div></div>
+                        <div><div class="font-bold underline mb-0.5">சமர்ப்பிப்புகள் :-</div><div class="pl-3 space-y-0.5">${d.submissionsHtml}</div></div>
+                    </div>
+                </div>
+                ${chargeSheetPage()}
+                ${chargeSheetPage()}
+                <div class="a4-page" style="font-size: 10pt;">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="max-w-[56%]">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">குற்றஞ்சாட்டப்பட்டவர்</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell font-bold">${d.accusedName} (${d.accusedNic})</td></tr>
+                            </table>
+                        </div>
+                        <div class="w-[42%]">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">வழக்கு இலக்கம்</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell">..................................</td></tr>
+                                <tr><td class="legal-label-cell pt-1">திகதி</td><td class="legal-colon-cell pt-1">:-</td><td class="legal-value-cell pt-1">..................................</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // 4. LOAD, SAVE, DUMMY, CLEAR & PRINT
+        // ============================================================
+        function populateCase(caseObj) {
+            if (caseObj.lang && caseObj.lang !== currentLang) {
+                currentLang = PHICommon.saveLang(caseObj.lang);
+                applyLanguageUI();
+            }
+            currentCaseId = caseObj.id;
+            if (caseObj.category && WP_CATEGORIES[caseObj.category]) currentCategory = caseObj.category;
+            offenceHistory = caseObj.offenceHistory || 'first';
+
+            if (caseObj.court) document.getElementById('inp-court').value = caseObj.court;
+            if (caseObj.courtNo) document.getElementById('inp-court-no').value = caseObj.courtNo;
+            if (caseObj.localAuthority !== undefined) document.getElementById('inp-local-authority').value = caseObj.localAuthority;
+            if (caseObj.phiName) document.getElementById('inp-phi-name').value = caseObj.phiName;
+            if (caseObj.phiArea) document.getElementById('inp-phi-area').value = caseObj.phiArea;
+            if (Array.isArray(caseObj.witnesses)) witnesses = [...caseObj.witnesses];
+
+            document.getElementById('inp-accused-name').value = caseObj.accusedName || '';
+            document.getElementById('inp-accused-nic').value = caseObj.accusedNic || '';
+            document.getElementById('inp-accused-address').value = caseObj.accusedAddress || '';
+            if (caseObj.capacity) document.getElementById('inp-capacity').value = caseObj.capacity;
+            document.getElementById('inp-offense-date').value = caseObj.offenseDate || '';
+            document.getElementById('inp-filing-date').value = caseObj.filingDate || '';
+            document.getElementById('inp-notice-no').value = caseObj.noticeNo || '';
+            document.getElementById('inp-notice-date').value = caseObj.noticeDate || '';
+            document.getElementById('inp-notice-days').value = caseObj.noticeDays || '';
+            document.getElementById('inp-sf-no').value = caseObj.sfNo || '';
+            document.getElementById('inp-sf-date').value = caseObj.sfDate || '';
+            document.getElementById('inp-sf-amount').value = caseObj.sfAmount || '2,000.00';
+
+            document.getElementById('chk-prod-statement').checked = caseObj.prodStatement !== false;
+            document.getElementById('chk-prod-bond').checked = caseObj.prodBond !== false;
+            customSubmissions = Array.isArray(caseObj.customSubmissions) ? [...caseObj.customSubmissions] : [];
+            chargeMode = caseObj.chargeMode || 'single';
+            charges = Array.isArray(caseObj.charges) && caseObj.charges.length > 0
+                ? JSON.parse(JSON.stringify(caseObj.charges))
+                : [createEmptyCharge()];
+
+            document.getElementById('inp-category').value = currentCategory;
+            updateCategoryPanels();
+            renderWitnesses();
+            renderCustomSubmissions();
+            renderChargesUI();
+            updatePreview();
+        }
+
+        function clearCaseForm() {
+            currentCaseId = null;
+            document.getElementById('inp-accused-name').value = '';
+            document.getElementById('inp-accused-nic').value = '';
+            document.getElementById('inp-accused-address').value = '';
+            document.getElementById('inp-notice-no').value = '';
+            document.getElementById('inp-notice-days').value = '';
+            document.getElementById('inp-sf-no').value = '';
+            document.getElementById('chk-prod-statement').checked = true;
+            document.getElementById('chk-prod-bond').checked = true;
+            customSubmissions = [];
+            chargeMode = 'single';
+            charges = [createEmptyCharge()];
+            setDefaultDates();
+            renderCustomSubmissions();
+            renderChargesUI();
+            updatePreview();
+            PHICommon.showToast(UI[currentLang].toastClear);
+        }
+
+        function loadDummyData() {
+            const s = WP_SAMPLE[currentLang];
+            document.getElementById('inp-court').value = s.court;
+            document.getElementById('inp-court-no').value = s.courtNo;
+            document.getElementById('inp-local-authority').value = s.localAuthority;
+            document.getElementById('inp-phi-name').value = s.phiName;
+            document.getElementById('inp-phi-area').value = s.phiArea;
+            witnesses = [...s.witnesses];
+            renderWitnesses();
+            handleOfficerChange();
+
+            document.getElementById('inp-accused-name').value = s.accusedName;
+            document.getElementById('inp-accused-nic').value = s.accusedNic;
+            document.getElementById('inp-accused-address').value = s.accusedAddress;
+            document.getElementById('inp-offense-date').value = s.offenseDate;
+            document.getElementById('inp-filing-date').value = s.filingDate;
+            document.getElementById('inp-notice-no').value = s.noticeNo;
+            document.getElementById('inp-notice-date').value = s.noticeDate;
+            document.getElementById('inp-notice-days').value = s.noticeDays;
+            document.getElementById('inp-sf-no').value = s.sfNo;
+            document.getElementById('inp-sf-date').value = s.sfDate;
+            document.getElementById('inp-sf-amount').value = s.sfAmount;
+
+            document.getElementById('chk-prod-statement').checked = true;
+            document.getElementById('chk-prod-bond').checked = true;
+            customSubmissions = [...s.customSubmissions];
+
+            chargeMode = 'single';
+            const cat = WP_CATEGORIES[currentCategory];
+            charges = [{
+                id: 'wp_dummy_' + Date.now(),
+                clauses: [cat.clauses[0].code],
+                text: cat.clauses[0][currentLang]
+            }];
+
+            renderCustomSubmissions();
+            renderChargesUI();
+            updatePreview();
+            PHICommon.showToast(UI[currentLang].toastSample);
+        }
+
+        function saveCurrentCase() {
+            const accusedName = document.getElementById('inp-accused-name').value.trim();
+            if (!accusedName) {
+                PHICommon.showToast(UI[currentLang].toastNeedName, true);
+                document.getElementById('inp-accused-name').focus();
+                return;
+            }
+            const activeCharges = getActiveCharges();
+            const record = {
+                id: currentCaseId || 'case_wp_' + Date.now(),
+                actType: ACT_ID,
+                category: currentCategory,
+                offenceHistory,
+                lang: currentLang,
+                updatedAt: new Date().toISOString(),
+                court: document.getElementById('inp-court').value.trim(),
+                courtNo: document.getElementById('inp-court-no').value.trim(),
+                localAuthority: document.getElementById('inp-local-authority').value.trim(),
+                phiName: document.getElementById('inp-phi-name').value.trim(),
+                phiArea: document.getElementById('inp-phi-area').value.trim(),
+                witnesses: [...witnesses],
+                accusedName,
+                accusedNic: document.getElementById('inp-accused-nic').value.trim(),
+                accusedAddress: document.getElementById('inp-accused-address').value.trim(),
+                capacity: document.getElementById('inp-capacity').value,
+                offenseDate: document.getElementById('inp-offense-date').value,
+                filingDate: document.getElementById('inp-filing-date').value,
+                noticeNo: document.getElementById('inp-notice-no').value.trim(),
+                noticeDate: document.getElementById('inp-notice-date').value,
+                noticeDays: document.getElementById('inp-notice-days').value.trim(),
+                sfNo: document.getElementById('inp-sf-no').value.trim(),
+                sfDate: document.getElementById('inp-sf-date').value,
+                sfAmount: document.getElementById('inp-sf-amount').value.trim(),
+                prodStatement: document.getElementById('chk-prod-statement').checked,
+                prodBond: document.getElementById('chk-prod-bond').checked,
+                customSubmissions: [...customSubmissions],
+                chargeMode,
+                charges: JSON.parse(JSON.stringify(charges)),
+                summaryRegs: getCombinedClauses(),
+                summaryText: activeCharges.map(c => c.text).filter(Boolean).join(' | ')
+            };
+            PHICommon.upsertCase(record);
+            currentCaseId = record.id;
+            PHICommon.showToast(UI[currentLang].toastSaved);
+        }
+
+        function triggerPrint() {
+            updatePreview();
+            const previewPanel = document.getElementById('panel-preview');
+            const wasHidden = previewPanel.classList.contains('hidden');
+            if (wasHidden) previewPanel.classList.remove('hidden');
+            window.print();
+            if (wasHidden && window.innerWidth < 1024) previewPanel.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

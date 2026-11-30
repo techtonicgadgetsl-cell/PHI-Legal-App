@@ -1,0 +1,44 @@
+{
+  "id": "./index.html",
+  "name": "PHI Legal Case Generator",
+  "short_name": "PHI Legal",
+  "description": "Sri Lanka Public Health Inspector Bilingual Legal Case Generator (Sinhala & Tamil) - Quarantine Act & Western Province Statute",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "lang": "si",
+  "categories": [
+    "productivity",
+    "utilities",
+    "government"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

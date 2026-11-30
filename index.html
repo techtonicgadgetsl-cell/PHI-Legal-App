@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHI නීතිමය කටයුතු පද්ධතිය | PHI Legal Dashboard</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sinhala & Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Shared Styles & Core Engine -->
+    <link rel="stylesheet" href="./shared/styles.css">
+    <script src="./shared/common.js"></script>
+</head>
+<body class="lang-si text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- TOP HEADER BAR -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="bg-white p-1 rounded-xl shadow-inner flex items-center justify-center w-10 h-10 overflow-hidden shrink-0">
+                    <img id="header-emblem-img" src="" alt="Sri Lanka State Emblem" class="w-8 h-8 object-contain" onerror="this.onerror=null; this.src=PHICommon.FALLBACK_EMBLEM_SVG;">
+                </div>
+                <div class="truncate">
+                    <h1 id="ui-app-title" class="text-sm sm:text-lg font-bold leading-tight tracking-tight truncate">PHI නීතිමය කටයුතු පද්ධතිය</h1>
+                    <p id="ui-app-subtitle" class="text-[10px] sm:text-xs text-teal-300 font-medium truncate">මහජන සෞඛ්‍ය පරීක්ෂක නඩු ලියවිලි සැකසුම් පද්ධතිය</p>
+                </div>
+            </div>
+
+            <!-- Bilingual Switch -->
+            <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 shrink-0" role="group" aria-label="Language Switch">
+                <button type="button" id="lang-btn-si" onclick="setLanguage('si')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white shadow transition">
+                    සිංහල
+                </button>
+                <button type="button" id="lang-btn-ta" onclick="setLanguage('ta')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+                    தமிழ்
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-md mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span id="ui-banner-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-600/40 border border-teal-400/30 text-teal-100 text-xs font-semibold mb-3">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span>මහජන සෞඛ්‍ය පරීක්ෂක නිල නඩු පැවරීමේ පද්ධතිය</span>
+                    </span>
+                    <h2 id="ui-banner-title" class="text-2xl sm:text-3xl font-bold mb-2">අධිකරණ නඩු ලියවිලි සැකසුම් පුවරුව</h2>
+                    <p id="ui-banner-desc" class="text-slate-200 text-sm sm:text-base max-w-2xl">
+                        අදාළ පනත සහ ගැසට් නිවේදනය තෝරා, දෝෂ රහිතව පැමිණිල්ල, චෝදනා පත්‍ර (පිටපත් 2) සහ විනිසුරුතුමාගේ නඩු සටහන් පිටුව A4 ප්‍රමාණයට සෘජුවම සකසා ගන්න.
+                    </p>
+                </div>
+                <a href="./acts/quarantine_mosquito.html" class="shrink-0 inline-flex items-center justify-center gap-2 bg-white text-teal-900 hover:bg-teal-50 font-bold px-5 py-3.5 rounded-xl shadow-lg transition transform active:scale-95">
+                    <i data-lucide="file-plus-2" class="w-5 h-5 text-teal-700"></i>
+                    <span id="ui-btn-new-case">නව ඩෙංගු නඩුවක් අරඹන්න</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Modular Acts Grid -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-teal-700"></i>
+                    <span id="ui-acts-heading">නීතිමය පනත් සහ රෙගුලාසි (Acts &amp; Ordinances)</span>
+                </h3>
+            </div>
+
+            <div id="dashboard-acts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Unified Saved Cases History (Across All Acts) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="folder-clock" class="w-5 h-5 text-teal-700"></i>
+                        <span id="ui-saved-heading">සුරැකි නඩු ලැයිස්තුව (Saved Cases)</span>
+                    </h3>
+                    <p id="ui-saved-sub" class="text-xs text-slate-500">සියලුම පනත් යටතේ මෙම උපාංගයේ සුරැකි නඩු නැවත සංස්කරණය කිරීමට හෝ මුද්‍රණය කිරීමට හැකිය.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="filter-act" onchange="renderSavedCases()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold text-slate-700 outline-none">
+                        <option value="all" id="ui-filter-all">සියලුම පනත්</option>
+                    </select>
+                    <span id="saved-count-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0</span>
+                </div>
+            </div>
+            <div id="saved-cases-list" class="divide-y divide-slate-100"></div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-400"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h3 id="ui-del-title" class="text-lg font-bold text-slate-900 mb-1">නඩුව මකා දමන්නද?</h3>
+            <p id="ui-del-desc" class="text-sm text-slate-600 mb-6">මෙම සුරැකි නඩු වාර්තාව ස්ථිරවම මකා දැමෙනු ඇත.</p>
+            <div class="flex justify-end gap-2">
+                <button id="ui-del-cancel" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">අවලංගු කරන්න</button>
+                <button id="ui-del-confirm" onclick="confirmDeleteCase()" class="px-4 py-2 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-700 text-white transition">මකා දමන්න</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DASH_UI = {
+            si: {
+                appTitle: 'PHI නීතිමය කටයුතු පද්ධතිය',
+                appSubtitle: 'මහජන සෞඛ්‍ය පරීක්ෂක නඩු ලියවිලි සැකසුම් පද්ධතිය',
+                bannerBadge: 'මහජන සෞඛ්‍ය පරීක්ෂක නිල නඩු පැවරීමේ පද්ධතිය',
+                bannerTitle: 'අධිකරණ නඩු ලියවිලි සැකසුම් පුවරුව',
+                bannerDesc: 'අදාළ පනත සහ ගැසට් නිවේදනය තෝරා, දෝෂ රහිතව පැමිණිල්ල, චෝදනා පත්‍ර (පිටපත් 2) සහ විනිසුරුතුමාගේ නඩු සටහන් පිටුව A4 ප්‍රමාණයට සෘජුවම සකසා ගන්න.',
+                btnNewCase: 'නව ඩෙංගු නඩුවක් අරඹන්න',
+                actsHeading: 'නීතිමය පනත් සහ ප්‍රඥප්ති (Acts & Statutes)',
+                activeTag: 'සක්‍රියයි',
+                comingSoonTag: 'ඉදිරියේදී',
+                openAct: 'විවෘත කරන්න',
+                nextUpdate: 'මීළඟ පියවරේදී එක් වේ',
+                savedHeading: 'සුරැකි නඩු ලැයිස්තුව (Saved Cases)',
+                savedSub: 'සියලුම පනත් යටතේ මෙම උපාංගයේ සුරැකි නඩු නැවත සංස්කරණය කිරීමට හෝ මුද්‍රණය කිරීමට හැකිය.',
+                filterAll: 'සියලුම පනත්',
+                savedCount: (n) => `නඩු ${n} කි`,
+                savedEmptyTitle: 'තවමත් සුරැකි නඩු කිසිවක් නොමැත.',
+                savedEmptySub: 'ඉහත පනතක් තෝරා නව නඩුවක් ආරම්භ කරන්න.',
+                btnEdit: 'සංස්කරණය',
+                btnPrint: 'Print',
+                delTitle: 'නඩුව මකා දමන්නද?',
+                delDesc: 'මෙම සුරැකි නඩු වාර්තාව ස්ථිරවම මකා දැමෙනු ඇත.',
+                delCancel: 'අවලංගු කරන්න',
+                delConfirm: 'මකා දමන්න',
+                toastDeleted: 'නඩු වාර්තාව මකා දමන ලදී.'
+            },
+            ta: {
+                appTitle: 'பொதுச் சுகாதார பரிசோதகர் சட்ட நடவடிக்கை அமைப்பு',
+                appSubtitle: 'PHI Legal Case Generator — இலங்கை பொதுச் சுகாதார பரிசோதகர் வழக்கு அமைப்பு',
+                bannerBadge: 'பொதுச் சுகாதார பரிசோதகர் உத்தியோகபூர்வ வழக்குத் தாக்கல் அமைப்பு',
+                bannerTitle: 'நீதிமன்ற வழக்கு ஆவணத் தயாரிப்புப் பலகை',
+                bannerDesc: 'உரிய சட்டம் மற்றும் வர்த்தமானியைத் தெரிவு செய்து, முறைப்பாடு, குற்றப்பத்திரிகை (2 பிரதிகள்) மற்றும் நீதவானின் குறிப்புப் பக்கத்தை A4 அளவில் துல்லியமாகத் தயாரிக்கவும்.',
+                btnNewCase: 'புதிய டெங்கு வழக்கைத் தொடங்கவும்',
+                actsHeading: 'சட்டங்கள் மற்றும் நியதிச்சட்டங்கள் (Acts & Statutes)',
+                activeTag: 'செயலில் உள்ளது',
+                comingSoonTag: 'விரைவில்',
+                openAct: 'திறக்கவும்',
+                nextUpdate: 'அடுத்த கட்டத்தில் இணைக்கப்படும்',
+                savedHeading: 'சேமிக்கப்பட்ட வழக்குகள் (Saved Cases)',
+                savedSub: 'அனைத்து சட்டங்களின் கீழும் இச்சாதனத்தில் சேமிக்கப்பட்ட வழக்குகளை மீளத் திருத்த அல்லது அச்சிட முடியும்.',
+                filterAll: 'அனைத்து சட்டங்களும்',
+                savedCount: (n) => `${n} வழக்குகள்`,
+                savedEmptyTitle: 'சேமிக்கப்பட்ட வழக்குகள் எதுவும் இல்லை.',
+                savedEmptySub: 'மேலுள்ள சட்டமொன்றைத் தெரிவு செய்து புதிய வழக்கைத் தொடங்கவும்.',
+                btnEdit: 'திருத்துக',
+                btnPrint: 'அச்சிடுக',
+                delTitle: 'வழக்கை நீக்கவா?',
+                delDesc: 'சேமிக்கப்பட்ட இந்த வழக்குப் பதிவு நிரந்தரமாக நீக்கப்படும்.',
+                delCancel: 'ரத்து செய்க',
+                delConfirm: 'நீக்குக',
+                toastDeleted: 'வழக்குப் பதிவு நீக்கப்பட்டது.'
+            }
+        };
+
+        let currentLang = 'si';
+        let caseToDeleteId = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            PHICommon.registerSW('./sw.js');
+            document.getElementById('header-emblem-img').src = PHICommon.getActiveEmblemSrc();
+            currentLang = PHICommon.saveLang(PHICommon.getLang());
+            applyDashboardUI();
+        });
+
+        function setLanguage(lang) {
+            currentLang = PHICommon.saveLang(lang);
+            applyDashboardUI();
+        }
+
+        function applyDashboardUI() {
+            const t = DASH_UI[currentLang];
+            const btnSi = document.getElementById('lang-btn-si');
+            const btnTa = document.getElementById('lang-btn-ta');
+            if (currentLang === 'si') {
+                btnSi.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white shadow transition';
+                btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            } else {
+                btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white shadow transition';
+                btnSi.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            }
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('ui-app-title', t.appTitle);
+            setText('ui-app-subtitle', t.appSubtitle);
+            document.querySelector('#ui-banner-badge span').textContent = t.bannerBadge;
+            setText('ui-banner-title', t.bannerTitle);
+            setText('ui-banner-desc', t.bannerDesc);
+            setText('ui-btn-new-case', t.btnNewCase);
+            setText('ui-acts-heading', t.actsHeading);
+            setText('ui-saved-heading', t.savedHeading);
+            setText('ui-saved-sub', t.savedSub);
+            setText('ui-del-title', t.delTitle);
+            setText('ui-del-desc', t.delDesc);
+            setText('ui-del-cancel', t.delCancel);
+            setText('ui-del-confirm', t.delConfirm);
+
+            renderActFilter();
+            renderActsGrid();
+            renderSavedCases();
+            lucide.createIcons();
+        }
+
+        function renderActFilter() {
+            const t = DASH_UI[currentLang];
+            const sel = document.getElementById('filter-act');
+            const currentVal = sel.value || 'all';
+            sel.innerHTML = `<option value="all">${t.filterAll}</option>` +
+                PHICommon.ACTS_REGISTRY.filter(a => a.active).map(a =>
+                    `<option value="${a.id}">${a[currentLang].title}</option>`
+                ).join('');
+            sel.value = currentVal;
+        }
+
+        function renderActsGrid() {
+            const t = DASH_UI[currentLang];
+            const grid = document.getElementById('dashboard-acts-grid');
+            grid.innerHTML = PHICommon.ACTS_REGISTRY.map(act => {
+                const meta = act[currentLang];
+                if (act.active) {
+                    return `
+                        <a href="./${act.file}" class="group block bg-white border-2 border-teal-600 rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-teal-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl">
+                                ${t.activeTag}
+                            </div>
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:text-white transition">
+                                    <i data-lucide="${act.icon}" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1.5">${meta.title}</h4>
+                                <p class="text-xs font-semibold text-teal-700 mb-2">${meta.sub}</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">${meta.desc}</p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-teal-700 font-bold text-sm">
+                                <span>${t.openAct}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+                            </div>
+                        </a>
+                    `;
+                }
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 opacity-75 flex flex-col justify-between relative">
+                        <div class="absolute top-0 right-0 bg-slate-200 text-slate-600 text-[10px] font-bold px-3 py-1 rounded-bl-xl flex items-center gap-1">
+                            <i data-lucide="lock" class="w-3 h-3"></i> ${t.comingSoonTag}
+                        </div>
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-slate-200 text-slate-500 flex items-center justify-center mb-4">
+                                <i data-lucide="${act.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-700 text-base mb-1.5">${meta.title}</h4>
+                            <p class="text-xs font-semibold text-slate-500 mb-2">${meta.sub}</p>
+                            <p class="text-xs text-slate-500 leading-relaxed">${meta.desc}</p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-slate-200 text-slate-400 text-xs font-medium">
+                            ${t.nextUpdate}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSavedCases() {
+            const t = DASH_UI[currentLang];
+            const filterVal = document.getElementById('filter-act').value;
+            let cases = PHICommon.getSavedCases();
+            if (filterVal && filterVal !== 'all') {
+                cases = cases.filter(c => c.actType === filterVal);
+            }
+
+            const listEl = document.getElementById('saved-cases-list');
+            document.getElementById('saved-count-badge').textContent = t.savedCount(cases.length);
+
+            if (cases.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-8 text-center text-slate-500">
+                        <i data-lucide="file-text" class="w-10 h-10 mx-auto text-slate-300 mb-2"></i>
+                        <p class="text-sm font-medium">${t.savedEmptyTitle}</p>
+                        <p class="text-xs mt-1">${t.savedEmptySub}</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            listEl.innerHTML = '';
+            cases.forEach(c => {
+                const actMeta = PHICommon.getActMeta(c.actType);
+                const langBadge = c.lang === 'ta' ? 'தமிழ்' : 'සිංහල';
+                const editUrl = `./${actMeta.file}?caseId=${encodeURIComponent(c.id)}`;
+                const printUrl = `./${actMeta.file}?caseId=${encodeURIComponent(c.id)}&print=1`;
+
+                const item = document.createElement('div');
+                item.className = 'p-4 sm:px-5 hover:bg-slate-50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                item.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-bold text-slate-900 text-sm">${PHICommon.escapeHtml(c.accusedName)}</span>
+                            ${c.accusedNic ? `<span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-mono">${PHICommon.escapeHtml(c.accusedNic)}</span>` : ''}
+                            <span class="text-[11px] bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded-md">${actMeta.badge}</span>
+                            <span class="text-[11px] bg-teal-50 text-teal-700 font-bold px-2 py-0.5 rounded-md">${langBadge}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-1">${PHICommon.escapeHtml(c.summaryText || c.accusedAddress)}</p>
+                        <div class="text-[11px] text-slate-400 mt-1">
+                            ${c.filingDate || '-'} | ${(c.summaryRegs || []).join(', ') || '-'}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="${editUrl}" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold flex items-center gap-1 transition">
+                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> ${t.btnEdit}
+                        </a>
+                        <a href="${printUrl}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center gap-1 transition">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i> ${t.btnPrint}
+                        </a>
+                        <button onclick="openDeleteModal('${c.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        function openDeleteModal(id) {
+            caseToDeleteId = id;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            caseToDeleteId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+
+        function confirmDeleteCase() {
+            if (!caseToDeleteId) return;
+            PHICommon.deleteCase(caseToDeleteId);
+            closeDeleteModal();
+            renderSavedCases();
+            PHICommon.showToast(DASH_UI[currentLang].toastDeleted);
+        }
+    </script>
+</body>
+</html>
