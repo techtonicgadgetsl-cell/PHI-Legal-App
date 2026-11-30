@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.techtonicgadgetsl_cell.twa",
+        "sha256_cert_fingerprints": ["FE:3D:D9:B4:45:BD:D8:03:03:2F:DC:90:6F:FC:89:65:D0:BC:88:79:8C:C9:54:F4:67:57:9F:D8:B6:CE:44:13"]
+      }
+    }]
