@@ -95,23 +95,79 @@
     <!-- SPLIT WORKSPACE -->
     <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- LEFT COLUMN: FORM (Hidden on Print) -->
-        <div id="panel-form" class="no-print lg:col-span-5 space-y-5 lg:max-h-[calc(100vh-145px)] lg:overflow-y-auto lg:pr-1">
+        <!-- LEFT COLUMN: SECTION SUMMARY CARDS (Click to open Popup Modal) -->
+        <div id="panel-form" class="no-print lg:col-span-5 space-y-4">
 
-            <!-- Section A: Court, Jurisdiction, Emblem & Officer -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <button type="button" onclick="toggleSection('sec-officer')" class="w-full px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-left">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">A</span>
+            <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs text-indigo-900">
+                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+                <span id="ui-popup-hint" class="font-medium">දත්ත ඇතුළත් කිරීමට පහත කොටසක් (Section) මත ක්ලික් කරන්න.</span>
+            </div>
+
+            <!-- Card A: Court, Jurisdiction, Emblem & Officer -->
+            <div onclick="openSectionModal('modal-sec-a')" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-indigo-500 p-5 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">A</span>
                         <div>
-                            <h3 id="ui-secA-title" class="font-bold text-slate-800 text-sm">අධිකරණ, බල සීමා, ලාංඡන සහ නිලධාරී විස්තර</h3>
-                            <p id="ui-secA-sub" class="text-[11px] text-slate-500">ස්වයංක්‍රීයව මතකයේ තබාගනී</p>
+                            <h3 id="ui-secA-title" class="font-bold text-slate-900 text-sm sm:text-base">අධිකරණ, බල සීමා, ලාංඡන සහ නිලධාරී විස්තර</h3>
+                            <p id="ui-secA-sub" class="text-[11px] text-slate-500">බස්නාහිර පළාත් නිලධාරී විස්තර</p>
                         </div>
                     </div>
-                    <i data-lucide="chevron-down" id="icon-sec-officer" class="w-5 h-5 text-slate-400 transition-transform"></i>
-                </button>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 group-hover:bg-indigo-600 text-indigo-800 group-hover:text-white text-xs font-bold transition shrink-0">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        <span class="ui-btn-open-sec">විවෘත</span>
+                    </span>
+                </div>
+                <div id="summary-sec-a" class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+            </div>
 
-                <div id="sec-officer" class="p-5 space-y-4">
+            <!-- Card B: Accused, Dates & Submissions -->
+            <div onclick="openSectionModal('modal-sec-b')" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-indigo-500 p-5 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">B</span>
+                        <div>
+                            <h3 id="ui-secB-title" class="font-bold text-slate-900 text-sm sm:text-base">විත්තිකරු, දින සහ ඉදිරිපත්කිරීම්</h3>
+                            <p id="ui-secB-sub" class="text-[11px] text-slate-500">විත්තිකරුගේ විස්තර, තත්ත්වය සහ ලේඛන</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 group-hover:bg-indigo-600 text-indigo-800 group-hover:text-white text-xs font-bold transition shrink-0">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        <span class="ui-btn-open-sec">විවෘත</span>
+                    </span>
+                </div>
+                <div id="summary-sec-b" class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+            </div>
+
+            <!-- Card C: WP Statute Clauses & Charges -->
+            <div onclick="openSectionModal('modal-sec-c')" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-indigo-500 p-5 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">C</span>
+                        <div>
+                            <h3 id="ui-secC-title" class="font-bold text-slate-900 text-sm sm:text-base">ප්‍රඥප්ති කාණ්ඩය, වගන්ති සහ චෝදනා</h3>
+                            <p id="ui-secC-sub" class="text-[11px] text-slate-500">2012 අංක 03 බස්නාහිර පළාත් ප්‍රඥප්තිය</p>
+                        </div>
+                    </div>
+                    <span id="combined-regs-badge" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg shrink-0">5(1)</span>
+                </div>
+                <div id="summary-sec-c" class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+            </div>
+
+            <!-- POPUP MODAL A -->
+            <div id="modal-sec-a" class="sec-modal-overlay no-print" onclick="if(event.target===this) closeSectionModal('modal-sec-a')">
+                <div class="sec-modal-box">
+                    <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-500 text-white font-extrabold text-xs flex items-center justify-center">A</span>
+                            <h3 id="ui-modalA-title" class="font-bold text-sm sm:text-base">අධිකරණ, බල සීමා, ලාංඡන සහ නිලධාරී විස්තර</h3>
+                        </div>
+                        <button type="button" onclick="closeSectionModal('modal-sec-a')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="sec-modal-body p-5 space-y-4">
+                        
                     <!-- Emblem Controls -->
                     <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -177,20 +233,28 @@
                         </div>
                         <div id="witnesses-container" class="space-y-2"></div>
                     </div>
+                
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                        <button type="button" onclick="closeSectionModal('modal-sec-a')" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition ui-btn-done">හරි (Done)</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Section B: Accused, Dates & Submissions -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">B</span>
-                    <div>
-                        <h3 id="ui-secB-title" class="font-bold text-slate-800 text-sm">විත්තිකරු, දින සහ ඉදිරිපත්කිරීම්</h3>
-                        <p id="ui-secB-sub" class="text-[11px] text-slate-500">විත්තිකරුගේ විස්තර, තත්ත්වය සහ ලේඛන</p>
+            <!-- POPUP MODAL B -->
+            <div id="modal-sec-b" class="sec-modal-overlay no-print" onclick="if(event.target===this) closeSectionModal('modal-sec-b')">
+                <div class="sec-modal-box">
+                    <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-500 text-white font-extrabold text-xs flex items-center justify-center">B</span>
+                            <h3 id="ui-modalB-title" class="font-bold text-sm sm:text-base">විත්තිකරු, දින සහ ඉදිරිපත්කිරීම්</h3>
+                        </div>
+                        <button type="button" onclick="closeSectionModal('modal-sec-b')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
                     </div>
-                </div>
-
-                <div class="p-5 space-y-4">
+                    <div class="sec-modal-body p-5 space-y-4">
+                        
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="sm:col-span-2">
                             <label id="ui-lbl-accused-name" class="block text-xs font-bold text-slate-700 mb-1">විත්තිකරුගේ සම්පූර්ණ නම</label>
@@ -245,23 +309,28 @@
                         </div>
                         <div id="custom-submissions-container" class="space-y-2 mt-2.5"></div>
                     </div>
+                
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                        <button type="button" onclick="closeSectionModal('modal-sec-b')" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition ui-btn-done">හරි (Done)</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Section C: WP Statute 03/2012 Prosecution Category, Clauses & Charges -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">C</span>
-                        <div>
-                            <h3 id="ui-secC-title" class="font-bold text-slate-800 text-sm">ප්‍රඥප්ති කාණ්ඩය, වගන්ති සහ චෝදනා</h3>
-                            <p id="ui-secC-sub" class="text-[11px] text-slate-500">2012 අංක 03 බස්නාහිර පළාත් ප්‍රඥප්තිය</p>
+            <!-- POPUP MODAL C -->
+            <div id="modal-sec-c" class="sec-modal-overlay no-print" onclick="if(event.target===this) closeSectionModal('modal-sec-c')">
+                <div class="sec-modal-box">
+                    <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-500 text-white font-extrabold text-xs flex items-center justify-center">C</span>
+                            <h3 id="ui-modalC-title" class="font-bold text-sm sm:text-base">ප්‍රඥප්ති කාණ්ඩය, වගන්ති සහ චෝදනා</h3>
                         </div>
+                        <button type="button" onclick="closeSectionModal('modal-sec-c')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
                     </div>
-                    <span id="combined-regs-badge" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">5(1)</span>
-                </div>
-
-                <div class="p-5 space-y-4">
+                    <div class="sec-modal-body p-5 space-y-4">
+                        
                     <!-- Prosecution Category Selector -->
                     <div>
                         <label id="ui-lbl-category" class="block text-xs font-bold text-slate-700 mb-1.5">නඩු පැවරීමේ වර්ගය (Prosecution Category)</label>
@@ -338,6 +407,11 @@
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
                         <span id="ui-btn-add-charge">+ චෝදනාවක් එක් කරන්න</span>
                     </button>
+                
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                        <button type="button" onclick="closeSectionModal('modal-sec-c')" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition ui-btn-done">හරි (Done)</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -716,6 +790,50 @@
             }
         };
 
+
+        // Full Original Legal Text Lookup for Western Province Statute No. 03 of 2012 (Gazette 1764/14)
+        function getWpOriginalClauseText(code, shortText, lang) {
+            const ORIG = {
+                '5(1)': {
+                    si: '5(1) මදුරුවන් බෝවීමට හිතකර වන පරිදි ජලය රැඳී තිබිය හැකි කිසිදු විවෘත ටින්, බෝතල්, පෙට්ටි, පොල් කටු, පොල් කෝම්බ, ටයර් හෝ වෙනත් භාජනයක් පරිශ්‍රය තුළ නොතැබීමට හෝ ඉවත් කිරීමට පරිශ්‍රයේ අයිතිකරු හෝ පදිංචිකරු කටයුතු කළ යුතුය.',
+                    ta: '5(1) நுளம்புகள் பெருக ஏதுவாக நீர் தேங்கக்கூடிய திறந்த தகரங்கள், போத்தல்கள், பெட்டிகள், தேங்காய் சிரட்டைகள், டயர்கள் அல்லது வேறு எந்தப் பாத்திரத்தையும் வளாகத்தினுள் வைக்காமல் அகற்றுவதற்கு உரிமையாளர் அல்லது குடியிருப்பாளர் நடவடிக்கை எடுக்க வேண்டும்.'
+                },
+                '5(2)': {
+                    si: '5(2) පරිශ්‍රයේ ඇති සියලුම වැහි පීලි, පයිප්ප හෝ කාණුවල ජලය ගලා යාමට ඇති බාධක ඉවත් කර ජලය රැඳී නොසිටින සේ නිරන්තරයෙන් පවත්වාගෙන යා යුතුය.',
+                    ta: '5(2) வளாகத்தில் உள்ள அனைத்து கூரை மழைநீர்க் குழாய்கள், குழாய்கள் அல்லது வடிகால்களில் நீர் ஓடுவதற்கான தடைகளை அகற்றி நீர் தேங்காதவாறு தொடர்ந்து பராமரிக்க வேண்டும்.'
+                },
+                '5(3)': {
+                    si: '5(3) පරිශ්‍රයේ ඇති ජල භාජන, වතුර ටැංකි, ශීතකරණ, වායු සමීකරණ යන්ත්‍ර ආදිය මදුරුවන් බෝ නොවන පරිදි නිසි ලෙස ආවරණය කර හෝ ජලය ඉවත් කර පවත්වාගෙන යා යුතුය.',
+                    ta: '5(3) வளாகத்தில் உள்ள நீர்ப் பாத்திரங்கள், நீர்த் தாங்கிகள், குளிர்பதனப் பெட்டிகள், குளிரூட்டிகள் ஆகியவற்றை நுளம்பு பெருகாதவாறு முறையாக மூடி அல்லது நீரை அகற்றிப் பராமரிக்க வேண்டும்.'
+                },
+                '5(4)': {
+                    si: '5(4) පරිශ්‍රයේ පිහිටි ළිඳ සහ ඒ අවට ප්‍රදේශය මදුරුවන් බෝ නොවන ආකාරයෙන් ආවරණය කර හෝ පිරිසිදුව පවත්වාගෙන යා යුතුය.',
+                    ta: '5(4) வளாகத்தில் அமைந்துள்ள கிணறு மற்றும் அதன் சுற்றுப்புறத்தை நுளம்பு பெருகாதவாறு மூடி அல்லது சுத்தமாகப் பராமரிக்க வேண்டும்.'
+                },
+                '5(5)': {
+                    si: '5(5) පරිශ්‍රයේ ඇති කිසිදු කෘත්‍රිම පොකුණක්, ජලාශයක් හෝ තටාකයක් මදුරුවන් බෝ නොවන සේ පිරිසිදුව හෝ මසුන් යොදා පවත්වාගෙන යා යුතුය.',
+                    ta: '5(5) வளாகத்தில் உள்ள எந்தவொரு செயற்கைக் குளம், நீர்த்தேக்கம் அல்லது தடாகத்தையும் நுளம்பு பெருகாதவாறு சுத்தமாகப் பராமரிக்க வேண்டும்.'
+                },
+                '5(8)': {
+                    si: '5(8) ඉදිකිරීම් පරිශ්‍රයක හෝ කොන්ක්‍රීට් පියස්ස මත මදුරුවන් බෝවීමට හිතකර පරිදි ජලය රැඳීමට ඉඩ නොහැර නිසි ලෙස ජලය බැස යාමට සැලැස්විය යුතුය.',
+                    ta: '5(8) கட்டுமான வளாகம் அல்லது கொங்கிறீட் கூரையின் மீது நுளம்பு பெருக ஏதுவாக நீர் தேங்க இடமளிக்காமல் முறையாக நீர் வழிந்தோடச் செய்ய வேண்டும்.'
+                },
+                '5(9)': {
+                    si: '5(9) පරිශ්‍රයේ ඇති දිය උරන වළවල්, පූතික වළවල් හෝ ටැංකි මදුරුවන්ට ඇතුළු වීමට හෝ පිටවීමට නොහැකි වන සේ මුද්‍රා තබා කුහර රහිතව පවත්වාගෙන යා යුතුය.',
+                    ta: '5(9) வளாகத்தில் உள்ள உறிஞ்சு குழிகள், கழிவுநீர்த் தொட்டிகள் ஆகியவற்றை நுளம்புகள் உட்செல்லவோ வெளியேறவோ முடியாதவாறு முத்திரையிட்டுத் துளைகளின்றிப் பராமரிக்க வேண்டும்.'
+                },
+                '11(1)': {
+                    si: '11(1) මෙම ප්‍රඥප්තිය යටතේ බලයලත් නිලධාරියෙකු තම නීත්‍යානුකූල රාජකාරි ඉටු කිරීමේදී කිසිදු තැනැත්තෙකු දැන දැනම හෝ හිතාමතාම විරෝධය පෑම හෝ බාධා කිරීම නොකළ යුතුය.',
+                    ta: '11(1) இந்நியதிச்சட்டத்தின் கீழ் அதிகாரமளிக்கப்பட்ட உத்தியோகத்தர் தனது சட்டபூர்வ கடமையை ஆற்றும்போது எவரும் அறிந்தே அல்லது வேண்டுமென்றே எதிர்ப்புத் தெரிவிக்கவோ தடையை ஏற்படுத்தவோ கூடாது.'
+                }
+            };
+            if (ORIG[code] && ORIG[code][lang]) return ORIG[code][lang];
+            if (lang === 'ta') {
+                return `மேல் மாகாண சபையின் 2012 ஆம் ஆண்டின் 03 ஆம் இலக்க பொதுச் சுகாதாரத் தொல்லைகளைத் தடுத்தல் நியதிச்சட்டத்தின் (வர்த்தமானி 1764/14) ${code} பிரிவின் பிரகாரம்: "${shortText}."`;
+            }
+            return `බස්නාහිර පළාත් සභාවේ 2012 අංක 03 දරන මහජන සෞඛ්‍ය පීඩා වැළැක්වීමේ ප්‍රඥප්තියේ (ගැසට් 1764/14) ${code} වගන්තිය ප්‍රකාරව: "${shortText}."`;
+        }
+
         // State
         let currentLang = 'si';
         let currentCaseId = null;
@@ -989,6 +1107,70 @@
             else resetBtn.classList.add('hidden');
         }
 
+
+        // Popup Modal Controls
+        function openSectionModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+        function closeSectionModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('open');
+            document.body.style.overflow = '';
+            updateSectionSummaries();
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.sec-modal-overlay.open').forEach(m => closeSectionModal(m.id));
+            }
+        });
+
+        function updateSectionSummaries() {
+            const lang = currentLang;
+            const court = document.getElementById('inp-court')?.value.trim() || '-';
+            const phi = document.getElementById('inp-phi-name')?.value.trim() || '-';
+            const area = document.getElementById('inp-phi-area')?.value.trim() || '-';
+            const wCount = witnesses.filter(w => w.trim() !== '').length;
+
+            const sumA = document.getElementById('summary-sec-a');
+            if (sumA) {
+                sumA.innerHTML = lang === 'ta'
+                    ? `<div><strong>நீதிமன்றம்:</strong> ${PHICommon.escapeHtml(court)} | <strong>PHI:</strong> ${PHICommon.escapeHtml(phi)} (${PHICommon.escapeHtml(area)})</div><div><strong>சாட்சிகள்:</strong> ${wCount}</div>`
+                    : `<div><strong>අධිකරණය:</strong> ${PHICommon.escapeHtml(court)} | <strong>PHI:</strong> ${PHICommon.escapeHtml(phi)} (${PHICommon.escapeHtml(area)})</div><div><strong>සාක්ෂිකරුවන්:</strong> ${wCount}</div>`;
+            }
+
+            const accName = document.getElementById('inp-accused-name')?.value.trim();
+            const accNic = document.getElementById('inp-accused-nic')?.value.trim();
+            const offDate = document.getElementById('inp-offense-date')?.value || '-';
+            const sumB = document.getElementById('summary-sec-b');
+            if (sumB) {
+                sumB.innerHTML = accName
+                    ? `<div><strong>${PHICommon.escapeHtml(accName)}</strong> ${accNic ? `(${PHICommon.escapeHtml(accNic)})` : ''}</div><div>${lang === 'ta' ? 'பரிசோதனை திகதி' : 'පරීක්ෂණ දිනය'}: ${offDate}</div>`
+                    : `<div class="text-amber-700 font-medium">${lang === 'ta' ? 'பிரதிவாதியின் விபரங்கள் இன்னும் உள்ளிடப்படவில்லை...' : 'විත්තිකරුගේ විස්තර තවම ඇතුළත් කර නැත...'}</div>`;
+            }
+
+            const active = getActiveCharges();
+            const catName = WP_CATEGORIES[currentCategory]?.[lang]?.name || '';
+            const firstTxt = (active[0]?.text || '').trim();
+            const sumC = document.getElementById('summary-sec-c');
+            if (sumC) {
+                sumC.innerHTML = `<div class="font-semibold text-indigo-800 line-clamp-1">${PHICommon.escapeHtml(catName)}</div>` +
+                    (firstTxt ? `<div class="line-clamp-2 text-slate-500">${PHICommon.escapeHtml(firstTxt)}</div>` : `<div class="text-amber-700 font-medium">${lang === 'ta' ? 'குற்றச்சாட்டைத் தெரிவு செய்க...' : 'චෝදනාව තෝරන්න හෝ ටයිප් කරන්න...'}</div>`);
+            }
+
+            const hintEl = document.getElementById('ui-popup-hint');
+            if (hintEl) hintEl.textContent = lang === 'ta' ? 'தரவை உள்ளிட கீழுள்ள பிரிவை (Section) கிளிக் செய்க.' : 'දත්ත ඇතුළත් කිරීමට පහත කොටසක් (Section) මත ක්ලික් කරන්න.';
+            document.querySelectorAll('.ui-btn-open-sec').forEach(el => el.textContent = lang === 'ta' ? 'திறக்க' : 'විවෘත');
+            document.querySelectorAll('.ui-btn-done').forEach(el => el.textContent = lang === 'ta' ? 'முடிந்தது (Done)' : 'හරි (Done)');
+            const mA = document.getElementById('ui-modalA-title'); if (mA) mA.textContent = UI[lang].secATitle;
+            const mB = document.getElementById('ui-modalB-title'); if (mB) mB.textContent = UI[lang].secBTitle;
+            const mC = document.getElementById('ui-modalC-title'); if (mC) mC.textContent = UI[lang].secCTitle;
+        }
+
         // Mobile tabs & Collapsible
         function switchMobileTab(tab) {
             const formPanel = document.getElementById('panel-form');
@@ -1164,15 +1346,23 @@
                 const card = document.createElement('div');
                 card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
 
+                const origLbl = currentLang === 'ta' ? 'அசல் நியதிச்சட்டப் பிரிவு (2012 இல. 03):' : 'මුල් ප්‍රඥප්ති වගන්තිය (2012 අංක 03):';
                 const clausesHtml = cat.clauses.map(cl => {
                     const isSel = chg.clauses.includes(cl.code);
+                    const origText = getWpOriginalClauseText(cl.code, cl[currentLang], currentLang);
                     return `
                         <label class="flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition ${isSel ? 'bg-indigo-50 border-indigo-400' : 'bg-white border-slate-200 hover:bg-slate-50'}">
                             <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleClause(${idx}, '${cl.code}')"
-                                class="mt-0.5 w-3.5 h-3.5 text-indigo-600 rounded focus:ring-indigo-500">
-                            <div class="leading-snug">
+                                class="mt-0.5 w-3.5 h-3.5 text-indigo-600 rounded focus:ring-indigo-500 shrink-0">
+                            <div class="leading-snug flex-1">
                                 <span class="text-[11px] font-extrabold text-indigo-900">${cl.code}</span>
                                 <span class="block text-[10.5px] text-slate-700">${cl[currentLang]}</span>
+                                ${isSel ? `
+                                    <div class="original-clause-box">
+                                        <div class="original-clause-label">⚖️ ${origLbl}</div>
+                                        <div>${origText}</div>
+                                    </div>
+                                ` : ''}
                             </div>
                         </label>
                     `;
@@ -1428,6 +1618,7 @@
 
             const d = { fullCourt, localAuth, phiName, phiArea, accusedName, accusedNic, accusedAddress, capacity, offenseDateStr, filingDateStr, framing, emblemHtml, topChargeSummaryHtml, bodyChargesHtml, witnessesHtml, submissionsHtml };
             document.getElementById('print-area').innerHTML = lang === 'ta' ? buildTamilDocument(d) : buildSinhalaDocument(d);
+            updateSectionSummaries();
         }
 
         function buildSinhalaDocument(d) {
