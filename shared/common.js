@@ -92,7 +92,7 @@ window.PHICommon = (function () {
         {
             id: 'food_act',
             file: 'acts/food_act.html',
-            active: false,
+            active: true,
             icon: 'utensils',
             badge: 'Food Act',
             si: {

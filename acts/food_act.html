@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ආහාර පනත නඩු සැකසුම | Food Act No. 26 of 1980</title>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sinhala & Tamil (Sans + Serif for Official Print) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Shared Styles & Core Engine -->
+    <link rel="stylesheet" href="../shared/styles.css">
+    <script src="../shared/common.js"></script>
+    <!-- Modular Food Act Gazette Data Files -->
+    <script src="./food_gazettes/hygiene.js"></script>
+    <script src="./food_gazettes/labelling.js"></script>
+    <script src="./food_gazettes/direct_act.js"></script>
+</head>
+<body class="lang-si text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- TOP HEADER BAR (Hidden on Print) -->
+    <header class="no-print bg-slate-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <a href="../index.html" class="flex items-center gap-3 min-w-0">
+                <div class="bg-white p-1 rounded-xl shadow-inner flex items-center justify-center w-10 h-10 overflow-hidden shrink-0">
+                    <img id="header-emblem-img" src="" alt="Sri Lanka State Emblem" class="w-8 h-8 object-contain" onerror="this.onerror=null; this.src=PHICommon.FALLBACK_EMBLEM_SVG;">
+                </div>
+                <div class="truncate">
+                    <h1 id="ui-app-title" class="text-sm sm:text-lg font-bold leading-tight tracking-tight truncate">PHI නීතිමය කටයුතු පද්ධතිය</h1>
+                    <p id="ui-app-subtitle" class="text-[10px] sm:text-xs text-emerald-300 font-medium truncate">Food Act No. 26 of 1980 (Amended 1991 &amp; 2011)</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700" role="group" aria-label="Language Switch">
+                    <button type="button" id="lang-btn-si" onclick="setLanguage('si')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow transition">
+                        සිංහල
+                    </button>
+                    <button type="button" id="lang-btn-ta" onclick="setLanguage('ta')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+                        தமிழ்
+                    </button>
+                </div>
+
+                <a href="../index.html" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-xl text-xs font-medium transition border border-slate-700">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span id="ui-btn-dashboard" class="hidden sm:inline">ප්‍රධාන පුවරුව</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BUILDER TOP TOOLBAR (Hidden on Print) -->
+    <div class="no-print bg-white border-b border-slate-200 sticky top-16 z-20 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg">Food Act 26/1980</span>
+                <h2 id="ui-builder-title" class="font-bold text-slate-800 text-sm sm:text-base">ආහාර පනත නඩු සැකසුම</h2>
+            </div>
+
+            <!-- Mobile Tabs -->
+            <div class="flex lg:hidden bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+                <button id="tab-btn-form" onclick="switchMobileTab('form')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition">
+                    දත්ත ඇතුළත් කිරීම
+                </button>
+                <button id="tab-btn-preview" onclick="switchMobileTab('preview')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
+                    A4 පෙරදසුන
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="loadDummyData()" class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-2 rounded-xl text-xs font-bold transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span id="ui-btn-sample">උදාහරණ දත්ත</span>
+                </button>
+                <button onclick="clearCaseForm()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-3 py-2 rounded-xl text-xs font-bold transition">
+                    <i data-lucide="eraser" class="w-4 h-4"></i>
+                    <span id="ui-btn-clear">හිස් කරන්න</span>
+                </button>
+                <button onclick="saveCurrentCase()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span id="ui-btn-save">සුරකින්න</span>
+                </button>
+                <button onclick="triggerPrint()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-md">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span id="ui-btn-print">Print / PDF ගන්න</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPLIT WORKSPACE -->
+    <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: SECTION SUMMARY CARDS (Popup Modals) -->
+        <div id="panel-form" class="no-print lg:col-span-5 space-y-4">
+
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs text-emerald-900">
+                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                <span id="ui-popup-hint" class="font-medium">දත්ත ඇතුළත් කිරීමට පහත කොටසක් (Section) මත ක්ලික් කරන්න.</span>
+            </div>
+
+            <!-- Card A -->
+            <div onclick="openSectionModal('modal-sec-a')" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-emerald-500 p-5 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">A</span>
+                        <div>
+                            <h3 id="ui-secA-title" class="font-bold text-slate-900 text-sm sm:text-base">අධිකරණ, බල සීමා, ලාංඡන සහ නිලධාරී විස්තර</h3>
+                            <p id="ui-secA-sub" class="text-[11px] text-slate-500">ස්වයංක්‍රීයව මතකයේ තබාගනී</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 group-hover:bg-emerald-600 text-emerald-800 group-hover:text-white text-xs font-bold transition shrink-0">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        <span class="ui-btn-open-sec">විවෘත</span>
+                    </span>
+                </div>
+                <div id="summary-sec-a" class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+            </div>
+
+            <!-- Card B -->
+            <div onclick="openSectionModal('modal-sec-b')" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-emerald-500 p-5 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">B</span>
+                        <div>
+                            <h3 id="ui-secB-title" class="font-bold text-slate-900 text-sm sm:text-base">විත්තිකරු, ව්‍යාපාරය, දින සහ ඉදිරිපත්කිරීම්</h3>
+                            <p id="ui-secB-sub" class="text-[11px] text-slate-500">විත්තිකරු, ආපනශාලාව/වෙළඳසැල සහ නඩු භාණ්ඩ</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 group-hover:bg-emerald-600 text-emerald-800 group-hover:text-white text-xs font-bold transition shrink-0">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        <span class="ui-btn-open-sec">විවෘත</span>
+                    </span>
+                </div>
+                <div id="summary-sec-b" class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+            </div>
+
+            <!-- Card C -->
+            <div onclick="openSectionModal('modal-sec-c')" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-emerald-500 p-5 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">C</span>
+                        <div>
+                            <h3 id="ui-secC-title" class="font-bold text-slate-900 text-sm sm:text-base">ගැසට් පත්‍රය, වගන්ති සහ චෝදනා</h3>
+                            <p id="ui-secC-sub" class="text-[11px] text-slate-500">ස්වස්ථතා / ලේබල් / සෘජු පනත / Custom ගැසට්</p>
+                        </div>
+                    </div>
+                    <span id="combined-regs-badge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg shrink-0">4(ඌ)(i)</span>
+                </div>
+                <div id="summary-sec-c" class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+            </div>
+
+            <!-- Card D: Extra Court Attachments (Fault List & Photo Affidavit) -->
+            <div onclick="openSectionModal('modal-sec-d')" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-amber-500 p-5 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">D</span>
+                        <div>
+                            <h3 id="ui-secD-title" class="font-bold text-slate-900 text-sm sm:text-base">අමතර ලේඛන (අඩුපාඩු ලැයිස්තුව &amp; දිව්රුම් ප්‍රකාශය)</h3>
+                            <p id="ui-secD-sub" class="text-[11px] text-slate-500">Fault List සහ 1995 අංක 14 ඡායාරූප දිව්රුම් ප්‍රකාශය</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 group-hover:bg-amber-500 text-amber-800 group-hover:text-white text-xs font-bold transition shrink-0">
+                        <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                        <span class="ui-btn-open-sec">විවෘත</span>
+                    </span>
+                </div>
+                <div id="summary-sec-d" class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+            </div>
+
+            <!-- ================= POPUP MODAL A ================= -->
+            <div id="modal-sec-a" class="sec-modal-overlay no-print" onclick="if(event.target===this) closeSectionModal('modal-sec-a')">
+                <div class="sec-modal-box">
+                    <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">A</span>
+                            <h3 id="ui-modalA-title" class="font-bold text-sm sm:text-base">අධිකරණ, බල සීමා, ලාංඡන සහ නිලධාරී විස්තර</h3>
+                        </div>
+                        <button type="button" onclick="closeSectionModal('modal-sec-a')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="sec-modal-body p-5 space-y-4">
+                        <!-- Emblem -->
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-12 bg-white border border-slate-200 rounded-lg flex items-center justify-center p-1">
+                                    <img id="form-emblem-preview" src="" alt="Emblem" class="max-h-full max-w-full object-contain emblem-bw" onerror="this.onerror=null; this.src=PHICommon.FALLBACK_EMBLEM_SVG;">
+                                </div>
+                                <div>
+                                    <div id="ui-emblem-title" class="text-xs font-bold text-slate-800">රාජ්‍ය ලාංඡනය (State Emblem)</div>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <button type="button" id="btn-emblem-bw" onclick="setEmblemMode('bw')" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-white">කළු-සුදු (B&amp;W)</button>
+                                        <button type="button" id="btn-emblem-color" onclick="setEmblemMode('color')" class="px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-300 text-slate-600">වර්ණ (Color)</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold text-slate-700 transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span id="ui-emblem-upload">ලාංඡනය වෙනස් කරන්න</span>
+                                    <input type="file" id="inp-emblem-file" accept="image/*" class="hidden" onchange="handleEmblemUpload(event)">
+                                </label>
+                                <button type="button" id="btn-emblem-reset" onclick="resetCustomEmblem()" class="hidden p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label id="ui-lbl-court" class="block text-xs font-bold text-slate-700 mb-1">මහේස්ත්‍රාත් අධිකරණය (නගරය)</label>
+                                <input type="text" id="inp-court" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" oninput="handleOfficerChange()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-court-no" class="block text-xs font-bold text-slate-700 mb-1">අධිකරණ අංකය</label>
+                                <input type="text" id="inp-court-no" placeholder="II" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" oninput="handleOfficerChange()">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label id="ui-lbl-local-auth" class="block text-xs font-bold text-slate-700 mb-1">ප්‍රාදේශීය සභා / පළාත් පාලන බල සීමාව (විකල්ප)</label>
+                            <input type="text" id="inp-local-authority" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" oninput="handleOfficerChange()">
+                            <div id="local-auth-chips" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label id="ui-lbl-phi-name" class="block text-xs font-bold text-slate-700 mb-1">පැමිණිලිකරුගේ නම (PHI)</label>
+                                <input type="text" id="inp-phi-name" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" oninput="handleOfficerChange()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-phi-area" class="block text-xs font-bold text-slate-700 mb-1">කොට්ඨාශය (PHI Area)</label>
+                                <input type="text" id="inp-phi-area" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" oninput="handleOfficerChange()">
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Witnesses -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <label id="ui-lbl-witnesses" class="block text-xs font-bold text-slate-700">පැමිණිල්ලේ සාක්ෂිකරුවන් (පැ.සා.)</label>
+                                <button type="button" onclick="addWitness()" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span id="ui-btn-add-witness">සාක්ෂියක් එක් කරන්න</span>
+                                </button>
+                            </div>
+                            <div id="witnesses-container" class="space-y-2"></div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                        <button type="button" onclick="closeSectionModal('modal-sec-a')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition ui-btn-done">හරි (Done)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= POPUP MODAL B ================= -->
+            <div id="modal-sec-b" class="sec-modal-overlay no-print" onclick="if(event.target===this) closeSectionModal('modal-sec-b')">
+                <div class="sec-modal-box">
+                    <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">B</span>
+                            <h3 id="ui-modalB-title" class="font-bold text-sm sm:text-base">විත්තිකරු, ව්‍යාපාරය, දින සහ ඉදිරිපත්කිරීම්</h3>
+                        </div>
+                        <button type="button" onclick="closeSectionModal('modal-sec-b')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="sec-modal-body p-5 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label id="ui-lbl-accused-name" class="block text-xs font-bold text-slate-700 mb-1">විත්තිකරුගේ සම්පූර්ණ නම</label>
+                                <input type="text" id="inp-accused-name" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" oninput="updatePreview()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-accused-nic" class="block text-xs font-bold text-slate-700 mb-1">හැඳුනුම්පත් අංකය (NIC)</label>
+                                <input type="text" id="inp-accused-nic" placeholder="841234567V" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none uppercase" oninput="formatNIC(this)">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label id="ui-lbl-accused-addr" class="block text-xs font-bold text-slate-700 mb-1">විත්තිකරුගේ පදිංචි ලිපිනය</label>
+                            <input type="text" id="inp-accused-address" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" oninput="updatePreview()">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-emerald-50/50 rounded-xl border border-emerald-200">
+                            <div>
+                                <label id="ui-lbl-biz-name" class="block text-xs font-bold text-emerald-900 mb-1">ආහාර ආයතනයේ / වෙළඳසැලේ නම</label>
+                                <input type="text" id="inp-biz-name" placeholder="උදා: නිව් ලංකා හෝටලය / සුපර් ස්ටෝර්ස්" class="w-full px-3 py-2 text-xs border border-emerald-300 bg-white rounded-xl outline-none" oninput="updatePreview()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-biz-type" class="block text-xs font-bold text-emerald-900 mb-1">ආයතන වර්ගය</label>
+                                <select id="inp-biz-type" onchange="updatePreview()" class="w-full px-2.5 py-2 text-xs font-semibold border border-emerald-300 bg-white rounded-xl outline-none"></select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label id="ui-lbl-biz-addr" class="block text-xs font-bold text-emerald-900 mb-1">ව්‍යාපාරික ස්ථානයේ ලිපිනය (වෙනස් නම් පමණක්)</label>
+                                <input type="text" id="inp-biz-addr" placeholder="පදිංචි ලිපිනයම නම් හිස්ව තබන්න" class="w-full px-3 py-2 text-xs border border-emerald-300 bg-white rounded-xl outline-none" oninput="updatePreview()">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label id="ui-lbl-offense-date" class="block text-xs font-bold text-slate-700 mb-1">පරීක්ෂණ / වරද සිදු වූ දිනය</label>
+                                <input type="date" id="inp-offense-date" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" onchange="updatePreview()">
+                            </div>
+                            <div>
+                                <label id="ui-lbl-filing-date" class="block text-xs font-bold text-slate-700 mb-1">නඩු පවරන දිනය</label>
+                                <input type="date" id="inp-filing-date" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" onchange="updatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- Productions -->
+                        <div class="pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <label id="ui-lbl-submissions" class="block text-xs font-bold text-slate-700">ඉදිරිපත්කිරීම් (Productions)</label>
+                                <button type="button" onclick="addCustomSubmission()" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span id="ui-btn-add-sub">ඉදිරිපත්කිරීමක් එක් කරන්න</span>
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" id="chk-prod-bond" checked class="mt-0.5 w-4 h-4 text-emerald-600 rounded" onchange="updatePreview()">
+                                    <span id="ui-chk-bond" class="text-xs text-slate-700 leading-snug">විත්තිකරු නියමිත දින ගරු අධිකරණය වෙත පැමිණෙන බවට අත්සන් කරන ලද බැඳුම්කරය.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" id="chk-prod-seizure" class="mt-0.5 w-4 h-4 text-emerald-600 rounded" onchange="toggleSeizureBox(); updatePreview()">
+                                    <span id="ui-chk-seizure" class="text-xs text-slate-700 leading-snug">තහනමට ගෙන මුද්‍රා තැබූ ආහාර තොගය සහ භාණ්ඩ ලැයිස්තුව (Seizure List).</span>
+                                </label>
+                                <div id="box-seizure-ref" class="hidden pl-7">
+                                    <input type="text" id="inp-seizure-ref" placeholder="උදා: YT/PT/FZ/05/2026" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none" oninput="updatePreview()">
+                                </div>
+                            </div>
+                            <div id="custom-submissions-container" class="space-y-2 mt-2.5"></div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                        <button type="button" onclick="closeSectionModal('modal-sec-b')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition ui-btn-done">හරි (Done)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= POPUP MODAL C ================= -->
+            <div id="modal-sec-c" class="sec-modal-overlay no-print" onclick="if(event.target===this) closeSectionModal('modal-sec-c')">
+                <div class="sec-modal-box">
+                    <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">C</span>
+                            <h3 id="ui-modalC-title" class="font-bold text-sm sm:text-base">ගැසට් පත්‍රය, වගන්ති සහ චෝදනා</h3>
+                        </div>
+                        <button type="button" onclick="closeSectionModal('modal-sec-c')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="sec-modal-body p-5 space-y-4">
+                        <!-- Gazette / Mode Selector -->
+                        <div>
+                            <label id="ui-lbl-gazette" class="block text-xs font-bold text-slate-700 mb-1.5">ගැසට් පත්‍රය / නඩු කාණ්ඩය තෝරන්න</label>
+                            <select id="inp-gazette" onchange="onGazetteChange()" class="w-full px-3 py-2.5 text-xs font-bold border-2 border-emerald-200 rounded-xl bg-emerald-50/40 text-slate-800 outline-none"></select>
+                        </div>
+
+                        <!-- Custom Gazette Fields -->
+                        <div id="box-custom-gazette" class="hidden p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+                            <div class="text-xs font-bold text-amber-900">වෙනත් ගැසට් පත්‍රයක විස්තර (Custom Gazette)</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="inp-cg-no" placeholder="ගැසට් අංකය (උදා: 2150/12)" class="px-2.5 py-2 text-xs border border-amber-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                                <input type="text" id="inp-cg-date" placeholder="ගැසට් දිනය (උදා: 2019.11.20)" class="px-2.5 py-2 text-xs border border-amber-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                                <input type="text" id="inp-cg-title" placeholder="නියෝගයේ නම (උදා: 2019 ආහාර වර්ණක නියෝග)" class="sm:col-span-2 px-2.5 py-2 text-xs border border-amber-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- Penalty Section (Sec 18) -->
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <label id="ui-lbl-penalty" class="block text-[11px] font-bold text-slate-700 mb-1.5">දඬුවම් වගන්තිය (1991 අංක 20 සංශෝධිත 18 වගන්තිය)</label>
+                            <select id="inp-penalty" onchange="updatePreview()" class="w-full px-2.5 py-2 text-xs font-semibold border border-slate-300 bg-white rounded-lg outline-none"></select>
+                        </div>
+
+                        <!-- Optional Analyst Report Toggle -->
+                        <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="chk-analyst" class="w-4 h-4 text-sky-600 rounded" onchange="toggleAnalystBox(); updatePreview()">
+                                <span id="ui-chk-analyst" class="text-xs font-bold text-sky-900">රස පරීක්ෂක වාර්තාවක් ඇතුළත් නඩුවකි (Food Sample / Analyst Report)</span>
+                            </label>
+                            <div id="box-analyst" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                                <input type="text" id="inp-analyst-ref" placeholder="වාර්තා අංකය (GA/F/2026/12)" class="px-2.5 py-1.5 text-xs border border-sky-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                                <input type="date" id="inp-analyst-date" class="px-2.5 py-1.5 text-xs border border-sky-300 bg-white rounded-lg outline-none" onchange="updatePreview()">
+                                <input type="text" id="inp-sample-no" placeholder="සාම්පල අංකය (S/01)" class="px-2.5 py-1.5 text-xs border border-sky-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- Single vs Multiple Charges -->
+                        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button type="button" id="btn-mode-single" onclick="setChargeMode('single')" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition">
+                                තනි චෝදනාව
+                            </button>
+                            <button type="button" id="btn-mode-multiple" onclick="setChargeMode('multiple')" class="py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-800 transition">
+                                චෝදනා කිහිපයක්
+                            </button>
+                        </div>
+
+                        <div id="charges-container" class="space-y-4"></div>
+
+                        <button type="button" id="btn-add-charge" onclick="addChargeBlock()" class="hidden w-full py-2.5 rounded-xl border-2 border-dashed border-emerald-400 bg-emerald-50/50 hover:bg-emerald-50 text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span id="ui-btn-add-charge">+ චෝදනාවක් එක් කරන්න</span>
+                        </button>
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                        <button type="button" onclick="closeSectionModal('modal-sec-c')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition ui-btn-done">හරි (Done)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= POPUP MODAL D (EXTRA ATTACHMENTS) ================= -->
+            <div id="modal-sec-d" class="sec-modal-overlay no-print" onclick="if(event.target===this) closeSectionModal('modal-sec-d')">
+                <div class="sec-modal-box">
+                    <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center">D</span>
+                            <h3 id="ui-modalD-title" class="font-bold text-sm sm:text-base">අමතර ලේඛන (Fault List &amp; Photo Affidavit)</h3>
+                        </div>
+                        <button type="button" onclick="closeSectionModal('modal-sec-d')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="sec-modal-body p-5 space-y-4">
+                        <label class="flex items-start gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 cursor-pointer bg-amber-50/30">
+                            <input type="checkbox" id="chk-inc-faultlist" class="mt-0.5 w-4 h-4 text-amber-600 rounded" onchange="updatePreview()">
+                            <div>
+                                <span id="ui-chk-faultlist" class="text-xs font-bold text-slate-900 block">අඩුපාඩු ලැයිස්තුව (Fault List) පිටුව එකතු කරන්න</span>
+                                <span class="text-[11px] text-slate-500">තෝරාගත් චෝදනා අනුව අඩුපාඩු සහ නිවැරදි කිරීමේ පියවර වගුවක් ලෙස A4 පිටුවක් සැකසේ.</span>
+                            </div>
+                        </label>
+
+                        <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 space-y-3">
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" id="chk-inc-affidavit" class="mt-0.5 w-4 h-4 text-amber-600 rounded" onchange="toggleAffidavitBox(); updatePreview()">
+                                <div>
+                                    <span id="ui-chk-affidavit" class="text-xs font-bold text-slate-900 block">ඡායාරූප සාක්ෂි දිව්රුම් ප්‍රකාශය (1995 අංක 14 පනත)</span>
+                                    <span class="text-[11px] text-slate-500">ඉලෙක්ට්‍රොනික උපකරණයකින් ගත් ඡායාරූප අධිකරණයට ඉදිරිපත් කිරීමේ දිව්රුම් ප්‍රකාශය.</span>
+                                </div>
+                            </label>
+                            <div id="box-affidavit-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200">
+                                <input type="text" id="inp-aff-nic" placeholder="PHI හැඳුනුම්පත් අංකය" class="px-2.5 py-2 text-xs border border-slate-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                                <input type="text" id="inp-aff-photos" value="10" placeholder="ඡායාරූප ගණන (උදා: 10)" class="px-2.5 py-2 text-xs border border-slate-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                                <input type="text" id="inp-aff-addr" placeholder="PHI පදිංචි ලිපිනය" class="sm:col-span-2 px-2.5 py-2 text-xs border border-slate-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                                <input type="text" id="inp-aff-moh" placeholder="MOH කාර්යාලය (උදා: යටිනුවර)" class="px-2.5 py-2 text-xs border border-slate-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                                <input type="text" id="inp-aff-caseno" placeholder="නඩු අංකය (ඇත්නම්)" class="px-2.5 py-2 text-xs border border-slate-300 bg-white rounded-lg outline-none" oninput="updatePreview()">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                        <button type="button" onclick="closeSectionModal('modal-sec-d')" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition ui-btn-done">හරි (Done)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE A4 DOCUMENT PREVIEW -->
+        <div id="panel-preview" class="hidden lg:block lg:col-span-7">
+            <div class="no-print mb-3 flex items-center justify-between bg-slate-200/80 px-4 py-2 rounded-xl text-xs text-slate-700 font-medium">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-700"></i>
+                    <span id="ui-preview-bar">A4 මුද්‍රණ පෙරදසුන (පැමිණිල්ල + චෝදනා පත්‍ර 2 + විනිසුරු සටහන් පිටුව)</span>
+                </span>
+                <span class="text-slate-500">Print / Save PDF</span>
+            </div>
+
+            <div id="print-area" class="preview-wrapper"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        const ACT_ID = 'food_act';
+
+        const BIZ_TYPES = {
+            si: [
+                { val: 'ආපනශාලාව', label: 'ආපනශාලාව / හෝටලය' },
+                { val: 'වෙළඳසැල', label: 'වෙළඳසැල / ස්ටෝර්ස්' },
+                { val: 'බේකරිය', label: 'බේකරිය' },
+                { val: 'ආහාර නිෂ්පාදනාගාරය', label: 'ආහාර නිෂ්පාදනාගාරය' },
+                { val: 'මස්/මාළු වෙළඳසැල', label: 'මස් / මාළු වෙළඳසැල' }
+            ],
+            ta: [
+                { val: 'உணவகம்', label: 'உணவகம் / ஹோட்டல்' },
+                { val: 'விற்பனை நிலையம்', label: 'விற்பனை நிலையம் / கடை' },
+                { val: 'வெதுப்பகம்', label: 'வெதுப்பகம் (Bakery)' },
+                { val: 'உணவு உற்பத்தி நிலையம்', label: 'உணவு உற்பத்தி நிலையம்' },
+                { val: 'இறைச்சி/மீன் கடை', label: 'இறைச்சி / மீன் கடை' }
+            ]
+        };
+
+        const PENALTIES = {
+            '18_1_c_1': {
+                si: '18(1)(ඇ)(i) — ප්‍රථම වරද (රු. 500–3,000 දඩ / මාස 6 සිර) [සංශෝධිත 14(1)(ඇ)]',
+                ta: '18(1)(இ)(i) — முதல் குற்றம் (ரூ. 500–3,000 அபராதம் / 6 மாத சிறை)',
+                cite_si: '1991 අංක 20 දරන ආහාර (සංශෝධන) පනතේ 14(1)(ඇ) වගන්තියෙන් සංශෝධනය කර ඇති ප්‍රධාන ප්‍රඥප්තියේ 18(1)(ඇ)(i) වගන්තිය',
+                cite_ta: '1991 ஆம் ஆண்டின் 20 ஆம் இலக்க உணவு (திருத்த) சட்டத்தின் 14(1)(இ) பிரிவினால் திருத்தப்பட்ட பிரதான சட்டத்தின் 18(1)(இ)(i) பிரிவு'
+            },
+            '18_1_c_2': {
+                si: '18(1)(ඇ)(ii) — දෙවන / පසු වරද (රු. 1,000–5,000 දඩ සහ මාස 3–අවු 1 සිර)',
+                ta: '18(1)(இ)(ii) — இரண்டாம் குற்றம் (ரூ. 1,000–5,000 அபராதம் & 3 மாத–1 வருட சிறை)',
+                cite_si: '1991 අංක 20 දරන ආහාර (සංශෝධන) පනතේ 14(1)(ඈ) වගන්තියෙන් සංශෝධනය කර ඇති ප්‍රධාන ප්‍රඥප්තියේ 18(1)(ඇ)(ii) වගන්තිය',
+                cite_ta: '1991 ஆம் ஆண்டின் 20 ஆம் இலக்க உணவு (திருத்த) சட்டத்தின் 14(1)(ஈ) பிரிவினால் திருத்தப்பட்ட பிரதான சட்டத்தின் 18(1)(இ)(ii) பிரிவு'
+            },
+            '18_1_a': {
+                si: '18(1)(අ) — මහජන සෞඛ්‍යයට හානි වන වරදක් (රු. 5,000–10,000 දඩ සහ මාස 6–අවු 3 සිර)',
+                ta: '18(1)(அ) — பொதுச் சுகாதாரத்திற்குத் தீங்கான குற்றம் (ரூ. 5,000–10,000 & 6 மாத–3 வருட சிறை)',
+                cite_si: '1991 අංක 20 දරන ආහාර (සංශෝධන) පනතේ 14(1)(අ) වගන්තියෙන් සංශෝධනය කර ඇති ප්‍රධාන ප්‍රඥප්තියේ 18(1)(අ) වගන්තිය',
+                cite_ta: '1991 ஆம் ஆண்டின் 20 ஆம் இலக்க உணவு (திருத்த) சட்டத்தின் 14(1)(அ) பிரிவினால் திருத்தப்பட்ட பிரதான சட்டத்தின் 18(1)(அ) பிரிவு'
+            },
+            '18_1_b': {
+                si: '18(1)(ආ) — බාධා කිරීම / මුද්‍රා කැඩීම 14(5) හෝ 14(9) (රු. 5,000–10,000 සහ මාස 3–අවු 1 සිර)',
+                ta: '18(1)(ஆ) — தடை ஏற்படுத்துதல் 14(5) / 14(9) (ரூ. 5,000–10,000 & 3 மாத–1 வருட சிறை)',
+                cite_si: '1991 අංක 20 දරන ආහාර (සංශෝධන) පනතේ 14(1)(ආ) වගන්තියෙන් සංශෝධනය කර ඇති ප්‍රධාන ප්‍රඥප්තියේ 18(1)(ආ) වගන්තිය',
+                cite_ta: '1991 ஆம் ஆண்டின் 20 ஆம் இலக்க உணவு (திருத்த) சட்டத்தின் 14(1)(ஆ) பிரிவினால் திருத்தப்பட்ட பிரதான சட்டத்தின் 18(1)(ஆ) பிரிவு'
+            }
+        };
+
+        const FOOD_SAMPLE = {
+            si: {
+                accusedName: 'කේ. ඒ. නිමල් බණ්ඩාර',
+                accusedNic: '841234567V',
+                accusedAddress: 'අංක 78, මහනුවර පාර, පේරාදෙණිය',
+                bizName: 'නිව් ලංකා හෝටලය',
+                bizType: 'ආපනශාලාව',
+                bizAddr: 'අංක 78, පේරාදෙණිය',
+                offenseDate: '2026-11-22',
+                filingDate: '2026-11-28',
+                seizureRef: 'YT/PD/FZ/04/2026'
+            },
+            ta: {
+                accusedName: 'சு. கணேசன்',
+                accusedNic: '841234567V',
+                accusedAddress: 'இல. 78, கண்டி வீதி, பேராதனை',
+                bizName: 'நியூ லங்கா உணவகம்',
+                bizType: 'உணவகம்',
+                bizAddr: 'இல. 78, பேராதனை',
+                offenseDate: '2026-11-22',
+                filingDate: '2026-11-28',
+                seizureRef: 'YT/PD/FZ/04/2026'
+            }
+        };
+
+        let currentLang = 'si';
+        let currentCaseId = null;
+        let currentGazetteId = 'hygiene';
+        let witnesses = [];
+        let customSubmissions = [];
+        let chargeMode = 'multiple';
+        let charges = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            PHICommon.registerSW('../sw.js');
+            currentLang = PHICommon.saveLang(PHICommon.getLang());
+            applyEmblemUI();
+            charges = [createEmptyCharge()];
+            setDefaultDates();
+            applyLanguageUI();
+            loadOfficerDefaults(currentLang);
+
+            const params = new URLSearchParams(window.location.search);
+            const caseId = params.get('caseId');
+            const autoPrint = params.get('print') === '1';
+            if (caseId) {
+                const existing = PHICommon.getCaseById(caseId);
+                if (existing) {
+                    populateCase(existing);
+                    if (autoPrint) setTimeout(() => triggerPrint(), 400);
+                }
+            }
+
+            updatePreview();
+            lucide.createIcons();
+        });
+
+        function getCurrentGazetteObj() {
+            if (currentGazetteId === 'custom') return null;
+            return (window.FOOD_GAZETTES && window.FOOD_GAZETTES[currentGazetteId]) || window.FOOD_GAZETTES.hygiene;
+        }
+
+        function createEmptyCharge() {
+            const g = getCurrentGazetteObj();
+            const firstCode = g && g.clauses[0] ? g.clauses[0].code : '';
+            return {
+                id: 'fchg_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                clauses: firstCode ? [firstCode] : [],
+                text: ''
+            };
+        }
+
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            if (!document.getElementById('inp-filing-date').value) document.getElementById('inp-filing-date').value = today;
+            if (!document.getElementById('inp-offense-date').value) {
+                const d = new Date(); d.setDate(d.getDate() - 5);
+                document.getElementById('inp-offense-date').value = d.toISOString().split('T')[0];
+            }
+        }
+
+        function setLanguage(lang) {
+            const prev = currentLang;
+            currentLang = PHICommon.saveLang(lang);
+            if (prev !== currentLang) {
+                loadOfficerDefaults(currentLang);
+                charges.forEach((c, idx) => {
+                    if (c.clauses && c.clauses.length > 0) autoComposeChargeText(idx);
+                });
+            }
+            applyLanguageUI();
+            updatePreview();
+        }
+
+        function applyLanguageUI() {
+            const btnSi = document.getElementById('lang-btn-si');
+            const btnTa = document.getElementById('lang-btn-ta');
+            if (currentLang === 'si') {
+                btnSi.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow transition';
+                btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            } else {
+                btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow transition';
+                btnSi.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            }
+
+            // Populate Biz Types
+            const bizSel = document.getElementById('inp-biz-type');
+            const prevBizIdx = bizSel.selectedIndex >= 0 ? bizSel.selectedIndex : 0;
+            bizSel.innerHTML = BIZ_TYPES[currentLang].map(b => `<option value="${b.val}">${b.label}</option>`).join('');
+            bizSel.selectedIndex = Math.min(prevBizIdx, BIZ_TYPES[currentLang].length - 1);
+
+            // Populate Gazette Selector
+            const gazSel = document.getElementById('inp-gazette');
+            const gazKeys = ['hygiene', 'labelling', 'direct_act'];
+            gazSel.innerHTML = gazKeys.map(k => `<option value="${k}">${window.FOOD_GAZETTES[k][currentLang].name}</option>`).join('') +
+                `<option value="custom">${currentLang === 'ta' ? 'பிற வர்த்தமானி (Custom Gazette)' : 'වෙනත් ගැසට් පත්‍රයක් (Custom Gazette)'}</option>`;
+            gazSel.value = currentGazetteId;
+
+            // Populate Penalty Selector
+            const penSel = document.getElementById('inp-penalty');
+            const prevPen = penSel.value || '18_1_c_1';
+            penSel.innerHTML = Object.keys(PENALTIES).map(k => `<option value="${k}">${PENALTIES[k][currentLang]}</option>`).join('');
+            penSel.value = prevPen;
+
+            renderLocalAuthChips();
+            renderWitnesses();
+            renderCustomSubmissions();
+            renderChargesUI();
+            updateSectionSummaries();
+            lucide.createIcons();
+        }
+
+        function renderLocalAuthChips() {
+            const presets = currentLang === 'ta'
+                ? ['யட்டிநுவர பிரதேச சபை', 'கண்டி மாநகர சபை', 'உடுநுவர பிரதேச சபை']
+                : ['යටිනුවර ප්‍රාදේශීය සභා', 'මහනුවර මහ නගර සභා', 'උඩුනුවර ප්‍රාදේශීය සභා'];
+            document.getElementById('local-auth-chips').innerHTML = presets.map(p =>
+                `<button type="button" onclick="setLocalAuthority('${p}')" class="text-[11px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200 transition">${p}</button>`
+            ).join('');
+        }
+
+        function onGazetteChange() {
+            currentGazetteId = document.getElementById('inp-gazette').value;
+            document.getElementById('box-custom-gazette').classList.toggle('hidden', currentGazetteId !== 'custom');
+            charges = [createEmptyCharge()];
+            autoComposeChargeText(0);
+            renderChargesUI();
+            updatePreview();
+        }
+
+        function toggleSeizureBox() {
+            document.getElementById('box-seizure-ref').classList.toggle('hidden', !document.getElementById('chk-prod-seizure').checked);
+        }
+        function toggleAnalystBox() {
+            document.getElementById('box-analyst').classList.toggle('hidden', !document.getElementById('chk-analyst').checked);
+        }
+        function toggleAffidavitBox() {
+            document.getElementById('box-affidavit-fields').classList.toggle('hidden', !document.getElementById('chk-inc-affidavit').checked);
+        }
+
+        // Modals
+        function openSectionModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+        function closeSectionModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('open');
+            document.body.style.overflow = '';
+            updateSectionSummaries();
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') document.querySelectorAll('.sec-modal-overlay.open').forEach(m => closeSectionModal(m.id));
+        });
+
+        function updateSectionSummaries() {
+            const lang = currentLang;
+            const court = document.getElementById('inp-court')?.value.trim() || '-';
+            const phi = document.getElementById('inp-phi-name')?.value.trim() || '-';
+            const area = document.getElementById('inp-phi-area')?.value.trim() || '-';
+            document.getElementById('summary-sec-a').innerHTML = `<div><strong>${lang === 'ta' ? 'நீதிமன்றம்' : 'අධිකරණය'}:</strong> ${PHICommon.escapeHtml(court)} | <strong>PHI:</strong> ${PHICommon.escapeHtml(phi)} (${PHICommon.escapeHtml(area)})</div>`;
+
+            const accName = document.getElementById('inp-accused-name')?.value.trim();
+            const bizName = document.getElementById('inp-biz-name')?.value.trim();
+            document.getElementById('summary-sec-b').innerHTML = accName
+                ? `<div><strong>${PHICommon.escapeHtml(accName)}</strong> ${bizName ? `— ${PHICommon.escapeHtml(bizName)}` : ''}</div>`
+                : `<div class="text-amber-700 font-medium">${lang === 'ta' ? 'பிரதிவாதியின் விபரங்களை உள்ளிடவும்...' : 'විත්තිකරුගේ සහ ආයතනයේ විස්තර ඇතුළත් කරන්න...'}</div>`;
+
+            const g = getCurrentGazetteObj();
+            const gName = g ? g[lang].shortName : 'Custom Gazette';
+            const active = getActiveCharges();
+            document.getElementById('summary-sec-c').innerHTML = `<div class="font-semibold text-emerald-800">${PHICommon.escapeHtml(gName)} (${active.length} ${lang === 'ta' ? 'குற்றச்சாட்டு' : 'චෝදනා'})</div>` +
+                (active[0]?.text ? `<div class="line-clamp-2 text-slate-500">${PHICommon.escapeHtml(active[0].text)}</div>` : '');
+
+            const incFault = document.getElementById('chk-inc-faultlist')?.checked;
+            const incAff = document.getElementById('chk-inc-affidavit')?.checked;
+            const tags = [];
+            if (incFault) tags.push(lang === 'ta' ? 'குறைபாடுகள் பட்டியல் (Fault List)' : 'අඩුපාඩු ලැයිස්තුව (Fault List)');
+            if (incAff) tags.push(lang === 'ta' ? 'புகைப்பட சத்தியக்கடதாசி' : 'ඡායාරූප දිව්රුම් ප්‍රකාශය');
+            document.getElementById('summary-sec-d').innerHTML = tags.length > 0
+                ? `<div class="text-amber-800 font-semibold">✓ ${tags.join(' + ')}</div>`
+                : `<div class="text-slate-400">${lang === 'ta' ? 'மேலதிக ஆவணங்கள் தெரிவு செய்யப்படவில்லை' : 'අමතර ලේඛන තෝරා නැත (අවශ්‍ය නම් පමණක් Tick කරන්න)'}</div>`;
+        }
+
+        // Emblem
+        function setEmblemMode(mode) { PHICommon.setEmblemMode(mode); applyEmblemUI(); updatePreview(); }
+        function handleEmblemUpload(event) {
+            const file = event.target.files[0];
+            if (!file || file.size > 1.5 * 1024 * 1024) return;
+            const reader = new FileReader();
+            reader.onload = (e) => { PHICommon.setCustomEmblem(e.target.result); applyEmblemUI(); updatePreview(); };
+            reader.readAsDataURL(file);
+        }
+        function resetCustomEmblem() { PHICommon.setCustomEmblem(null); applyEmblemUI(); updatePreview(); }
+        function applyEmblemUI() {
+            const src = PHICommon.getActiveEmblemSrc();
+            const cls = PHICommon.getEmblemMode() === 'bw' ? 'emblem-bw' : 'emblem-color';
+            const p = document.getElementById('form-emblem-preview');
+            const h = document.getElementById('header-emblem-img');
+            if (p) { p.src = src; p.className = `max-h-full max-w-full object-contain ${cls}`; }
+            if (h) h.src = src;
+        }
+
+        // Mobile tabs
+        function switchMobileTab(tab) {
+            const f = document.getElementById('panel-form'), p = document.getElementById('panel-preview');
+            const bf = document.getElementById('tab-btn-form'), bp = document.getElementById('tab-btn-preview');
+            if (tab === 'form') {
+                f.classList.remove('hidden'); p.classList.add('hidden'); p.classList.remove('block');
+                bf.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition';
+                bp.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition';
+            } else {
+                f.classList.add('hidden'); p.classList.remove('hidden'); p.classList.add('block');
+                bp.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition';
+                bf.className = 'flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition';
+                updatePreview();
+            }
+        }
+
+        // Officer & Witnesses
+        function loadOfficerDefaults(lang) {
+            const d = PHICommon.getOfficerDefaults(lang);
+            document.getElementById('inp-court').value = d.court;
+            document.getElementById('inp-court-no').value = d.courtNo;
+            document.getElementById('inp-local-authority').value = d.localAuthority;
+            document.getElementById('inp-phi-name').value = d.phiName;
+            document.getElementById('inp-phi-area').value = d.phiArea;
+            witnesses = [...d.witnesses];
+            renderWitnesses();
+        }
+        function setLocalAuthority(val) { document.getElementById('inp-local-authority').value = val; handleOfficerChange(); }
+        function handleOfficerChange() {
+            PHICommon.saveOfficerDefaults(currentLang, {
+                court: document.getElementById('inp-court').value,
+                courtNo: document.getElementById('inp-court-no').value,
+                localAuthority: document.getElementById('inp-local-authority').value,
+                phiName: document.getElementById('inp-phi-name').value,
+                phiArea: document.getElementById('inp-phi-area').value,
+                witnesses: witnesses
+            });
+            updatePreview();
+        }
+        function renderWitnesses() {
+            const c = document.getElementById('witnesses-container');
+            c.innerHTML = '';
+            witnesses.forEach((w, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                row.innerHTML = `<span class="text-xs font-bold text-slate-400 w-5">0${idx + 1}.</span>
+                    <input type="text" value="${PHICommon.escapeHtml(w)}" oninput="updateWitness(${idx}, this.value)" class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none">
+                    <button type="button" onclick="removeWitness(${idx})" class="p-2 text-slate-400 hover:text-red-600 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>`;
+                c.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+        function addWitness() { witnesses.push(''); renderWitnesses(); handleOfficerChange(); }
+        function updateWitness(i, v) { witnesses[i] = v; handleOfficerChange(); }
+        function removeWitness(i) { witnesses.splice(i, 1); renderWitnesses(); handleOfficerChange(); }
+
+        function renderCustomSubmissions() {
+            const c = document.getElementById('custom-submissions-container');
+            c.innerHTML = '';
+            customSubmissions.forEach((s, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                row.innerHTML = `<span class="text-xs font-bold text-emerald-600 w-4">+</span>
+                    <input type="text" value="${PHICommon.escapeHtml(s)}" oninput="updateCustomSubmission(${idx}, this.value)" class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none">
+                    <button type="button" onclick="removeCustomSubmission(${idx})" class="p-2 text-slate-400 hover:text-red-600 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
+                c.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+        function addCustomSubmission() { customSubmissions.push(''); renderCustomSubmissions(); updatePreview(); }
+        function updateCustomSubmission(i, v) { customSubmissions[i] = v; updatePreview(); }
+        function removeCustomSubmission(i) { customSubmissions.splice(i, 1); renderCustomSubmissions(); updatePreview(); }
+
+        // Charges
+        function setChargeMode(mode) {
+            chargeMode = mode;
+            if (mode === 'multiple' && charges.length < 2) charges.push(createEmptyCharge());
+            else if (mode === 'single' && charges.length === 0) charges.push(createEmptyCharge());
+            renderChargesUI();
+            updatePreview();
+        }
+        function addChargeBlock() { charges.push(createEmptyCharge()); renderChargesUI(); updatePreview(); }
+        function removeChargeBlock(idx) { if (charges.length <= 1) return; charges.splice(idx, 1); renderChargesUI(); updatePreview(); }
+        function toggleClause(chargeIdx, code) {
+            const chg = charges[chargeIdx];
+            if (!chg) return;
+            const pos = chg.clauses.indexOf(code);
+            if (pos >= 0) chg.clauses.splice(pos, 1);
+            else chg.clauses.push(code);
+            autoComposeChargeText(chargeIdx);
+            renderChargesUI();
+            updatePreview();
+        }
+        function autoComposeChargeText(chargeIdx) {
+            const chg = charges[chargeIdx];
+            const g = getCurrentGazetteObj();
+            if (!chg || !g || chg.clauses.length === 0) return;
+            const texts = g.clauses.filter(cl => chg.clauses.includes(cl.code)).map(cl => cl[currentLang]);
+            chg.text = texts.join(currentLang === 'ta' ? ' மற்றும் ' : ' සහ ');
+        }
+        function updateChargeText(idx, val) { if (charges[idx]) { charges[idx].text = val; updatePreview(); } }
+        function getActiveCharges() { return chargeMode === 'single' ? [charges[0]] : charges; }
+        function getCombinedClauses() {
+            const set = new Set();
+            getActiveCharges().forEach(c => (c.clauses || []).forEach(r => set.add(r)));
+            return Array.from(set);
+        }
+
+        function renderChargesUI() {
+            const btnS = document.getElementById('btn-mode-single'), btnM = document.getElementById('btn-mode-multiple'), btnAdd = document.getElementById('btn-add-charge');
+            if (chargeMode === 'single') {
+                btnS.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition';
+                btnM.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 transition';
+                btnAdd.classList.add('hidden');
+            } else {
+                btnM.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition';
+                btnS.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 transition';
+                btnAdd.classList.remove('hidden');
+            }
+
+            const g = getCurrentGazetteObj();
+            const container = document.getElementById('charges-container');
+            container.innerHTML = '';
+            const origLbl = currentLang === 'ta' ? 'அசல் சட்டப் பிரிவு:' : 'මුල් වගන්තිය / නියෝගය:';
+
+            getActiveCharges().forEach((chg, idx) => {
+                const numStr = String(idx + 1).padStart(2, '0');
+                const title = chargeMode === 'single'
+                    ? (currentLang === 'ta' ? 'குற்றச்சாட்டு' : 'චෝදනාව')
+                    : (currentLang === 'ta' ? `குற்றச்சாட்டு ${numStr}` : `චෝදනාව ${numStr}`);
+
+                let clausesHtml = '';
+                if (g && g.clauses) {
+                    clausesHtml = `<div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">` + g.clauses.map(cl => {
+                        const isSel = chg.clauses.includes(cl.code);
+                        const origText = currentLang === 'ta' ? cl.orig_ta : cl.orig_si;
+                        return `
+                            <label class="flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition ${isSel ? 'bg-emerald-50 border-emerald-400' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                                <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleClause(${idx}, '${cl.code}')" class="mt-0.5 w-3.5 h-3.5 text-emerald-600 rounded shrink-0">
+                                <div class="leading-snug flex-1">
+                                    <span class="text-[11px] font-extrabold text-emerald-900">${cl.code}</span>
+                                    <span class="block text-[10.5px] text-slate-700">${cl[currentLang]}</span>
+                                    ${isSel ? `<div class="original-clause-box"><div class="original-clause-label">⚖️ ${origLbl}</div><div>${origText}</div></div>` : ''}
+                                </div>
+                            </label>`;
+                    }).join('') + `</div>`;
+                } else {
+                    clausesHtml = `<input type="text" value="${PHICommon.escapeHtml((chg.clauses || []).join(', '))}" oninput="charges[${idx}].clauses = this.value.split(',').map(x=>x.trim()).filter(Boolean); updatePreview();" placeholder="නියෝග අංකය (උදා: 4(1), 5(2))" class="w-full px-3 py-2 text-xs border border-slate-300 bg-white rounded-xl outline-none">`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-emerald-800">${title}</span>
+                        ${chargeMode === 'multiple' && charges.length > 1 ? `<button type="button" onclick="removeChargeBlock(${idx})" class="text-xs text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                    </div>
+                    ${clausesHtml}
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">${currentLang === 'ta' ? 'குற்றச்சாட்டு விபரம்:' : 'චෝදනා විස්තරය (අවශ්‍ය පරිදි සංස්කරණය කරන්න):'}</label>
+                        <textarea rows="2" oninput="updateChargeText(${idx}, this.value)" class="w-full px-3 py-2 text-xs border border-slate-300 bg-white rounded-xl outline-none">${PHICommon.escapeHtml(chg.text)}</textarea>
+                    </div>`;
+                container.appendChild(card);
+            });
+
+            const comb = getCombinedClauses();
+            document.getElementById('combined-regs-badge').textContent = comb.length ? comb.slice(0, 3).join(', ') + (comb.length > 3 ? '...' : '') : '-';
+            lucide.createIcons();
+        }
+
+        function formatNIC(input) { input.value = input.value.toUpperCase(); updatePreview(); }
+
+        // ============================================================
+        // LIVE A4 PREVIEW GENERATOR (4 to 6 Pages)
+        // ============================================================
+        function updatePreview() {
+            const lang = currentLang;
+            const fb = PHICommon.OFFICER_FALLBACKS[lang];
+            const fullCourt = PHICommon.escapeHtml(PHICommon.formatFullCourtName(document.getElementById('inp-court').value, lang));
+            const courtNo = PHICommon.escapeHtml(document.getElementById('inp-court-no').value.trim() || 'II');
+            const localAuth = PHICommon.escapeHtml(document.getElementById('inp-local-authority').value.trim());
+            const phiName = PHICommon.escapeHtml(document.getElementById('inp-phi-name').value.trim() || fb.phiName);
+            const phiArea = PHICommon.escapeHtml(document.getElementById('inp-phi-area').value.trim() || fb.phiArea);
+
+            const accusedName = PHICommon.escapeHtml(document.getElementById('inp-accused-name').value.trim() || '................................................');
+            const accusedNic = PHICommon.escapeHtml(document.getElementById('inp-accused-nic').value.trim() || '....................');
+            const accusedAddress = PHICommon.escapeHtml(document.getElementById('inp-accused-address').value.trim() || '........................................................................');
+            const bizName = PHICommon.escapeHtml(document.getElementById('inp-biz-name').value.trim());
+            const bizType = PHICommon.escapeHtml(document.getElementById('inp-biz-type').value || BIZ_TYPES[lang][0].val);
+            const bizAddr = PHICommon.escapeHtml(document.getElementById('inp-biz-addr').value.trim()) || accusedAddress;
+
+            const offenseDateStr = PHICommon.formatFormalDate(document.getElementById('inp-offense-date').value, lang);
+            const filingDateStr = PHICommon.formatFormalDate(document.getElementById('inp-filing-date').value, lang);
+            const emblemHtml = PHICommon.getEmblemImgHtml();
+
+            const penKey = document.getElementById('inp-penalty').value || '18_1_c_1';
+            const penCite = lang === 'ta' ? PENALTIES[penKey].cite_ta : PENALTIES[penKey].cite_si;
+
+            // Gazette citation
+            const g = getCurrentGazetteObj();
+            let gazCite = '';
+            let isDirect = false;
+            if (g) {
+                isDirect = g.isDirectAct;
+                gazCite = g[lang].gazetteCite;
+            } else {
+                const cgNo = PHICommon.escapeHtml(document.getElementById('inp-cg-no').value.trim() || '.........');
+                const cgDate = PHICommon.escapeHtml(document.getElementById('inp-cg-date').value.trim() || '.........');
+                const cgTitle = PHICommon.escapeHtml(document.getElementById('inp-cg-title').value.trim() || 'ආහාර නියෝග');
+                gazCite = lang === 'ta'
+                    ? `1980 ஆம் ஆண்டின் 26 ஆம் இலக்க உணவுச் சட்டத்தின் 32 ஆம் பிரிவின் கீழ் ${cgDate} ஆம் திகதிய ${cgNo} ஆம் இலக்க வர்த்தமானியில் பிரசுரிக்கப்பட்ட ${cgTitle}`
+                    : `1980 අංක 26 දරන ආහාර පනතේ 32 වන වගන්තිය යටතේ සාදන ලදුව ${cgDate} දින අංක ${cgNo} දරන අති විශේෂ ගැසට් පත්‍රයේ පළ කරන ලද ${cgTitle} හි`;
+            }
+
+            // Witnesses
+            const validWitnesses = witnesses.filter(w => w.trim() !== '');
+            const witnessesHtml = (validWitnesses.length ? validWitnesses : [`${phiName}, ${lang === 'ta' ? 'பொதுச் சுகாதார பரிசோதகர்' : 'මහජන සෞඛ්‍ය පරීක්ෂක'}, ${phiArea}`])
+                .map((w, i) => `<div>0${i + 1}. ${PHICommon.escapeHtml(w)}</div>`).join('');
+
+            // Productions
+            let prods = [];
+            if (document.getElementById('chk-prod-bond').checked) {
+                prods.push(lang === 'ta'
+                    ? `${filingDateStr} அன்று ${fullCourt} (நீதிமன்ற இலக்கம் ${courtNo}) முன்னிலையில் ஆஜராகுவதாகப் பிரதிவாதியினால் கையொப்பமிடப்பட்ட பிணைப்பத்திரம்.`
+                    : `විත්තිකරු ${filingDateStr} ${fullCourt} (අධිකරණ අංක ${courtNo}) වෙත පැමිණෙන බවට අත්සන් කරන ලද බැඳුම්කරය.`);
+            }
+            if (document.getElementById('chk-prod-seizure').checked) {
+                const sRef = PHICommon.escapeHtml(document.getElementById('inp-seizure-ref').value.trim() || '.............');
+                prods.push(lang === 'ta'
+                    ? `இலக்கம் ${sRef} கொண்ட கைப்பற்றப்பட்டு முத்திரையிடப்பட்ட உணவுப் பொருட்களின் பட்டியல்.`
+                    : `අංක ${sRef} දරන අත්අඩංගුවට ගෙන මුද්‍රා තැබූ ආහාර තොගය හා එම භාණ්ඩ ලැයිස්තුව ඇතුළත් ලේඛනයේ මුල් පිටපත.`);
+            }
+            if (document.getElementById('chk-analyst').checked) {
+                const aRef = PHICommon.escapeHtml(document.getElementById('inp-analyst-ref').value.trim() || '.............');
+                const aDate = PHICommon.formatFormalDate(document.getElementById('inp-analyst-date').value, lang);
+                const sNo = PHICommon.escapeHtml(document.getElementById('inp-sample-no').value.trim() || '.......');
+                prods.push(lang === 'ta'
+                    ? `மாதிரி இலக்கம் ${sNo} தொடர்பான ${aDate} ஆம் திகதிய அரச இரசாயனப் பகுப்பாய்வாளர் அறிக்கை (இல. ${aRef}).`
+                    : `සාම්පල අංක ${sNo} ට අදාළ ${aDate} දිනැති අංක ${aRef} දරන අනුමත රස පරීක්ෂක වාර්තාව.`);
+            }
+            if (document.getElementById('chk-inc-faultlist').checked) {
+                prods.push(lang === 'ta'
+                    ? 'சுகாதார ஒழுங்குவிதிகளுக்கு அமைய பிரதிவாதி திருத்த வேண்டிய குறைபாடுகள் பட்டியல்.'
+                    : 'ස්වස්ථතා නියෝගවලට අනුකූල වන ලෙස විත්තිකරු විසින් නිවැරදි කළ යුතු අඩුපාඩු ලැයිස්තුව.');
+            }
+            if (document.getElementById('chk-inc-affidavit').checked) {
+                const pCnt = PHICommon.escapeHtml(document.getElementById('inp-aff-photos').value.trim() || '10');
+                prods.push(lang === 'ta'
+                    ? `பரிசோதனையின் போது எடுக்கப்பட்ட புகைப்படங்கள் (01 முதல் ${pCnt} வரை) மற்றும் 1995 இல. 14 சட்டத்தின் கீழான சத்தியக்கடதாசி.`
+                    : `පරීක්ෂා කරන අවස්ථාවේ ලබාගත් ඡායාරූප අංක 01 සිට ${pCnt} දක්වා සහ 1995 අංක 14 සාක්ෂි පනත යටතේ දිව්රුම් ප්‍රකාශය.`);
+            }
+            customSubmissions.forEach(s => { if (s.trim()) prods.push(PHICommon.escapeHtml(s.trim())); });
+            const submissionsHtml = prods.length ? prods.map((s, i) => `<div>0${i + 1}. ${s}</div>`).join('') : '<div>-</div>';
+
+            // Charges formatting
+            const activeCharges = getActiveCharges();
+            const topChargeSummaryHtml = activeCharges.map((c, i) => {
+                const num = String(i + 1).padStart(2, '0');
+                const txt = PHICommon.escapeHtml((c.text || '...').trim().replace(/\.$/, ''));
+                return `<div><strong>${lang === 'ta' ? `குற்றச்சாட்டு ${num}` : `චෝදනාව ${num}`} :-</strong> ${txt}.</div>`;
+            }).join('');
+
+            const bodyChargesHtml = activeCharges.map((c, i) => {
+                const num = String(i + 1).padStart(2, '0');
+                const clStr = (c.clauses && c.clauses.length) ? c.clauses.join(', ') : '...';
+                const txt = PHICommon.escapeHtml((c.text || '...').trim().replace(/\.$/, ''));
+                if (lang === 'si') {
+                    if (isDirect) {
+                        return `<div class="pl-3 border-l-2 border-black"><strong>චෝදනාව ${num} :-</strong> 1991 අංක 20 දරන ආහාර (සංශෝධන) පනතේ 02(1)(අ) වගන්තියෙන් සංශෝධනය කරන ලද 1980 අංක 26 දරන ආහාර පනතේ <strong>${clStr}</strong> වගන්ති උල්ලංඝනය කරමින් ${txt} මගින් වරදක් සිදු කළ බවත්, එකී ${penCite} ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,</div>`;
+                    }
+                    return `<div class="pl-3 border-l-2 border-black"><strong>චෝදනාව ${num} :-</strong> ${clStr} නියෝග කඩ කරමින් ${txt} මගින් 1991 අංක 20 දරන ආහාර (සංශෝධන) පනතේ 02(1)(අ) වගන්තියෙන් සංශෝධනය කරන ලද 1980 අංක 26 දරන ආහාර පනතේ I වන කොටසේ 2(1)(ඊ) වගන්තිය උල්ලංඝනය කිරීමෙන් වරදක් සිදු කළ බවත්, එකී ${penCite} ප්‍රකාරව දඬුවම් ලැබිය යුතු බවත්,</div>`;
+                } else {
+                    if (isDirect) {
+                        return `<div class="pl-3 border-l-2 border-black"><strong>குற்றச்சாட்டு ${num} :-</strong> 1991 இல. 20 திருத்தச் சட்டத்தினால் திருத்தப்பட்ட 1980 இல. 26 உணவுச் சட்டத்தின் <strong>${clStr}</strong> பிரிவுகளை மீறி ${txt} மூலம் குற்றம் புரிந்துள்ளதாகவும், ${penCite} கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,</div>`;
+                    }
+                    return `<div class="pl-3 border-l-2 border-black"><strong>குற்றச்சாட்டு ${num} :-</strong> ${clStr} ஒழுங்குவிதிகளை மீறி ${txt} மூலம் 1991 இல. 20 சட்டத்தினால் திருத்தப்பட்ட 1980 இல. 26 உணவுச் சட்டத்தின் 2(1)(ஈ) பிரிவை மீறிய குற்றத்திற்காக ${penCite} கீழ் தண்டிக்கப்பட வேண்டியவர் எனவும்,</div>`;
+                }
+            }).join('');
+
+            const d = { fullCourt, localAuth, phiName, phiArea, accusedName, accusedNic, accusedAddress, bizName, bizType, bizAddr, offenseDateStr, filingDateStr, gazCite, isDirect, emblemHtml, topChargeSummaryHtml, bodyChargesHtml, witnessesHtml, submissionsHtml, activeCharges };
+
+            let html = lang === 'ta' ? buildTamilDoc(d) : buildSinhalaDoc(d);
+            if (document.getElementById('chk-inc-faultlist').checked) html += buildFaultListPage(d);
+            if (document.getElementById('chk-inc-affidavit').checked) html += buildAffidavitPage(d);
+
+            document.getElementById('print-area').innerHTML = html;
+            updateSectionSummaries();
+        }
+
+        function buildSinhalaDoc(d) {
+            const courtLoc = d.fullCourt.endsWith('ය') ? `${d.fullCourt}ේදීය` : `${d.fullCourt}දීය`;
+            const bizClause = d.bizName ? `<strong>${d.bizName}</strong>, ${d.bizAddr} යන ලිපිනයේ ${d.bizType} පවත්වාගෙන යන` : `${d.bizAddr} යන ලිපිනයේ ${d.bizType} පවත්වාගෙන යන`;
+            const juris = d.localAuth ? `මෙම ගරු අධිකරණ බල සීමාවට සහ <strong>${d.localAuth}</strong> බල සීමාවට අයත් එම ස්ථානයේදීම` : `මෙම ගරු අධිකරණ බල සීමාවට අයත් එම ස්ථානයේදීම`;
+
+            const chargePage = () => `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 9.8pt; line-height: 1.42;">
+                    <div>
+                        <div class="text-[8.8pt] border-b border-slate-400 pb-1.5 mb-3">${d.topChargeSummaryHtml}</div>
+                        <div class="text-center mb-4">
+                            ${d.emblemHtml}
+                            <div class="text-[11.5pt] font-bold mt-1">${d.fullCourt}</div>
+                            <div class="text-[12.5pt] font-extrabold underline underline-offset-4 mt-0.5">චෝදනා පත්‍රය</div>
+                            <div class="text-[8.8pt] font-semibold">අ.න.ස. (වගන්ති 164 හා 165)</div>
+                        </div>
+                        <div class="mb-3 text-[10pt]">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">විත්තිකරු</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell"><span class="font-bold">${d.accusedName}</span> (${d.accusedNic})<br>${d.accusedAddress}.</td></tr>
+                            </table>
+                        </div>
+                        <div class="text-left font-semibold mb-2">${d.filingDateStr} දීය,</div>
+                        <div class="text-justify space-y-2">
+                            <p class="indent-6">
+                                ඉහත නම් සඳහන් විත්තිකරු වන ${d.accusedAddress} ලිපිනයේ පදිංචි, ${bizClause} <strong>${d.accusedName}</strong> යන ඔබ, ${juris} ${d.offenseDateStr} හෝ ඊට ආසන්න දිනකදී ${d.isDirect ? '' : d.gazCite}
+                            </p>
+                            <div class="space-y-2 my-2">${d.bodyChargesHtml}</div>
+                            <p class="font-semibold">මෙයින් චෝදනා කරනු ලැබේ.</p>
+                        </div>
+                    </div>
+                    <div class="mt-10 flex justify-end">
+                        <div class="text-center w-64">
+                            <div class="border-b border-dotted border-black mb-1.5 h-8"></div>
+                            <div class="font-bold">මහේස්ත්‍රාත්</div>
+                            <div>${d.fullCourt}</div>
+                        </div>
+                    </div>
+                </div>`;
+
+            return `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 9.4pt; line-height: 1.38;">
+                    <div>
+                        <div class="text-[8.4pt] border-b border-slate-400 pb-1 mb-2">${d.topChargeSummaryHtml}</div>
+                        <div class="grid grid-cols-12 items-start mb-1.5">
+                            <div class="col-span-3 text-[8.2pt] font-semibold leading-snug pt-1">සෞඛ්‍ය දෙපාර්තමේන්තුව<br>මහජන සෞඛ්‍ය පරීක්ෂක<br>${d.phiArea}</div>
+                            <div class="col-span-6 text-center">
+                                ${d.emblemHtml}
+                                <div class="text-[9.8pt] font-bold">ශ්‍රී ලංකා ප්‍රජාතාන්ත්‍රික සමාජවාදී ජනරජය</div>
+                                <div class="text-[10.4pt] font-extrabold">${courtLoc}</div>
+                                <div class="text-[8.8pt] font-semibold underline underline-offset-2 mt-0.5">1980 අංක 26 දරන ආහාර පනත ප්‍රකාරව</div>
+                            </div>
+                            <div class="col-span-3 text-[8.2pt] pt-1">
+                                <table class="legal-table">
+                                    <tr><td class="legal-label-cell" style="font-weight:600;">නඩු අංකය</td><td class="legal-colon-cell" style="font-weight:600;">:-</td><td class="legal-value-cell">...............</td></tr>
+                                    <tr><td class="legal-label-cell" style="font-weight:600;">දිනය</td><td class="legal-colon-cell" style="font-weight:600;">:-</td><td class="legal-value-cell">...............</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="my-1.5 border-y border-slate-300 py-1.5">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">පැමිණිලිකරු</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell">${d.phiName}, ආහාර පනතේ බලයලත් නිලධාරී සහ මහජන සෞඛ්‍ය පරීක්ෂක - ${d.phiArea}.</td></tr>
+                                <tr><td></td><td></td><td class="font-bold text-[9pt] py-0.5">එදිරිව,</td></tr>
+                                <tr><td class="legal-label-cell">විත්තිකරු</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell"><span class="font-bold">${d.accusedName}</span> (${d.accusedNic})<br>${d.accusedAddress}.</td></tr>
+                            </table>
+                        </div>
+                        <div class="text-left font-semibold mb-1.5">${d.filingDateStr} දීය,</div>
+                        <div class="text-justify space-y-1.5">
+                            <p class="indent-6">
+                                ඉහත නම් සඳහන් විත්තිකරු වන ${d.accusedAddress} ලිපිනයේ පදිංචි, ${bizClause} <strong>${d.accusedName}</strong> නමැති අය ${juris} ${d.offenseDateStr} හෝ ඊට ආසන්න දිනකදී ${d.isDirect ? '' : d.gazCite}
+                            </p>
+                            <div class="space-y-1.5 my-1.5">${d.bodyChargesHtml}</div>
+                            <p>
+                                1980 අංක 26 දරන ආහාර පනතේ 13(1) වගන්තිය අනුව ආහාර පනතේ බලයලත් නිලධාරී සහ ${d.phiArea} මහජන සෞඛ්‍ය පරීක්ෂක <strong>${d.phiName}</strong> වන මම, 1979 අංක 15 දරන අපරාධ නඩු විධාන සංග්‍රහය පනතේ 136(1)(ආ) වගන්තිය ප්‍රකාරව ${d.filingDateStr} මෙම ගරු අධිකරණයට මෙසේ වාර්තා කර සිටිමි.
+                            </p>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <div class="text-center w-72 text-[8.8pt]">
+                                <div class="border-b border-dotted border-black mb-1 h-6"></div>
+                                <div class="font-bold">ආහාර පනතේ බලයලත් නිලධාරී</div>
+                                <div>සහ මහජන සෞඛ්‍ය පරීක්ෂක - ${d.phiArea}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2 pt-1.5 border-t border-slate-300 text-[8.6pt] space-y-1">
+                        <div><div class="font-bold underline">පැ.සා. (සාක්ෂි) :-</div><div class="pl-3">${d.witnessesHtml}</div></div>
+                        <div><div class="font-bold underline">ඉදිරිපත්කිරීම් :-</div><div class="pl-3">${d.submissionsHtml}</div></div>
+                    </div>
+                </div>
+                ${chargePage()}
+                ${chargePage()}
+                <div class="a4-page" style="font-size: 10.8pt;">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="max-w-[58%]"><table class="legal-table"><tr><td class="legal-label-cell">චුදිත</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell font-bold">${d.accusedName} (${d.accusedNic})</td></tr></table></div>
+                        <div class="w-[40%]"><table class="legal-table"><tr><td class="legal-label-cell">නඩු අංකය</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell">....................................</td></tr><tr><td class="legal-label-cell pt-1">දිනය</td><td class="legal-colon-cell pt-1">:-</td><td class="legal-value-cell pt-1">....................................</td></tr></table></div>
+                    </div>
+                </div>`;
+        }
+
+        function buildTamilDoc(d) {
+            const courtLoc = d.fullCourt.endsWith('ம்') ? `${d.fullCourt.slice(0, -1)}த்தில்` : `${d.fullCourt} முன்னிலையில்`;
+            const chargePage = () => `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 9pt; line-height: 1.38;">
+                    <div>
+                        <div class="text-[8.2pt] border-b border-slate-400 pb-1.5 mb-3">${d.topChargeSummaryHtml}</div>
+                        <div class="text-center mb-4">
+                            ${d.emblemHtml}
+                            <div class="text-[11pt] font-bold mt-1">${d.fullCourt}</div>
+                            <div class="text-[12pt] font-extrabold underline underline-offset-4 mt-0.5">குற்றப்பத்திரிகை</div>
+                        </div>
+                        <div class="mb-3"><table class="legal-table"><tr><td class="legal-label-cell">பிரதிவாதி</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell"><span class="font-bold">${d.accusedName}</span> (${d.accusedNic})<br>${d.accusedAddress}.</td></tr></table></div>
+                        <div class="text-left font-semibold mb-2">${d.filingDateStr} அன்று,</div>
+                        <div class="text-justify space-y-2">
+                            <p class="indent-6">மேலே பெயர் குறிப்பிடப்பட்ட பிரதிவாதியாகிய <strong>${d.accusedName}</strong> ஆகிய நீர், ${d.offenseDateStr} அல்லது அதனை அண்மித்த திகதியொன்றில் ${d.isDirect ? '' : d.gazCite}</p>
+                            <div class="space-y-1.5 my-1.5">${d.bodyChargesHtml}</div>
+                            <p class="font-semibold">இத்தால் குற்றஞ்சாட்டப்படுகின்றீர்.</p>
+                        </div>
+                    </div>
+                    <div class="mt-10 flex justify-end"><div class="text-center w-64"><div class="border-b border-dotted border-black mb-1.5 h-8"></div><div class="font-bold">நீதவான்</div><div>${d.fullCourt}</div></div></div>
+                </div>`;
+
+            return `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 8.8pt; line-height: 1.35;">
+                    <div>
+                        <div class="text-[8pt] border-b border-slate-400 pb-1 mb-2">${d.topChargeSummaryHtml}</div>
+                        <div class="grid grid-cols-12 items-start mb-1.5">
+                            <div class="col-span-3 text-[7.8pt] font-semibold pt-1">சுகாதாரத் திணைக்களம்<br>பொதுச் சுகாதார பரிசோதகர்<br>${d.phiArea}</div>
+                            <div class="col-span-6 text-center">${d.emblemHtml}<div class="text-[9.2pt] font-bold">இலங்கைச் சனநாயக சோசலிசக் குடியரசு</div><div class="text-[9.8pt] font-extrabold">${courtLoc}</div><div class="text-[8pt] font-semibold underline">1980 ஆம் ஆண்டின் 26 ஆம் இலக்க உணவுச் சட்டத்தின் பிரகாரம்</div></div>
+                            <div class="col-span-3 text-[7.8pt] pt-1"><table class="legal-table"><tr><td class="legal-label-cell">வழக்கு இல.</td><td class="legal-colon-cell">:-</td><td>..........</td></tr><tr><td class="legal-label-cell">திகதி</td><td class="legal-colon-cell">:-</td><td>..........</td></tr></table></div>
+                        </div>
+                        <div class="my-1.5 border-y border-slate-300 py-1.5">
+                            <table class="legal-table">
+                                <tr><td class="legal-label-cell">முறைப்பாட்டாளர்</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell">${d.phiName}, உணவுச் சட்டத்தின் அதிகாரமளிக்கப்பட்ட உத்தியோகத்தர் மற்றும் பொதுச் சுகாதார பரிசோதகர் - ${d.phiArea}.</td></tr>
+                                <tr><td></td><td></td><td class="font-bold py-0.5">எதிர்,</td></tr>
+                                <tr><td class="legal-label-cell">பிரதிவாதி</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell"><span class="font-bold">${d.accusedName}</span> (${d.accusedNic})<br>${d.accusedAddress}.</td></tr>
+                            </table>
+                        </div>
+                        <div class="text-left font-semibold mb-1.5">${d.filingDateStr} அன்று,</div>
+                        <div class="text-justify space-y-1.5">
+                            <p class="indent-6">மேலே பெயர் குறிப்பிடப்பட்ட பிரதிவாதியாகிய <strong>${d.accusedName}</strong> என்பவர் ${d.offenseDateStr} அல்லது அதனை அண்மித்த திகதியொன்றில் ${d.isDirect ? '' : d.gazCite}</p>
+                            <div class="space-y-1.5 my-1.5">${d.bodyChargesHtml}</div>
+                            <p>1980 இல. 26 உணவுச் சட்டத்தின் 13(1) பிரிவின் பிரகாரம் அதிகாரமளிக்கப்பட்ட உத்தியோகத்தரான <strong>${d.phiName}</strong> ஆகிய நான், 1979 இல. 15 குற்றவியல் நடவடிக்கைமுறைச் சட்டக்கோவையின் 136(1)(ஆ) பிரிவின் பிரகாரம் ${d.filingDateStr} அன்று கௌரவ நீதிமன்றத்தில் முறைப்பாடு செய்கின்றேன்.</p>
+                        </div>
+                        <div class="mt-3 flex justify-end"><div class="text-center w-72 text-[8.2pt]"><div class="border-b border-dotted border-black mb-1 h-6"></div><div class="font-bold">உணவுச் சட்டத்தின் அதிகாரமளிக்கப்பட்ட உத்தியோகத்தர்</div><div>மற்றும் பொதுச் சுகாதார பரிசோதகர் - ${d.phiArea}</div></div></div>
+                    </div>
+                    <div class="mt-2 pt-1.5 border-t border-slate-300 text-[8.2pt] space-y-1">
+                        <div><div class="font-bold underline">சாட்சிகள் :-</div><div class="pl-3">${d.witnessesHtml}</div></div>
+                        <div><div class="font-bold underline">சமர்ப்பிப்புகள் :-</div><div class="pl-3">${d.submissionsHtml}</div></div>
+                    </div>
+                </div>
+                ${chargePage()}
+                ${chargePage()}
+                <div class="a4-page" style="font-size: 10pt;">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="max-w-[56%]"><table class="legal-table"><tr><td class="legal-label-cell">குற்றஞ்சாட்டப்பட்டவர்</td><td class="legal-colon-cell">:-</td><td class="legal-value-cell font-bold">${d.accusedName} (${d.accusedNic})</td></tr></table></div>
+                        <div class="w-[42%]"><table class="legal-table"><tr><td class="legal-label-cell">வழக்கு இலக்கம்</td><td class="legal-colon-cell">:-</td><td>............................</td></tr><tr><td class="legal-label-cell pt-1">திகதி</td><td class="legal-colon-cell pt-1">:-</td><td class="pt-1">............................</td></tr></table></div>
+                    </div>
+                </div>`;
+        }
+
+        function buildFaultListPage(d) {
+            const g = getCurrentGazetteObj();
+            const rows = d.activeCharges.map((c, i) => {
+                const num = String(i + 1).padStart(2, '0');
+                const fault = PHICommon.escapeHtml(c.text || '...');
+                let fix = 'අදාළ ආහාර ස්වස්ථතා නියෝගවලට අනුකූලව නිවැරදි කර පවත්වාගෙන යාම.';
+                if (g && g.clauses && c.clauses && c.clauses.length) {
+                    const matched = g.clauses.filter(cl => c.clauses.includes(cl.code) && cl.fix_si).map(cl => cl.fix_si);
+                    if (matched.length) fix = matched.join(' ');
+                }
+                return `<tr>
+                    <td class="border border-black p-2 text-center font-bold align-top">${num}</td>
+                    <td class="border border-black p-2 align-top">${fault}</td>
+                    <td class="border border-black p-2 align-top">${PHICommon.escapeHtml(fix)}</td>
+                </tr>`;
+            }).join('');
+
+            return `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 9.8pt; line-height: 1.45;">
+                    <div>
+                        <div class="text-center mb-4">
+                            <div class="text-[11.5pt] font-extrabold underline underline-offset-4">${d.offenseDateStr} ආහාර පරීක්ෂාව අතරතුර නිරීක්ෂණය වූ සෞඛ්‍ය ආරක්ෂිත නොවන තත්ත්වයන් සහිත අඩුපාඩු ලැයිස්තුව</div>
+                            <div class="text-[9.5pt] font-semibold mt-1">${d.bizName ? d.bizName + ' — ' : ''}${d.bizAddr}</div>
+                        </div>
+                        <table class="w-full border-collapse border border-black text-[9.5pt]">
+                            <thead>
+                                <tr class="bg-slate-100">
+                                    <th class="border border-black p-2 w-14">අනු අංකය</th>
+                                    <th class="border border-black p-2">අඩුපාඩු ලැයිස්තුව</th>
+                                    <th class="border border-black p-2">නිවැරදි කිරීම සඳහා උපදෙස්</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>
+                    <div class="mt-10 flex justify-end">
+                        <div class="text-center w-72 text-[9.2pt]">
+                            <div class="border-b border-dotted border-black mb-1 h-8"></div>
+                            <div class="font-bold">ආහාර පනතේ බලයලත් නිලධාරී</div>
+                            <div>සහ මහජන සෞඛ්‍ය පරීක්ෂක - ${d.phiArea}</div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function buildAffidavitPage(d) {
+            const nic = PHICommon.escapeHtml(document.getElementById('inp-aff-nic').value.trim() || '........................');
+            const addr = PHICommon.escapeHtml(document.getElementById('inp-aff-addr').value.trim() || '..................................................................');
+            const moh = PHICommon.escapeHtml(document.getElementById('inp-aff-moh').value.trim() || '..................');
+            const photos = PHICommon.escapeHtml(document.getElementById('inp-aff-photos').value.trim() || '10');
+            const caseNo = PHICommon.escapeHtml(document.getElementById('inp-aff-caseno').value.trim() || '..................');
+
+            return `
+                <div class="a4-page flex flex-col justify-between" style="font-size: 10pt; line-height: 1.55;">
+                    <div>
+                        <div class="text-center text-[13pt] font-extrabold underline underline-offset-4 mb-5">දිව්රුම් ප්‍රකාශයයි</div>
+                        <p class="text-justify indent-8 mb-4">
+                            ${addr} යන ස්ථානයේ දැනට පදිංචිව සිටින ජාතික හැඳුනුම්පත් අංක <strong>${nic}</strong> හිමි, ${moh} සෞඛ්‍ය වෛද්‍ය නිලධාරී කාර්යාලයට අනුයුක්තව සේවය කරන, ${d.phiArea} මහජන සෞඛ්‍ය පරීක්ෂක <strong>${d.phiName}</strong> වන මා, අවංකවත්, සත්‍යවාදීවත්, ගාම්භීරතාපූර්වකව ප්‍රතිඥා දී ප්‍රකාශ කර සිටින වග නම්,
+                        </p>
+                        <ol class="list-decimal pl-6 space-y-2.5 text-justify">
+                            <li>ඉහත ප්‍රතිඥා ප්‍රකාශක මම වෙමි.</li>
+                            <li>මෙම දිව්රුම් ප්‍රකාශය නඩු අංක <strong>${caseNo}</strong> ට සම්බන්ධ ප්‍රකාශයක් බව සඳහන් කරමි.</li>
+                            <li>1995 අංක 14 දරන සාක්ෂි (විශේෂ විධිවිධාන) පනතේ ප්‍රතිපාදනවලට ප්‍රකාරව ඉලෙක්ට්‍රොනික උපකරණයක් භාවිතයෙන් පටිගත කරන ලද ඡායාරූප අංක 01 සිට අංක <strong>${photos}</strong> දක්වා සාක්ෂි නඩුවේ සාක්ෂියක් වශයෙන් ඉදිරිපත් කරමි.</li>
+                            <li>පටිගත කිරීම / ඡායාරූප ගත කිරීම ඉලෙක්ට්‍රොනික මාධ්‍ය භාවිතයෙන් සිදු කරන ලදී.</li>
+                            <li>1995 අංක 14 දරන සාක්ෂි (විශේෂ විධිවිධාන) පනතේ I කොටසේ තුන්වන උපවගන්තියට යටත්ව පටිගත කිරීම ඉන්ද්‍රියන් විසින් සංජානනය කිරීමට හැකි වන පරිදි ධාවනය කිරීමට හා ප්‍රදර්ශනය කිරීමට හැකියාව ඇත.</li>
+                            <li>පටිගත කිරීම සඳහා භාවිත කරන ලද යන්ත්‍රය නිසි ලෙස ක්‍රියාත්මක වූ අතර, පටිගත වීමේ නිරවද්‍යතාවයට බලපාන කිසිදු දෝෂයක් නොතිබුණි.</li>
+                            <li>මෙම ඡායාරූප කිසිදු ආකාරයක වෙනස් කිරීමකට හෝ විකෘති කිරීමකට ලක් නොවන පරිදි ආරක්ෂිතව තබා ගැනීමට සියලු පූර්ව ආරක්ෂාවන් ගෙන ඇති බව මෙයින් ප්‍රකාශ කර සිටිමි.</li>
+                        </ol>
+                    </div>
+                    <div class="mt-12">
+                        <p class="mb-10 text-justify">ඉහත සඳහන් ප්‍රකාශය හොඳින් කියවා තේරුම් කර දීමෙන් පසු වර්ෂ 2026 ක් වූ ......................... මස ....... දින ............................ දී මා ඉදිරිපිට දී අත්සන් තබන ලදී.</p>
+                        <div class="flex justify-between items-end">
+                            <div class="text-center w-52"><div class="border-b border-dotted border-black mb-1 h-8"></div><div class="font-bold">ප්‍රතිඥාදායකයා</div></div>
+                            <div class="text-center w-52"><div class="border-b border-dotted border-black mb-1 h-8"></div><div class="font-bold">සමාදාන විනිශ්චකාර</div></div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        // Load / Save / Dummy / Clear / Print
+        function populateCase(c) {
+            if (c.lang && c.lang !== currentLang) { currentLang = PHICommon.saveLang(c.lang); applyLanguageUI(); }
+            currentCaseId = c.id;
+            if (c.gazetteId) currentGazetteId = c.gazetteId;
+            document.getElementById('inp-gazette').value = currentGazetteId;
+            document.getElementById('box-custom-gazette').classList.toggle('hidden', currentGazetteId !== 'custom');
+            if (c.penalty) document.getElementById('inp-penalty').value = c.penalty;
+            if (c.court) document.getElementById('inp-court').value = c.court;
+            if (c.courtNo) document.getElementById('inp-court-no').value = c.courtNo;
+            if (c.localAuthority !== undefined) document.getElementById('inp-local-authority').value = c.localAuthority;
+            if (c.phiName) document.getElementById('inp-phi-name').value = c.phiName;
+            if (c.phiArea) document.getElementById('inp-phi-area').value = c.phiArea;
+            if (Array.isArray(c.witnesses)) witnesses = [...c.witnesses];
+
+            document.getElementById('inp-accused-name').value = c.accusedName || '';
+            document.getElementById('inp-accused-nic').value = c.accusedNic || '';
+            document.getElementById('inp-accused-address').value = c.accusedAddress || '';
+            document.getElementById('inp-biz-name').value = c.bizName || '';
+            if (c.bizType) document.getElementById('inp-biz-type').value = c.bizType;
+            document.getElementById('inp-biz-addr').value = c.bizAddr || '';
+            document.getElementById('inp-offense-date').value = c.offenseDate || '';
+            document.getElementById('inp-filing-date').value = c.filingDate || '';
+            document.getElementById('chk-prod-bond').checked = c.prodBond !== false;
+            document.getElementById('chk-prod-seizure').checked = !!c.prodSeizure;
+            document.getElementById('inp-seizure-ref').value = c.seizureRef || '';
+            toggleSeizureBox();
+
+            customSubmissions = Array.isArray(c.customSubmissions) ? [...c.customSubmissions] : [];
+            chargeMode = c.chargeMode || 'multiple';
+            charges = Array.isArray(c.charges) && c.charges.length ? JSON.parse(JSON.stringify(c.charges)) : [createEmptyCharge()];
+
+            renderWitnesses(); renderCustomSubmissions(); renderChargesUI(); updatePreview();
+        }
+
+        function clearCaseForm() {
+            currentCaseId = null;
+            ['inp-accused-name', 'inp-accused-nic', 'inp-accused-address', 'inp-biz-name', 'inp-biz-addr', 'inp-seizure-ref'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('chk-prod-seizure').checked = false; toggleSeizureBox();
+            document.getElementById('chk-analyst').checked = false; toggleAnalystBox();
+            document.getElementById('chk-inc-faultlist').checked = false;
+            document.getElementById('chk-inc-affidavit').checked = false; toggleAffidavitBox();
+            customSubmissions = [];
+            charges = [createEmptyCharge()];
+            setDefaultDates(); renderCustomSubmissions(); renderChargesUI(); updatePreview();
+            PHICommon.showToast(currentLang === 'ta' ? 'படிவம் துடைக்கப்பட்டது.' : 'පෝරමය හිස් කරන ලදී.');
+        }
+
+        function loadDummyData() {
+            const s = FOOD_SAMPLE[currentLang];
+            document.getElementById('inp-accused-name').value = s.accusedName;
+            document.getElementById('inp-accused-nic').value = s.accusedNic;
+            document.getElementById('inp-accused-address').value = s.accusedAddress;
+            document.getElementById('inp-biz-name').value = s.bizName;
+            document.getElementById('inp-biz-type').value = s.bizType;
+            document.getElementById('inp-biz-addr').value = s.bizAddr;
+            document.getElementById('inp-offense-date').value = s.offenseDate;
+            document.getElementById('inp-filing-date').value = s.filingDate;
+            document.getElementById('inp-seizure-ref').value = s.seizureRef;
+
+            const g = getCurrentGazetteObj();
+            chargeMode = 'multiple';
+            if (g && g.clauses.length >= 2) {
+                charges = [
+                    { id: 'fd1', clauses: [g.clauses[0].code], text: g.clauses[0][currentLang] },
+                    { id: 'fd2', clauses: [g.clauses[1].code], text: g.clauses[1][currentLang] }
+                ];
+            }
+            renderChargesUI(); updatePreview();
+            PHICommon.showToast(currentLang === 'ta' ? 'மாதிரித் தரவு உள்ளிடப்பட்டது!' : 'ආහාර පනත උදාහරණ දත්ත ඇතුළත් කරන ලදී!');
+        }
+
+        function saveCurrentCase() {
+            const accusedName = document.getElementById('inp-accused-name').value.trim();
+            if (!accusedName) {
+                PHICommon.showToast(currentLang === 'ta' ? 'பிரதிவாதியின் பெயரை உள்ளிடவும்!' : 'කරුණාකර විත්තිකරුගේ නම ඇතුළත් කරන්න!', true);
+                return;
+            }
+            const active = getActiveCharges();
+            const record = {
+                id: currentCaseId || 'case_food_' + Date.now(),
+                actType: ACT_ID,
+                gazetteId: currentGazetteId,
+                penalty: document.getElementById('inp-penalty').value,
+                lang: currentLang,
+                updatedAt: new Date().toISOString(),
+                court: document.getElementById('inp-court').value.trim(),
+                courtNo: document.getElementById('inp-court-no').value.trim(),
+                localAuthority: document.getElementById('inp-local-authority').value.trim(),
+                phiName: document.getElementById('inp-phi-name').value.trim(),
+                phiArea: document.getElementById('inp-phi-area').value.trim(),
+                witnesses: [...witnesses],
+                accusedName,
+                accusedNic: document.getElementById('inp-accused-nic').value.trim(),
+                accusedAddress: document.getElementById('inp-accused-address').value.trim(),
+                bizName: document.getElementById('inp-biz-name').value.trim(),
+                bizType: document.getElementById('inp-biz-type').value,
+                bizAddr: document.getElementById('inp-biz-addr').value.trim(),
+                offenseDate: document.getElementById('inp-offense-date').value,
+                filingDate: document.getElementById('inp-filing-date').value,
+                prodBond: document.getElementById('chk-prod-bond').checked,
+                prodSeizure: document.getElementById('chk-prod-seizure').checked,
+                seizureRef: document.getElementById('inp-seizure-ref').value.trim(),
+                customSubmissions: [...customSubmissions],
+                chargeMode,
+                charges: JSON.parse(JSON.stringify(charges)),
+                summaryRegs: getCombinedClauses(),
+                summaryText: active.map(c => c.text).filter(Boolean).join(' | ')
+            };
+            PHICommon.upsertCase(record);
+            currentCaseId = record.id;
+            PHICommon.showToast(currentLang === 'ta' ? 'வழக்கு சேமிக்கப்பட்டது!' : 'නඩු වාර්තාව සාර්ථකව සුරකින ලදී!');
+        }
+
+        function triggerPrint() {
+            updatePreview();
+            const p = document.getElementById('panel-preview');
+            const wasHidden = p.classList.contains('hidden');
+            if (wasHidden) p.classList.remove('hidden');
+            window.print();
+            if (wasHidden && window.innerWidth < 1024) p.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

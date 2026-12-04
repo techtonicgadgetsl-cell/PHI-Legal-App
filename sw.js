@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phi-legal-modular-v4';
+const CACHE_NAME = 'phi-legal-modular-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,11 @@ const ASSETS = [
   './shared/styles.css',
   './shared/common.js',
   './acts/quarantine_mosquito.html',
-  './acts/western_province.html'
+  './acts/western_province.html',
+  './acts/food_act.html',
+  './acts/food_gazettes/hygiene.js',
+  './acts/food_gazettes/labelling.js',
+  './acts/food_gazettes/direct_act.js'
 ];
 
 self.addEventListener('install', (event) => {
